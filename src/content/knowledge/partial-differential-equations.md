@@ -1,9 +1,9 @@
 ---
-title: 偏微分方程：场、边界与空间离散
+title: 偏微分方程：场、边界与离散
 excerpt: 以热传导、波动和流体方程说明场量、边界条件与有限差分离散。
 date: '2026-09-06'
 category: Mathematics
-subtopic: DifferentialEquations
+subtopic: NumericalComputing
 tags:
   - PDE
   - 有限差分
@@ -16,12 +16,20 @@ level: intermediate
 pageType: guide
 aliases:
   - 偏微分方程与数值离散详解 — 热传导、波动、Navier-Stokes 与有限差分
+  - 偏微分方程：场、边界与空间离散
 prerequisites:
   - calculus-foundations
   - differential-equations
 nextArticles: []
-related: [continuum-mechanics, deformable-body-dynamics, fluid-dynamics, sph-fluid-simulation, pbf-fluid-simulation]
+related:
+  - continuum-mechanics
+  - deformable-body-dynamics
+  - fluid-dynamics
+  - sph-fluid-simulation
+  - pbf-fluid-simulation
 sources: []
+reviewStatus: review
+readingOrder: 9
 ---
 温度、位移和速度场同时依赖空间与时间，一个位置的演化往往还取决于邻域与边界。偏微分方程通过偏导数表达这种局部相互作用。
 

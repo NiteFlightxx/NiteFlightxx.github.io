@@ -1468,6 +1468,74 @@ html:has(.research-preview[open]) { overflow:hidden; }
   line-height:1.9;
   color:var(--color-text-secondary);
 }
+
+/* Knowledge browsing follows the same ordered domain/section tree as the reader. */
+.knowledge-directory { max-width:1160px; margin:0 auto; padding:40px 28px 70px; }
+.directory-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:22px; }
+.directory-heading h1 { font-size:32px; font-weight:600; color:var(--color-text-primary); }
+.directory-heading p { font-size:14px; color:var(--color-text-muted); margin-top:7px; line-height:1.6; }
+.directory-heading>a { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-size:13px; color:var(--color-accent-primary); }
+.directory-scopes { display:flex; align-items:center; gap:18px; border-bottom:1px solid var(--color-border-subtle); margin-top:12px; }
+.directory-scopes button { display:flex; align-items:center; gap:6px; font-size:14px; min-height:46px; padding:8px 0; border-bottom:2px solid transparent; color:var(--color-text-muted); cursor:pointer; }
+.directory-scopes button[aria-pressed=true] { color:var(--color-text-primary); border-color:var(--color-accent-primary); }
+.directory-scopes small { font-size:12px; }
+.directory-domains { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin:16px 0; }
+.directory-domains button { padding:13px 10px; text-align:left; border:1px solid var(--color-border-subtle); border-radius:8px; background:var(--color-surface-card); cursor:pointer; }
+.directory-domains strong { display:block; color:var(--color-text-primary); font-size:14px; font-weight:550; }
+.directory-domains span { display:block; margin-top:5px; color:var(--color-text-muted); font-size:12px; }
+.directory-domains button[aria-pressed=true],.directory-chapters button[aria-pressed=true] { border-color:var(--color-accent-primary); background:var(--color-accent-soft); }
+.directory-domains.compact { display:flex; flex-wrap:wrap; gap:6px; }
+.directory-domains.compact button { display:flex; align-items:center; gap:6px; padding:8px 10px; }
+.directory-domains.compact span { margin:0; }
+.directory-chapters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.directory-chapters button { cursor:pointer; border:1px solid var(--color-border-subtle); border-radius:5px; color:var(--color-text-secondary); padding:7px 10px; font-size:13px; }
+.directory-toolbar { position:relative; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:9px; padding:10px 0; border-top:1px solid var(--color-border-subtle); border-bottom:1px solid var(--color-border-subtle); margin-bottom:16px; font-size:13px; color:var(--color-text-muted); }
+.directory-controls { display:flex; align-items:center; gap:9px; margin-left:auto; }
+.directory-filter summary { padding:9px 10px; border:1px solid var(--color-border-subtle); border-radius:6px; font-size:13px; cursor:pointer; color:var(--color-text-secondary); }
+.directory-filter-panel { position:absolute; right:0; top:calc(100% + 6px); width:260px; max-width:100%; z-index:20; display:grid; gap:12px; padding:15px; border:1px solid var(--color-border-strong); border-radius:8px; background:var(--color-surface-card); }
+.directory-filter-panel label { display:grid; gap:5px; font-size:13px; }
+.directory-filter-panel select { color:var(--color-text-primary); background:var(--color-surface-base); border:1px solid var(--color-border-subtle); border-radius:5px; padding:8px; width:100%; }
+.directory-domain { margin:26px 0 38px; }
+.directory-domain>header { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--color-border-subtle); padding-bottom:10px; }
+.directory-domain>header h2 { font-size:23px; font-weight:600; color:var(--color-text-primary); }
+.directory-domain>header button { display:inline-flex; align-items:center; gap:5px; color:var(--color-accent-primary); font-size:13px; cursor:pointer; }
+.directory-section { margin-top:20px; }
+.directory-section>h3 { display:flex; gap:10px; align-items:center; font-size:15px; font-weight:550; color:var(--color-text-primary); margin-bottom:11px; }
+.directory-section>h3 span { color:var(--color-text-muted); font-size:12px; font-weight:400; }
+.document-navigation details.document-nav-section { margin:5px 0 2px 8px; padding:7px 0 7px 9px; border-top:0; border-left:1px solid var(--color-border-subtle); }
+.document-navigation .document-nav-section>summary { font-size:12px; font-weight:500; color:var(--color-text-secondary); }
+.document-navigation .document-nav-section>ol { margin-top:7px; }
+.knowledge-directory .browser-card-view { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.knowledge-directory .browser-article { min-width:0; overflow-wrap:anywhere; }
+.knowledge-directory .browser-article h2 { font-size:17px; }
+.knowledge-directory .browser-article p { font-size:13px; }
+.knowledge-directory .browser-list-view { gap:0; }
+.knowledge-directory .browser-list-view .browser-article { background:transparent; border:0; border-bottom:1px solid var(--color-border-subtle); border-radius:0; padding:16px 0; }
+.knowledge-directory .browser-list-view .browser-article-end { min-width:86px; }
+@media(max-width:900px) {
+  .directory-domains { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .knowledge-directory { padding:22px 16px 48px; }
+  .directory-heading { align-items:flex-start; margin-bottom:14px; }
+  .directory-heading h1 { font-size:26px; }
+  .directory-heading p { font-size:12px; }
+  .directory-heading>a { margin-top:7px; font-size:12px; }
+  .knowledge-directory .browser-search { padding:11px 12px; }
+  .directory-scopes { gap:13px; }
+  .directory-scopes button { font-size:13px; min-height:42px; }
+  .directory-domains,.directory-domains.compact { display:flex; overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px; gap:6px; margin:12px 0; scrollbar-width:thin; }
+  .directory-domains button,.directory-domains.compact button { display:block; flex:none; min-width:100px; padding:9px; }
+  .directory-domains strong { font-size:13px; }
+  .directory-domains span { margin-top:4px; font-size:11px; }
+  .directory-chapters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }
+  .directory-chapters button { flex:none; white-space:nowrap; font-size:12px; }
+  .directory-domain { margin-top:16px; }
+  .directory-domain>header h2 { font-size:20px; }
+  .knowledge-directory .browser-card-view { grid-template-columns:minmax(0,1fr); }
+  .knowledge-directory .browser-list-view .browser-article { flex-direction:column; gap:8px; }
+  .knowledge-directory .browser-list-view .browser-article-end { flex-direction:row; align-items:center; border:0; padding:0; }
+}
 @media(max-width:700px) {
   .home-landing { padding-block:40px; grid-template-columns:minmax(0,1fr); gap:12px; align-content:center; }
   .home-landing-copy { padding-left:0; transform:none; }

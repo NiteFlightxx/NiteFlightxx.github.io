@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { KNOWLEDGE_CATEGORIES, knowledgeCategoryZh, knowledgeSubtopicZh } from './taxonomy';
 import type { ContentArticle, ContentTopicSummary, KnowledgeDomain, KnowledgePath } from '../types';
+import order from '../data/reading-order.json';
 
 function formatZhDate(iso: string): string {
   const date = new Date(iso);
@@ -25,6 +26,7 @@ export async function loadKnowledge(): Promise<ContentArticle[]> {
       date: formatZhDate(entry.data.date),
       category: knowledgeCategoryZh(categoryKey),
       categoryKey,
+      subtopicKey,
       subtopic: subtopicKey ? knowledgeSubtopicZh(categoryKey, subtopicKey) : undefined,
       tags: entry.data.tags,
       readTime: entry.data.readTime,
@@ -52,11 +54,12 @@ export async function loadKnowledgeDomains(): Promise<KnowledgeDomain[]> {
     .map((entry) => {
       const categoryArticles = articles.filter((article) => article.data.category === entry.data.category);
       const subtopics = new Set(categoryArticles.map((article) => article.data.subtopic));
-      const learningPaths: KnowledgePath[] = entry.data.learningPaths.map((path) => ({
-        id: path.id,
-        title: path.title,
-        description: path.description,
-        articles: path.articles,
+      const group = order.find(item => item.categoryKey === entry.data.category);
+      const learningPaths: KnowledgePath[] = (group?.sections ?? []).map(section => ({
+        id: section.id,
+        title: section.title,
+        description: group?.description ?? '',
+        articles: section.articles,
       }));
       return {
         id: entry.slug,

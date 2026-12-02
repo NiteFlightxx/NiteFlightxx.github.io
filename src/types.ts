@@ -90,6 +90,7 @@ export interface ContentArticle {
   date: string; // localized display string, e.g. "2026年5月14日"
   category: string; // localized display label
   categoryKey?: string; // raw enum key (e.g. "Physics"), for subtopic cascading lookup
+  subtopicKey?: string; // stable chapter ID from the ordered directory
   subtopic?: string; // localized subtopic label (e.g. "飞控系统")
   tags: string[];
   readTime?: string; // estimated reading time

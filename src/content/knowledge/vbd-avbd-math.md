@@ -1,5 +1,5 @@
 ---
-title: 变分物理求解：VBD 与 AVBD
+title: VBD 与 AVBD：变分与增广求解
 excerpt: 从离散时间步的优化目标理解分块下降，再分析增广拉格朗日与原对偶更新。
 date: '2026-06-30'
 category: Physics
@@ -17,14 +17,17 @@ level: advanced
 pageType: guide
 aliases:
   - VBD 与 AVBD 详解 — 从变分隐式积分到块坐标下降与增广拉格朗日的统一框架
+  - 变分物理求解：VBD 与 AVBD
 prerequisites:
-  - pbd-xpbd-math
   - physics_constraints_deep_dive
   - iterative-linear-solvers
+  - hessian-matrix
 nextArticles:
+  - pbd-xpbd-vbd-avbd-comparison
   - avbd-demo3d-implementation
-  - position-based-elastic-rods
-related: ["pbd-xpbd-vbd-avbd-comparison"]
+  - jgs2-gpu-elastodynamics
+related:
+  - pbd-xpbd-vbd-avbd-comparison
 topics:
   - id: ue-chaos-physics
     stage: constraint
@@ -35,6 +38,8 @@ sources:
     url: 'https://ankachan.github.io/Projects/VertexBlockDescent/index.html'
   - title: Augmented Vertex Block Descent — Utah Graphics
     url: 'https://graphics.cs.utah.edu/research/projects/avbd/'
+reviewStatus: review
+readingOrder: 23
 ---
 VBD 将一个隐式时间步写成能量目标，按顶点聚合局部导数并更新位置；AVBD 在此类分块更新中加入增广拉格朗日与对偶状态，处理硬约束和较大刚度差异。
 

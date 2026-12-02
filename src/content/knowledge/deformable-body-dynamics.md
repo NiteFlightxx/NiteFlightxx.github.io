@@ -1,22 +1,39 @@
 ---
-title: "可变形体动力学：从形变与材料到软体模拟"
-excerpt: "连接应变、弹性、塑性、薄结构和空间离散，区分软体模型与具体求解方法。"
-date: "2026-10-24"
-category: "Physics"
-subtopic: "DeformableDynamics"
-tags: ["软体", "弹性体", "形变", "FEM", "MPM"]
-readTime: "阅读约22分钟"
-kind: "theory"
-level: "intermediate"
-pageType: "guide"
-prerequisites: ["continuum-mechanics"]
+title: 可变形体：材料、能量与响应
+excerpt: 连接应变、弹性、塑性、薄结构和空间离散，区分软体模型与具体求解方法。
+date: '2026-10-24'
+category: Physics
+subtopic: Deformables
+tags:
+  - 软体
+  - 弹性体
+  - 形变
+  - FEM
+  - MPM
+readTime: 阅读约22分钟
+kind: theory
+level: intermediate
+pageType: guide
+prerequisites:
+  - continuum-mechanics
 nextArticles: []
-related: ["chaos-cloth", "position-based-elastic-rods", "jgs2-gpu-elastodynamics", "pbd-xpbd-math", "vbd-avbd-math", "multiphysics-coupling"]
+related:
+  - chaos-cloth
+  - position-based-elastic-rods
+  - jgs2-gpu-elastodynamics
+  - pbd-xpbd-math
+  - vbd-avbd-math
+  - multiphysics-coupling
 sources:
-  - title: "Sifakis — FEM Simulation of 3D Deformable Solids"
-    url: "https://www.cs.toronto.edu/~jacobson/seminar/sifakis-course-notes-2012.pdf"
-  - title: "Stomakhin et al. — A Material Point Method for Snow Simulation"
-    url: "https://disneyanimation.com/publications/a-material-point-method-for-snow-simulation/"
+  - title: Sifakis — FEM Simulation of 3D Deformable Solids
+    url: 'https://www.cs.toronto.edu/~jacobson/seminar/sifakis-course-notes-2012.pdf'
+  - title: Stomakhin et al. — A Material Point Method for Snow Simulation
+    url: >-
+      https://disneyanimation.com/publications/a-material-point-method-for-snow-simulation/
+aliases:
+  - 可变形体动力学：从形变与材料到软体模拟
+reviewStatus: review
+readingOrder: 25
 ---
 橡胶块被压扁后回弹，布料容易弯折却难以沿纱线拉长，绳索还能绕自身轴扭转。这些现象都要求保留内部运动自由度，并为不同变形方式定义材料响应。
 

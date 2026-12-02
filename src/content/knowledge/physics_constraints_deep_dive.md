@@ -1,5 +1,5 @@
 ---
-title: 物理约束：建模、有效质量与迭代求解
+title: 物理约束：建模、有效质量与冲量
 excerpt: 从约束函数与 Jacobian 推进到有效质量、冲量、接触摩擦和迭代生命周期。
 date: '2026-09-06'
 category: Physics
@@ -17,10 +17,17 @@ level: intermediate
 pageType: guide
 aliases:
   - 物理约束详解 — 从约束函数到实时物理求解器
+  - 物理约束：建模、有效质量与迭代求解
 prerequisites:
   - numerical-integration-methods
-nextArticles: []
-related: [jacobian-matrix, iterative-linear-solvers, pbd-xpbd-math, vbd-avbd-math]
+nextArticles:
+  - pbd-xpbd-math
+  - vbd-avbd-math
+related:
+  - jacobian-matrix
+  - iterative-linear-solvers
+  - pbd-xpbd-math
+  - vbd-avbd-math
 topics:
   - id: ue-chaos-physics
     stage: constraint
@@ -29,6 +36,8 @@ topics:
 sources:
   - title: Erin Catto — Constraint and impulse solver publications
     url: 'https://box2d.org/publications/'
+reviewStatus: review
+readingOrder: 21
 ---
 接触、关节和材料限制都会把多个自由度联系起来。用约束函数描述误差，再求它对位置或姿态的局部导数，就能连接允许的运动方向、约束作用与耦合求解。
 

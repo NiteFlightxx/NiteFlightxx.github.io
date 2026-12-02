@@ -1,9 +1,9 @@
 ---
-title: 线性系统的迭代求解
+title: 线性系统：迭代、残差与收敛
 excerpt: 从残差与收敛条件理解 Jacobi、Gauss–Seidel、CG 和预条件，再连接物理约束。
 date: '2026-06-26'
 category: Mathematics
-subtopic: LinearAlgebra
+subtopic: NumericalComputing
 tags:
   - 数学
   - 线性代数
@@ -16,12 +16,11 @@ level: intermediate
 pageType: guide
 aliases:
   - 线性方程组迭代求解详解 — 从雅可比、高斯-赛德尔到共轭梯度与约束求解
+  - 线性系统的迭代求解
 prerequisites:
   - ue-linear-algebra-guide
-  - jacobian-matrix
 nextArticles:
-  - pbd-xpbd-math
-  - ue-chaos-physics-engine
+  - physics_constraints_deep_dive
 related: []
 topics:
   - id: ue-chaos-physics
@@ -31,6 +30,8 @@ topics:
 sources:
   - title: Netlib — Templates for the Solution of Linear Systems
     url: 'https://netlib.org/templates/templates.html'
+reviewStatus: review
+readingOrder: 10
 ---
 线性迭代从一个候选解出发，反复修正方程残差。能否收敛以及收敛多快，取决于矩阵、更新顺序、预条件与停止判据。
 

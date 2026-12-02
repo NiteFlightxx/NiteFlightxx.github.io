@@ -1,20 +1,34 @@
 ---
-title: "多物理耦合：刚体、软体与流体怎样交换作用"
-excerpt: "以界面运动、反作用与时间推进连接不同模型，区分单向驱动和双向耦合。"
-date: "2026-10-24"
-category: "Physics"
-subtopic: "Multiphysics"
-tags: ["多物理耦合", "流固耦合", "动量交换", "边界条件"]
-readTime: "阅读约15分钟"
-kind: "theory"
-level: "intermediate"
-pageType: "guide"
-prerequisites: ["continuum-mechanics"]
+title: 多物理耦合：界面与双向作用
+excerpt: 以界面运动、反作用与时间推进连接不同模型，区分单向驱动和双向耦合。
+date: '2026-10-24'
+category: Physics
+subtopic: Multiphysics
+tags:
+  - 多物理耦合
+  - 流固耦合
+  - 动量交换
+  - 边界条件
+readTime: 阅读约15分钟
+kind: theory
+level: intermediate
+pageType: guide
+prerequisites:
+  - continuum-mechanics
 nextArticles: []
-related: ["rigid-body-dynamics", "deformable-body-dynamics", "fluid-dynamics", "contact-response-and-manifolds", "gpu-physics-plugin"]
+related:
+  - rigid-body-dynamics
+  - deformable-body-dynamics
+  - fluid-dynamics
+  - contact-response-and-manifolds
+  - gpu-physics-plugin
 sources:
-  - title: "Bridson and Müller-Fischer — Fluid Simulation and Solid–Fluid Coupling"
-    url: "https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf"
+  - title: Bridson and Müller-Fischer — Fluid Simulation and Solid–Fluid Coupling
+    url: 'https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf'
+aliases:
+  - 多物理耦合：刚体、软体与流体怎样交换作用
+reviewStatus: review
+readingOrder: 34
 ---
 流体推动刚体，刚体又改变流体边界；软体接触刚体时，接触力也必须作用于双方。机械耦合不仅要交换运动，还要在同一时间语义下交换反作用。
 

@@ -1,9 +1,9 @@
 ---
-title: three-avbd：WebGPU 刚体求解流水线
-excerpt: 沿 GPU 时间步追踪碰撞、CSR、染色、原对偶迭代和速度更新，分析排程与容量边界。
+title: three-avbd：WebGPU 刚体求解器
+excerpt: 追踪 WebGPU 物理步的状态、资源、阶段调度和提交，以及真实版本的容量和验证边界。
 date: '2026-10-18'
 category: Physics
-subtopic: ConstraintSolver
+subtopic: PhysicsImplementation
 tags:
   - AVBD
   - WebGPU
@@ -11,7 +11,7 @@ tags:
   - 碰撞检测
   - 图染色
   - 源码精读
-readTime: 阅读约65分钟
+readTime: 阅读约43分钟
 kind: source
 level: advanced
 pageType: source-analysis
@@ -20,17 +20,22 @@ aliases:
   - three-avbd GPU
   - WebGPU AVBD
   - three-avbd GPU 求解器详解 — 从碰撞、图染色到 AVBD 原对偶迭代与 WebGPU 优化
+  - three-avbd：WebGPU 刚体求解流水线
 prerequisites:
   - vbd-avbd-math
   - avbd-demo3d-implementation
   - iterative-linear-solvers
 nextArticles:
+  - three-avbd-collision-graph
+  - three-avbd-primal-dual
   - gpu-physics-plugin
 related:
   - collision-detection-gjk-epa-sat
   - jacobian-matrix
   - numerical-integration-methods
   - gpu-physics-plugin
+  - three-avbd-collision-graph
+  - three-avbd-primal-dual
 topics:
   - id: ue-chaos-physics
     stage: parallel
@@ -38,16 +43,20 @@ topics:
     order: 35
 sources:
   - title: three-avbd 固定版本：GpuSolver3D
-    url: 'https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts'
+    url: >-
+      https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts
   - title: three-avbd 固定版本：WGSL 原对偶求解
-    url: 'https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts'
+    url: >-
+      https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts
   - title: three-avbd 固定版本：优化实验记录
-    url: 'https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/docs/FINDINGS.md'
+    url: >-
+      https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/docs/FINDINGS.md
 featured: false
+reviewStatus: review
+readingOrder: 38
 ---
-three-avbd 将刚体碰撞、接触历史、局部块求解和对偶更新组织成 GPU 流水线。CPU 仍提供输入和资源管理，GPU 则通过缓冲、扫描、邻接与间接调度维持阶段之间的数据依赖。
 
-本文沿一次固定物理步逐阶段追踪真实源码，解释每个阶段读写什么、为什么需要同步，以及图染色、局部六维系统和缓存怎样影响数值行为。源码事实、性能模型与尚需运行验证的结论分别标明。
+three-avbd 将碰撞、邻接、局部求解与结果提交组织为一个 WebGPU 时间步。本篇集中说明参考版本、数据布局、阶段职责、资源生命周期与验证，碰撞和图构建、局部原对偶迭代分别进入深入参考。
 
 ## 范围与核心机制：它究竟在 GPU 上求什么
 
@@ -244,449 +253,17 @@ updateRefs 将当前位置/旋转与参考位姿比较；超过 $0.002$ 米或 $
 
 第一种不等于第二种，第二种也不等于第三种。
 
-## 宽相：两级空间哈希，而不是全对测试
+## 碰撞、接触缓存与并行依赖
 
-### 网格建立
+宽相产生候选对，窄相生成或复用接触。扫描与 CSR 组织邻接，图染色和间接调度确定局部求解的并行依赖。
 
-每个普通物体按中心进入一个格子，格坐标与 coarse/fine level 一起参与哈希。GPU 分三步形成桶内紧凑列表：
+本节完整内容已整理到[three-avbd：碰撞、缓存与并行图构建](./three-avbd-collision-graph.md#宽相两级空间哈希而不是全对测试)。
 
-1. gridCount 原子累加每个桶的对象数。
-2. exclusive scan 将桶计数变成区间偏移。
-3. gridScatter 将物体索引写入桶区间。
+## 局部块与原对偶迭代
 
-这是计数排序式的桶构建，不是对所有对象作比较排序。[wgsl-collision:78–115](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L78-L115)
+求解阶段先准备惯性目标和初值，再按颜色执行局部六维系统更新。原变量 sweep 与对偶更新交替处理接触与约束状态。
 
-哈希相等只表示落到同一个桶，探测时仍校验真实格坐标和 level，防止哈希冲突被误当成空间邻接。[wgsl-collision:235–274](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L235-L274)
-
-### 为什么要分两级
-
-CPU 根据半径分布选择 fine/coarse 尺寸，另将特别大的对象放入 large 列表。粗细两级共用表但有 level 区分。动态体半径参与 fine level 的选择，阈值取半径间中点以避免 f32 舍入将对象分到相反一侧。[gpu/solver:975–1034](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts#L975-L1034)
-
-半径分位数使用 Wirth selection；large 策略含 LARGE_FACTOR=2、MAX_LARGE=64 等实现常量，不是无限层级自适应树。[radii:1–56](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/radii.ts#L1-L56)
-
-**工程判断**：均匀尺寸对象适合规则网格；尺度跨度很大时，分级和 large 旁路降低单一粗网格的候选爆炸，但 large 数量、固定/动态比例及场景分布仍会影响成本。
-
-### 谁负责生成一对
-
-findPairs 主要由动态体主动探测，每级查询相邻 $3\times3\times3$ 格：
-
-- 同级动态体对由索引约定的一方生成。
-- 动态体与固定体由动态体负责。
-- fine/coarse 对由 fine 一侧负责。
-- large 对象走旁路；findFixedLarge 补齐固定 fine 对动态 coarse、固定 small 对动态 large 等组合。
-
-固定体仍然进入网格，只是不主动跑普通查询。不能将 dynamic-only probe 理解成“地板从宽相消失”。[wgsl-collision:235–315](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L235-L315)
-
-### 廉价拒绝到昂贵检测
-
-testPair 按顺序排除固定—固定、双向过滤不匹配、包围球不交、世界 AABB 不交、面轴分离以及显式 ignored pair，剩余才追加候选。[wgsl-collision:117–225](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L117-L225)
-
-ignored pair 可以关联关节状态：若原来禁碰撞的关节已经断裂，过滤判断允许它重新碰撞。过滤不是永久写死在一张不变表里。
-
-候选使用原子计数分配写入位置，超容量会设置溢出标记。**原子 append 保证分配索引不重复，不保证容量无限，也不保证跨设备追加顺序完全相同。**
-
-## 前缀和：三个阶段共用的基础设施
-
-对计数数组 $n_i$，exclusive scan 生成：
-
-$$
-s_i=\sum_{j<i}n_j
-$$
-
-于是第 $i$ 组写入 $[s_i,s_i+n_i)$，不再需要为每个元素保留独立动态数组。
-
-当前 scan 每块 512 个 u32，由 256 个线程各处理两个元素；局部使用共享内存 Hillis–Steele 型扫描，块和递归向上扫描，再逐级向下加块偏移。不是依赖 subgroup 的特定硬件实现，也不应误写成 Blelloch scan。[scan:1–55、64–122](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/scan.ts#L1-L122)
-
-它至少服务三处：
-
-- 网格桶的计数到偏移。
-- 每体邻接度数到 CSR 行偏移。
-- 颜色 histogram 到稳定桶地址。
-
-scratch 随递归层级分别分配，避免同一工作区在上下层存在错误别名。[scan:64–122](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/scan.ts#L64-L122)
-
-## 窄相：从相交判定到可稳定求解的接触流形
-
-### 盒体的十五轴 SAT
-
-两个 OBB 的候选分离轴包含六个面轴和九个叉积轴。对于单位轴 $\mathbf n$，盒体投影半径为：
-
-$$
-r(\mathbf n)=\sum_{k=1}^{3}h_k|\mathbf a_k\cdot\mathbf n|
-$$
-
-两盒中心差为 $\mathbf d$，分离量为：
-
-$$
-s=|\mathbf d\cdot\mathbf n|-r_A(\mathbf n)-r_B(\mathbf n)
-$$
-
-存在 $s>0$ 的有效轴即拒绝；接近平行造成的退化叉积轴会跳过。通过所有轴后，还要选出最合适的接触轴，不只是返回 true。[wgsl-collision:373–430、646–672](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L373-L672)
-
-faceBias 对面轴与边轴的竞争做偏置，避免数值噪声使本应稳定的面接触频繁切成边接触。这改变的是接触表示选择，不是增加求解迭代次数。[wgsl-collision:659–672](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L659-L672)
-
-### 面接触：裁剪出多个支撑点
-
-面—面路径采用 Sutherland–Hodgman 裁剪：选参考面和入射面，将入射多边形依次对参考侧平面裁剪。局部用最多八顶点的 ping-pong 数组，结果合并近重复点，最多生成八个接触点。[wgsl-collision:438–535](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L438-L535)
-
-多个点为平面支撑提供力臂。只保留“最深一点”会改变抗倾覆和摩擦力矩能力，不能仅因接触数少就认定是无损优化。
-
-### 边接触与球
-
-边—边路径计算两条线段的最近点。Sphere–sphere 与 sphere–box 使用专门几何路径；球心位于盒内时，选最近退出面，而不是把盒内最近点退化成零法向。[wgsl-collision:538–642](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L538-L642)
-
-球涉及的流形只有一个点，其锚点持久化策略也不同于盒体。后面求解中的球体旋转特殊处理，是为了避免滚动把法向误差“算出来”。
-
-### 凸包不是 GJK/EPA
-
-凸多面体路径测试面法向，并通过 Gauss-map 条件筛选有效边对，再做边轴 SAT。接触裁剪后优先保留最深点，并用最远点选择扩大覆盖，最终保留最多八点。Sphere–hull 另有表面最近点和内部最浅退出面处理。[wgsl-hull:127–186、211–290、318–404](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-hull.ts#L127-L404)
-
-GJK 在 Minkowski 差上用支撑点组成单纯形，判断原点与该凸集的关系；EPA 在适用状态下扩展包围原点的多面体，估计穿透方向与深度。下文仍按当前源码的实际形状路径解释，不能由算法常见性推断实现。
-
-## 持久化接触：跨帧继承什么，比“能碰撞”更重要
-
-### 配对哈希找到上步流形
-
-上步流形按两体编号插入哈希表。当前实现通过 atomicExchange 交换槽位，将旧占位继续向后探测；不是简单的 compareExchange 空槽插入。源码说明这一选择包含 Safari/Metal 编译兼容考虑。[wgsl-collision:336–370](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L336-L370)
-
-找到旧流形后，并不代表所有旧点都可照搬。新旧接触还要建立点级对应。
-
-### 特征键优先，最近点补救
-
-新点先按 feature key 匹配旧点，失败时可使用 nearest 匹配；距离阈值为较小盒体最短边的 5%。匹配成功可以继承乘子和罚参数。[layout:130–131](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L130-L131) [wgsl-collision:823–857](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L823-L857)
-
-非球体若上一帧处于 stick 状态，还会保留旧局部锚点，避免每帧重新生成接触点时把静摩擦的参考位置擦掉。球体不采用这套旧锚点保留，但仍可继承数值历史。[wgsl-collision:858–880](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L858-L880)
-
-**工程判断**：缓存必须同时维护“几何身份”和“力学历史”。仅恢复一个几何点，不能声称成功恢复了静摩擦与热启动。
-
-### 热启动衰减与质量相关下限
-
-跨步乘子和罚参数的基本衰减关系为：
-
-$$
-\boldsymbol\lambda_{\mathrm{start}}=\alpha\gamma\boldsymbol\lambda_{\mathrm{prev}},
-\qquad
-\mathbf k_{\mathrm{start}}\sim\gamma\mathbf k_{\mathrm{prev}}
-$$
-
-还要施加行对应的上下限。开启 massPenalty 时，接触法向罚参数下限来自较轻动态体的质量：
-
-$$
-k_{\min,n}=
-\operatorname{clamp}\left(
-\frac{\min(m_A^{\mathrm{dynamic}},m_B^{\mathrm{dynamic}})}{h^2},
-1,10^{10}
-\right)
-$$
-
-质量零的固定体不参与“较轻质量”竞争。这个下限使重物接触不至于从绝对很小的刚度缓慢爬升，但不能防止高速物体在碰撞检测之间穿过薄板。[wgsl-collision:689–744、871–880](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L689-L880)
-
-摩擦系数使用两体摩擦系数的几何平均：
-
-$$
-\mu=\sqrt{\mu_A\mu_B}
-$$
-
-法向记录由 B 指向 A；后续符号必须与这一约定一起理解。[wgsl-collision:803–817](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-collision.ts#L803-L817)
-
-## CSR 邻接：让刚体能快速找到全部约束
-
-局部刚体求解需要访问“连接到我身上的所有关节与流形”。GPU 先统计 degree，前缀和生成偏移，再填约束索引，组成 CSR：
-
-~~~text
-offsets[i] ... offsets[i+1]     第 i 个刚体的邻接区间
-adjacency[该区间]             关节或流形的索引
-~~~
-
-仅动态端点拥有求解邻接行；无效、断裂、关闭的关节不进入活跃图。三维拓扑项是 Manifold，不是每个 Contact 独立一条图边。[topology:61–107](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/wgsl-topology.ts#L61-L107) [3D accessors:291–311](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L291-L311)
-
-填充后，每体使用插入排序整理邻接：关节 ID 在前，接触按另一体编号及 secondary 排序；三维 secondary 恒为零。[topology:109–151](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/wgsl-topology.ts#L109-L151)
-
-为什么值得额外排序？浮点加法不满足结合律；原子填表的时间顺序若直接成为梯度累加顺序，就会把调度变化带入解。排序降低这种顺序噪声，但不能单独证明跨硬件位级一致。
-
-**取舍**：插入排序对短邻接行简单有效；高连接度刚体的局部排序和之后的累加仍可能成为长尾。这是按体并行架构固有的负载不均衡来源。
-
-## 图染色：在保留局部顺序性的同时获得并行
-
-### 图的点与边
-
-图顶点是动态刚体，图边来自两动态体之间的有效关节或流形。同色体不能共享直接约束，因而可以并行就地写各自状态。
-
-两个箱子都接触固定地板，并不因此互为动态图邻居：地板不参与动态状态更新。否则一块大地板会把大量互不接触的物体人为串行化。[topology:61–107、165–169](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/wgsl-topology.ts#L61-L169) [3D accessors:303–311](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L303-L311)
-
-当前 step 中没有单独的连通分量/Island 构建阶段。颜色分组不能直接称为传统 island solver，也不意味着已经具备整岛睡眠。
-
-### Jones–Plassmann 风格轮次
-
-每个体有由索引哈希得到的优先级，索引提供 tie-break。colorCompact 尝试整理旧颜色，colorMark 标记冲突或待处理体；随后在 AB/BA 双状态间交替：
-
-1. 检查未完成邻居的优先级。
-2. 最高优先级的候选成为本轮 winner。
-3. 从已稳定邻居颜色中选择最小可用颜色。
-4. 等待体留给后续轮次。
-
-可用颜色集合使用两个 u32 位掩码，最多 64 色。默认初始执行 16 轮，容量/轮次之后可根据诊断调整。[topology:155–260](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/wgsl-topology.ts#L155-L260) [gpu/solver:594、1680–1706](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts#L594-L1706)
-
-### 轮次不足不能伪装成安全回退
-
-颜色容量不足或轮次没完成时，代码会保留待处理状态、使用末端颜色并报告 clashes。**如果同色仍有直接相连的动态体，就地位姿读写不再满足无冲突前提。** 不能把这种状态解释为已经自动切换到安全 Jacobi。
-
-所以 clashes=0 是重要诊断条件；但它只验证染色层面的前提，不代表几何缓存、跨 dispatch 可见性、数值稳定性都已经证明正确。[topology:179–260](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/wgsl-topology.ts#L179-L260)
-
-### 稳定颜色桶
-
-颜色统计采用 256 线程 workgroup，计算组内同色 rank，按 color-major histogram 扫描，再 scatter 到颜色桶。相比完全依赖全局原子抢位置，它可以稳定桶内顺序。[topology:262–323](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/wgsl-topology.ts#L262-L323)
-
-**工程判断**：少颜色减少串行深度，大颜色提高吞吐；“尽可能少颜色”与“每桶负载均衡”不完全相同。应同时观察颜色数、桶大小分布和最大体邻接度。
-
-## 间接调度：哪些决定留在 GPU
-
-GPU 根据当前 pair/manifold 数和颜色桶大小写 dispatch 参数。CPU 预先编码各阶段，但不用每次读取接触数量，等待 mapAsync 完成后才决定下一阶段工作组数。[gpu/solver:1502–1581](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts#L1502-L1581) [shared layout:236–283](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd2d/gpu/layout.ts#L236-L283)
-
-三维 IA_CONTACTS 实际用 manifold count，IA_CONSTRAINTS 是 joint + manifold。dual 的一条流形任务会在内部处理多个接触点，不能将这些名字直接等同于逐点 dispatch。[3D layout:334–340](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L334-L340)
-
-同一 command encoder 内的先后 dispatch 保留阶段依赖；workgroupBarrier/storageBarrier 只能解决工作组范围问题，不能拿来替代任意工作组之间的全局阶段顺序。原主线通过不同颜色的独立 dispatch 表达这类边界；后面的稀疏融合会改变它。
-
-## 求解前准备：惯性目标与初值是两件事
-
-### 关节热启动
-
-warmStartJoints 计算本步开始约束误差，衰减乘子和罚参数，并将罚参数限制在数值范围及材料刚度以内。只回写改变的字段，避免把整个 160 字节记录反复写回。[wgsl-solve:219–236](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L219-L236)
-
-### 惯性目标
-
-动态体的位置惯性目标为：
-
-$$
-\mathbf y=\mathbf x_n+h\mathbf v_n+h^2\mathbf a
-$$
-
-这里**没有**匀加速运动学公式的 $1/2$；这是该离散变分目标的形式，不应为了“符合常识”在源码讲解里补上。角向目标通过 qadd 积分角速度。[wgsl-solve:269–288](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L269-L288)
-
-局部求解中的惯性能量可以概括为：
-
-$$
-E_{\mathrm{inertia}}=
-\frac{m}{2h^2}\|\mathbf x-\mathbf y\|^2+
-\frac{1}{2h^2}\Delta\boldsymbol\theta^\mathsf T
-\mathbf I_{\mathrm{diag}}\Delta\boldsymbol\theta
-$$
-
-这里角向是源码使用的小角度差与主惯量对角近似，不是完整流形上的精确旋转 Hessian。[wgsl-solve:383–405](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L383-L405)
-
-### 初值：自适应重力与 startAtRest
-
-求解初值通常外推速度，并根据沿 up 的历史加速度估计重力参与程度。慢速判据为：
-
-$$
-\|\mathbf v\|+\|\boldsymbol\omega\|r<0.1
-$$
-
-开启 startAtRest 时，这些体从步初位姿开始迭代，避免低迭代堆叠反复外推再纠正造成泵能。但是惯性目标仍包含重力，约束仍然计算。[wgsl-solve:290–310](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L290-L310)
-
-**不能解释成**“静止体清零速度、跳过求解”。它只改变迭代起点，不删除物理目标。
-
-### 帆板风力不是流体求解
-
-SHAPE_SAIL 按盒体碰撞，在局部 z 面受压差阻力，叠加较小的切向阻力与时空阵风；法向速度依赖使用近似隐式线性化以改善轻板稳定性。没有风场网格、压力 Poisson 或双向流固求解。[wgsl-solve:238–267](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L238-L267)
-
-## 原问题：每体组装一个局部六维系统
-
-### 块坐标下降的局部视角
-
-固定其他刚体当前位姿，只更新刚体 $i$：
-
-$$
-\Delta\mathbf q_i=
-\begin{bmatrix}\Delta\mathbf x_i\\\Delta\boldsymbol\theta_i\end{bmatrix},
-\qquad
-\mathbf H_i\Delta\mathbf q_i=\mathbf g_i
-$$
-
-求解后位置减去线性增量，旋转用负角增量更新。这里右侧按能量梯度累积，因此更新是减号。[wgsl-solve:383–501](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L383-L501)
-
-Acc 保存线性、角向、交叉块及两个右端向量，不显式生成全场景稀疏矩阵。惯性先贡献 $m/h^2$ 和主惯量除以 $h^2$ 的对角项，再累加本体所有约束。
-
-### 单行约束如何进入局部矩阵
-
-设一行 Jacobian 为：
-
-$$
-\mathbf J=
-\begin{bmatrix}\mathbf l\\\mathbf a\end{bmatrix},
-\qquad
-f=kC+\lambda
-$$
-
-对应局部贡献的主干为：
-
-$$
-\mathbf g\mathrel{+}=\mathbf Jf,\qquad
-\mathbf H\mathrel{+}=k\mathbf J\mathbf J^\mathsf T
-$$
-
-这形成线性块 $k\mathbf l\mathbf l^\mathsf T$、角向块 $k\mathbf a\mathbf a^\mathsf T$ 与交叉块 $k\mathbf l\mathbf a^\mathsf T$。[wgsl-solve:40–59](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L40-L59)
-
-这里的 Jacobian 是约束误差对当前刚体局部平移、旋转增量的导数；它把六维小变化映射为约束误差变化。接下来的 GPU 装配将这些固定尺寸的局部导数累加到寄存器中的梯度与矩阵。
-
-### 关节与弹簧不是同一套行数
-
-- 球铰位置约束使用三条行，角向力臂来自锚点叉积。
-- 角度锁定在启用时增加角向行，torqueArm 负责将角向量纲与力/阈值联系起来。
-- 弹簧沿当前长度方向一条行，直接使用材料刚度；后面的 dual 不为它做普通关节式乘子更新。
-- 关节部分几何刚度采用对角 lump 处理，不是完整无近似二阶导。
-
-实现位置：[wgsl-solve:63–149、506–510](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L63-L510)。因此“所有约束都按同一个 ALM 硬约束公式跑”是不准确的。
-
-## 接触求解：线性化误差、单边法向与圆形摩擦锥
-
-### 从旧锚点估计当前约束
-
-对于接触基的一条轴 $\mathbf l$，代码的误差结构是：
-
-$$
-C^*=(1-\alpha)C_0+
-\mathbf l\cdot(\Delta\mathbf x_A-\Delta\mathbf x_B)
-+(\mathbf r_A\times\mathbf l)\cdot\Delta\boldsymbol\theta_A
-+(\mathbf r_B\times(-\mathbf l))\cdot\Delta\boldsymbol\theta_B
-$$
-
-$C_0$ 是步开始时的接触误差，含接触 margin；$\Delta$ 相对于本步 initial pose。法向与两条切向分别计算。[wgsl-solve:180–205](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L180-L205)
-
-盒体力臂使用当前旋转；涉及球的接触使用步开始旋转，避免球的滚动使 Taylor 法向行产生虚假分离并注入能量。[wgsl-solve:181–190](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L181-L190)
-
-### 单边法向的负号
-
-先计算 $\mathbf F=\mathbf k\odot\mathbf C^*+\boldsymbol\lambda$，再：
-
-$$
-F_n\leftarrow\min(F_n,0)
-$$
-
-此实现用负法向标量表示承载分支。不能脱离法向、Jacobian 与梯度更新约定，将负数误解为“吸引力”。
-
-### 摩擦锥投影
-
-切向二维向量整体约束到圆盘：
-
-$$
-\|\mathbf F_t\|\le\mu|F_n|
-$$
-
-超界时按长度比例缩放，而不是分别将两条切向裁剪为方形区域。dual 再据此区分滑动与粘着状态。[wgsl-solve:206–214、580–601](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L206-L601)
-
-**重要近似**：组装矩阵仍以原罚参数计算行外积，没有求出 clamp 与摩擦锥投影的完整精确导数。因此应称作带投影力的局部近似牛顿系统，不能说是精确摩擦非线性 Hessian。
-
-## 局部线性求解：展开 LDLᵀ 与数值保护
-
-每体使用手工展开的六维 LDLᵀ 分解，避免通用动态矩阵库和循环寻址。分解、前代、对角求解、回代都在 shader 内完成。[wgsl-solve:447–501](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L447-L501)
-
-其数学骨架为 $\mathbf H=\mathbf L\mathbf D\mathbf L^\mathsf T$。在做数值保护前，递推关系是：
-
-$$
-D_k=H_{kk}-\sum_{j<k}L_{kj}^2D_j,\qquad
-L_{ik}=\frac{H_{ik}-\sum_{j<k}L_{ij}L_{kj}D_j}{D_k}
-$$
-
-随后依次解 $\mathbf L\mathbf y=\mathbf g$、$\mathbf D\mathbf z=\mathbf y$、$\mathbf L^\mathsf T\Delta\mathbf q=\mathbf z$。矩阵固定为六维，代码直接展开这些表达式，不需要为每体动态分配矩阵存储。
-
-f32 下，密集接触的消去可能出现很小或负 pivot。当前对第二到第六个 pivot 使用：
-
-$$
-D_k\leftarrow\max(D_k,10^{-5}A_{kk}),
-\qquad k=2,\ldots,6
-$$
-
-第一个 pivot 直接来自首对角项，不应写成“所有 pivot 都统一 clamp”。实现没有通用选主元、线搜索或自适应信赖域。
-
-这一保护是数值正则化，不是对所有坏输入的物理正确性证明。若状态因容量截断、无效几何或极端步长出错，pivot floor 不能替代上游诊断。[FINDINGS:254–285](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/docs/FINDINGS.md#L254-L285) [pivot regression:15 起](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/tests-gpu/pivot.gpu.test.ts#L15)
-
-### 四元数不是精确 log/exp
-
-当前 qsub 与 qadd 分别近似：
-
-$$
-\operatorname{qsub}(a,b)=2\,\operatorname{vec}(ab^{-1})
-$$
-
-$$
-\operatorname{qadd}(q,\boldsymbol\theta)=
-\operatorname{normalize}\left(q+\frac12(\boldsymbol\theta,0)q\right)
-$$
-
-这是小角度差与一阶旋转向量积分后归一化，不是精确 quaternion logarithm/exponential。[layout:266–274](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L266-L274)
-
-大角速度、单步大旋转时，应优先测试减小物理步长，而不是把该近似当作任意大旋转下都精确的 Lie-group 方法。
-
-## 颜色顺序与多 lane 协作
-
-### 颜色间像 Gauss–Seidel，颜色内并行
-
-一轮先执行颜色 0，再颜色 1，直到末色。相邻颜色读取前面刚体已更新的位姿，相比把所有刚体统一读旧状态，有更强的信息传播；同色独立刚体则并行。[gpu/solver:1568–1581](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts#L1568-L1581)
-
-这不等同于 CPU reference 的固定逐体次序。若需要逐步比较，应统一色序或建立染色版本 oracle，而不是把执行次序差异都判成错误。
-
-### 为什么一个刚体不总只占一个线程
-
-大颜色桶有足够刚体填满 GPU；小桶可能只有少数高连接度体，单线程逐一读取所有邻居会形成依赖长链。实现据桶大小为每体分配 1、2、4 或 8 个 lane：
-
-1. 各 lane 分担不同 CSR 邻接项。
-2. 每项流形内部再遍历它的接触点。
-3. 部分 Acc 写共享内存并归约。
-4. lane 0 完成 LDLᵀ 并回写。
-
-并不是给每个接触点分一个线程，也不是八个线程同时写同一刚体位姿。[layout:314–332](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L314-L332) [wgsl-solve:347–445](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L347-L445)
-
-主机 primalLanes 阈值默认是 $2^{31}$、$2^{15}$、$2^{12}$，具体 lane 选择由打包规则传给 shader。因此默认配置下，常规规模颜色桶通常走 2/4/8 lane，不能把“支持一体一线程”误读成它是所有常见场景的实际默认选择。[gpu/solver:481–487](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts#L481-L487)
-
-**工程取舍**：更多 lane 缩短单体累加链，却增加共享内存、归约、屏障与活跃线程开销。最佳阈值依赖颜色分布、邻接度和 GPU，而不是“越多线程越快”。
-
-## 对偶更新：让下一轮更强地满足约束
-
-### 硬关节、有限刚度与弹簧
-
-硬关节行的核心可概括为：
-
-$$
-\lambda^{k+1}=\lambda^k+k^kC^*
-$$
-
-罚参数按违反量提高：
-
-$$
-k^{k+1}=\min(k^k+\beta|C^*|,\ k_{\mathrm{limit}})
-$$
-
-但必须加上条件：硬行与有限材料刚度行的乘子处理不同，罚参数受材料上限和数值上限限制；Spring 不走普通关节 dual。因此不能用上面两式覆盖全部约束类型。[wgsl-solve:506–578](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L506-L578)
-
-### 接触对偶
-
-每个流形重新计算接触力，将经过单边/摩擦锥投影的结果写为新乘子。法向实际承载时才增加法向罚参数；切向仍在摩擦锥内部时才按误差增加对应罚参数，stick 标记还检查切向误差阈值。[wgsl-solve:580–601](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L580-L601)
-
-这避免对滑动方向无休止增加静摩擦罚刚度。并不是“每一行每轮都无条件变硬”。
-
-### 固定预算，不是残差早停
-
-主机按 iterations 跑固定次数，没有每轮将全局残差读回 CPU 以判断收敛。优点是预算可预期、无迭代内回读；代价是复杂场景可能未收敛，简单场景也不会自动提前结束。[gpu/solver:1568–1581](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/solver.ts#L1568-L1581)
-
-“能在十次内看起来稳定”与“数学上达到指定误差阈值”是两个不同验收标准。
-
-## 屈服、塑性和断裂：约束状态也在 GPU 演化
-
-角向关节可配置 yield、fracture 与 breakBend。超过 yield 时，角向力被裁到阈值，当前相对旋转成为新的 rest，角向初始误差被重置，避免下一轮仍强拉回原始姿态。[wgsl-solve:506–578](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L506-L578)
-
-restStart 保留建立关节时的相对旋转，当前 rest 则能塑性改变。bend 描述 restStart 到 rest 的**净偏转**，不是将每次弯曲角度累加成疲劳损伤。[layout:27–80](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/layout.ts#L27-L80)
-
-断裂后相关 stiffness、penalty、lambda 清零，下一物理步拓扑与过滤便可反映约束失活。GPU 已发生断裂，不必等待 JavaScript 回调才停止施力；应用侧断裂通知要等异步回读。[wgsl-solve:506–578](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/avbd3d/gpu/wgsl-solve.ts#L506-L578) [World:1096–1152](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/src/lib/world.ts#L1096-L1152)
-
-能力边界：
-
-- 当前塑性重点是角向 rest 演化，不是通用连续体弹塑性。
-- breakBend 不是低周疲劳模型。
-- fracture 阈值须按代码的 angular force、torqueArm 与负阈值分支理解，不可直接当作任意单位的扭矩。
-- 没有从这些关节参数自动得到 FEM 断裂或裂纹扩展。
-
-相关设计记录：[FINDINGS:68–252](https://github.com/sbobyn/three-avbd/blob/2bb1a318e9aad03640b4bce5b5d222484f0925f7/docs/FINDINGS.md#L68-L252)。
+本节完整内容已整理到[three-avbd：局部系统与原对偶迭代](./three-avbd-primal-dual.md#求解前准备惯性目标与初值是两件事)。
 
 ## 速度重建、提交与资源生命周期
 
@@ -1055,3 +632,5 @@ bench-scenes 的 jointedDrop 是关节刚体 stand-in；ragdollCloth 使用薄�
 - [线性系统的迭代求解](./iterative-linear-solvers.md)
 - [凸体碰撞检测：SAT、GJK 与 EPA](./collision-detection-gjk-epa-sat.md)
 - [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)
+- [three-avbd：碰撞、缓存与并行图构建](./three-avbd-collision-graph.md)
+- [three-avbd：局部系统与原对偶迭代](./three-avbd-primal-dual.md)

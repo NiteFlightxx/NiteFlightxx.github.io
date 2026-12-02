@@ -1,5 +1,5 @@
 ---
-title: SPH 流体：核插值、压力与边界
+title: SPH：核插值、密度与压力
 excerpt: 从粒子核插值建立密度与压力离散，比较边界处理和不可压缩变体。
 date: '2026-09-06'
 category: Physics
@@ -16,12 +16,17 @@ level: advanced
 pageType: guide
 aliases:
   - SPH 流体模拟详解 — 从核函数插值到 Navier-Stokes 离散与不可压缩变体
+  - SPH 流体：核插值、压力与边界
 prerequisites:
   - fluid-dynamics
 nextArticles:
   - pbf-fluid-simulation
-related: [partial-differential-equations, continuum-mechanics]
+related:
+  - partial-differential-equations
+  - continuum-mechanics
 sources: []
+reviewStatus: review
+readingOrder: 32
 ---
 SPH 用随流动移动的粒子和有限支撑核函数近似连续场。粒子既携带质量和速度，也通过邻域共同估计密度、压力梯度与黏性作用。
 

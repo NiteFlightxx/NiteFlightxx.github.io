@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, Filter, Focus, LocateFixed, Minus, Plus, Search, X } from 'lucide-react';
 import type { KnowledgeGraph as GraphData, KnowledgeGraphNode } from '../types';
+import { knowledgeCategoryZh } from '../lib/taxonomy';
 
 const BASE_URL = import.meta.env.BASE_URL;
 const WIDTH = 1200;
@@ -37,7 +38,7 @@ function layoutNodes(nodes: KnowledgeGraphNode[]): Map<string, Point> {
 export default function KnowledgeGraph() {
   const [data, setData] = useState<GraphData | null>(null);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState(knowledgeCategoryZh('Physics'));
   const [pageType, setPageType] = useState('all');
   const [selected, setSelected] = useState<KnowledgeGraphNode | null>(null);
   const [center, setCenter] = useState<string | null>(null);
@@ -47,7 +48,9 @@ export default function KnowledgeGraph() {
   const svgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    setCenter(new URLSearchParams(window.location.search).get('center'));
+    const selected = new URLSearchParams(window.location.search).get('center');
+    setCenter(selected);
+    if (selected) setCategory('all');
     fetch(`${BASE_URL}knowledge-graph.json`).then((response) => response.json() as Promise<GraphData>).then(setData).catch(() => setData(null));
   }, []);
 

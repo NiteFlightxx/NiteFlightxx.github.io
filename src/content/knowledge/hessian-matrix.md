@@ -1,30 +1,36 @@
 ---
-title: 二阶近似与 Hessian 矩阵
+title: Hessian 与二阶优化
 excerpt: 通过局部二次模型理解曲率、正定性与 Newton 步，以及线性求解的作用。
 date: '2026-06-29'
 category: Mathematics
-subtopic: Calculus
+subtopic: DifferentialOptimization
 tags:
   - 数学
   - 微积分
   - 最优化
   - 海森矩阵
   - 牛顿法
-readTime: 阅读约5分钟
+readTime: 阅读约13分钟
 kind: theory
 level: intermediate
 pageType: guide
 aliases:
   - 海森矩阵详解 — 从二阶导数到曲率、极值判定与牛顿法的统一框架
+  - 二阶近似与 Hessian 矩阵
 prerequisites:
   - calculus-foundations
   - jacobian-matrix
 nextArticles:
+  - constrained-optimization
   - iterative-linear-solvers
-related: []
+  - vbd-avbd-math
+related:
+  - calculus-foundations
 sources:
   - title: Boyd and Vandenberghe — Convex Optimization
     url: 'https://web.stanford.edu/~boyd/cvxbook/'
+reviewStatus: review
+readingOrder: 4
 ---
 梯度描述函数的一阶变化，Hessian 描述梯度怎样随位置变化。把这些二阶导数组合成局部二次模型，才能进一步讨论曲率、驻点、步长和 Newton 更新。
 
@@ -158,8 +164,55 @@ $$
 
 本文不将二次算例的性质推广为任意物理或优化系统的运行保证。导数映射见Jacobian，线性子问题见迭代求解，材料与约束的局部导数见VBD/AVBD。凸性判据可对照 [Boyd 与 Vandenberghe《Convex Optimization》](https://web.stanford.edu/~boyd/cvxbook/)中的二阶条件。
 
+## 从一阶变化到二阶变化
+
+### 二阶导数与 Hessian
+
+以微分基础中的椭圆碗 $f(x,y)=x^2+2y^2$ 为例，梯度及其变化为
+
+$$
+\nabla f=\begin{bmatrix}2x\\4y\end{bmatrix},\qquad
+H=\begin{bmatrix}2&0\\0&4\end{bmatrix}.
+$$
+
+沿 $y$ 方向，梯度变化比沿 $x$ 更快，这与等高线在 $y$ 方向更紧密一致。
+
+### 从切平面到局部二次模型
+
+对二阶连续可微函数，局部展开为
+
+$$
+f(\mathbf{x}+\mathbf{s})
+=f(\mathbf{x})+\nabla f^{\mathsf T}\mathbf{s}
++\tfrac12\mathbf{s}^{\mathsf T}H\mathbf{s}
++o(\|\mathbf{s}\|^2).
+$$
+
+$o(\|\mathbf{s}\|^2)$ 表示余项相对 $\|\mathbf{s}\|^2$ 趋于零。对本例这个精确二次函数，余项就是零。在 $(1,1)$ 处，完整变化量为
+
+$$
+\Delta f=2s_x+4s_y+s_x^2+2s_y^2.
+$$
+
+若取 $(s_x,s_y)=(0.1,-0.05)$，一阶项相消，但真实变化为 $0.015$。切线方向只保证一阶变化为零，不保证走一段直线后还留在原等高线上。
+
+### 曲率与 Newton 方向
+
+在驻点附近，若所有方向二次项均为正，则该点具有严格局部极小的充分条件；有正有负则是鞍点。二次项为零的方向需要继续分析，不能只凭 Hessian 判定。
+
+把局部二次模型对 $\mathbf{s}$ 的梯度设为零，得到
+
+$$
+H\mathbf{s}=-\nabla f.
+$$
+
+这是 Newton 最优化的线性子问题。工程上应求解该方程，不是先显式构造完整逆矩阵。对椭圆碗，由于模型精确且 Hessian 正定，完整步直接到原点；一般非线性函数没有这个一步性质。
+
+梯度决定当前的一阶响应，Hessian 描述这个响应如何随位置改变。局部 Hessian 正定可使二次模型具有唯一最小值；离开局部邻域后仍需重新求导并检查实际下降，不能仅凭一个矩阵就保证全局收敛。
+
 ## 延伸查阅
 
 - [线性系统的迭代求解](./iterative-linear-solvers.md)
 - [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
 - [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)
+- [微分基础：函数、导数与梯度](./calculus-foundations.md)

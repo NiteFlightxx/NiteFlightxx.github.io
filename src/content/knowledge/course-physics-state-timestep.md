@@ -1,19 +1,24 @@
 ---
-title: "状态与时间步：从速度到位置"
-excerpt: "用匀速运动解释状态更新、单位与固定步长，区分模拟时间和渲染帧。"
-date: "2026-10-21"
-category: "Physics"
-subtopic: "RigidBodyDynamics"
-tags: ["刚体物理", "时间步", "状态更新"]
-readTime: "阅读约12分钟"
-redirectTo: "differential-equations"
-contentRole: "lesson"
-kind: "theory"
-level: "foundation"
+title: 状态与时间步：从速度到位置
+excerpt: 用匀速运动解释状态更新、单位与固定步长，区分模拟时间和渲染帧。
+date: '2026-10-21'
+category: Mathematics
+subtopic: NumericalComputing
+tags:
+  - 刚体物理
+  - 时间步
+  - 状态更新
+readTime: 阅读约12分钟
+redirectTo: differential-equations
+contentRole: lesson
+kind: theory
+level: foundation
 prerequisites: []
 nextArticles: []
-pageType: "guide"
-aliases: ["把运动写成一次时间步：位置为什么要乘以时间？"]
+pageType: guide
+aliases:
+  - 把运动写成一次时间步：位置为什么要乘以时间？
+reviewStatus: review
 ---
 运动模拟首先需要回答两个问题：保存什么状态，以及这次推进了多长时间。下面从匀速运动说明位置更新，再用固定步长累积器区分渲染帧和模拟步；受力、误差与稳定性分别转到[ODE](./differential-equations.md)和[数值积分](./numerical-integration-methods.md)。
 

@@ -1,9 +1,9 @@
 ---
-title: Chaos 运动学同步：线程与状态镜像
+title: Chaos：运动学目标与线程同步
 excerpt: 围绕 SyncKinematicOnGameThread 的三态配置，追踪目标设置与物理结果回写。
 date: '2026-07-02'
 category: Physics
-subtopic: ChaosPhysics
+subtopic: PhysicsImplementation
 tags:
   - Chaos
   - 运动学
@@ -17,6 +17,7 @@ level: advanced
 pageType: source-analysis
 aliases:
   - UE Chaos 运动学同步详解 — P.Chaos.SyncKinematicOnGameThread 的三态控制与双路径镜像
+  - Chaos 运动学同步：线程与状态镜像
 prerequisites:
   - ue-chaos-physics-engine
 nextArticles: []
@@ -27,6 +28,8 @@ topics:
     role: source
     order: 10
 sources: []
+reviewStatus: review
+readingOrder: 36
 ---
 运动学刚体的目标变换由外部驱动提供，而游戏侧和物理侧可能保存不同时间点的状态。同步问题的核心是：本次由谁写入目标、哪份状态可被读取，以及何时把物理结果镜像回游戏对象。
 

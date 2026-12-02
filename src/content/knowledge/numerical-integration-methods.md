@@ -2,8 +2,8 @@
 title: 数值积分：方法、误差与稳定性
 excerpt: 比较 Euler、Verlet 与 Runge–Kutta 的离散更新，区分精度、稳定性和能量行为。
 date: '2026-06-25'
-category: Physics
-subtopic: RigidBodyDynamics
+category: Mathematics
+subtopic: NumericalComputing
 tags:
   - 物理
   - 数值积分
@@ -18,9 +18,16 @@ pageType: guide
 aliases:
   - 物理模拟数值积分方法详解 — 从欧拉到 RK4 与 XPBD
 prerequisites:
-  - particle-dynamics
-nextArticles: []
-related: [differential-equations, rigid-body-dynamics, deformable-body-dynamics, fluid-dynamics, pbd-xpbd-math, iterative-linear-solvers]
+  - differential-equations
+nextArticles:
+  - physics_constraints_deep_dive
+related:
+  - differential-equations
+  - rigid-body-dynamics
+  - deformable-body-dynamics
+  - fluid-dynamics
+  - pbd-xpbd-math
+  - iterative-linear-solvers
 topics:
   - id: ue-chaos-physics
     stage: foundation
@@ -31,6 +38,8 @@ sources:
     url: 'https://www.unige.ch/~hairer/poly_geoint/intro.pdf'
   - title: Baraff：隐式积分
     url: 'https://www.cs.cmu.edu/~baraff/sigcourse/notese.pdf'
+reviewStatus: review
+readingOrder: 8
 ---
 已知当前状态与它的变化率，如何计算有限时间后的近似状态？这就是时间积分需要解决的问题。它决定状态更新方式，同时引入截断误差、稳定性限制和计算成本。
 

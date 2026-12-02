@@ -1,9 +1,9 @@
 ---
-title: 弹性杆：材料标架与位置约束
+title: 弹性杆：材料标架与弯扭
 excerpt: 从中心线与材料标架理解弯曲和扭转，再推导离散 Darboux 向量与约束求解。
 date: '2026-09-06'
 category: Physics
-subtopic: ConstraintSolver
+subtopic: Deformables
 tags:
   - 弹性杆
   - PBD
@@ -16,17 +16,22 @@ level: advanced
 pageType: guide
 aliases:
   - 基于位置的弹性杆详解 — Kirchhoff 杆、Darboux 向量与 PBD 约束求解
+  - 弹性杆：材料标架与位置约束
 prerequisites:
   - pbd-xpbd-math
   - vbd-avbd-math
 nextArticles: []
-related: [deformable-body-dynamics, continuum-mechanics]
+related:
+  - deformable-body-dynamics
+  - continuum-mechanics
 topics:
   - id: ue-chaos-physics
     stage: constraint
     role: algorithm
     order: 50
 sources: []
+reviewStatus: review
+readingOrder: 26
 ---
 细长物体既会沿中心线弯曲，也会绕自身轴扭转。完整材料状态因此需要位置之外的方向信息：材料标架记录横截面，Darboux 向量描述相邻标架的相对变化。
 

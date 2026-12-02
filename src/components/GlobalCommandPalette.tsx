@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Clock3, Command, CornerDownLeft, Network, Search, X } from 'lucide-react';
 import type { KnowledgeManifestEntry } from '../types';
 import { readReaderState, updateReaderState } from '../lib/readerState';
+import books from '../data/books.json';
+import { slug as headingSlug } from 'github-slugger';
 
 const BASE_URL = import.meta.env.BASE_URL;
 
@@ -15,7 +17,18 @@ interface PaletteResult {
 
 function fallbackSearch(entries: KnowledgeManifestEntry[], query: string): PaletteResult[] {
   const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return entries
+  const bookResults = books.flatMap(book => book.chapters.flatMap(chapter => {
+    const url = `${BASE_URL}knowledge/books/${book.id}/${chapter.slug}/`;
+    return [
+      { id: url, title: chapter.title, excerpt: chapter.goal, url, meta: book.title },
+      ...chapter.lectures.map((lecture, index) => ({
+        id: url + '#' + headingSlug(lecture), title: lecture, excerpt: chapter.title,
+        url: url + '#' + headingSlug(lecture), meta: `${book.title} · ${chapter.number}.${index + 1}`,
+      })),
+    ];
+  })).filter(item => terms.every(term => [item.title, item.excerpt, item.meta].join(' ').toLocaleLowerCase().includes(term)))
+    .sort((a, b) => Number(b.title.includes(query)) - Number(a.title.includes(query)));
+  const references = entries
     .map((entry) => {
       const haystack = [entry.title, entry.summary, entry.categoryLabel, entry.subtopicLabel, ...entry.tags, ...entry.aliases]
         .filter(Boolean)
@@ -34,6 +47,7 @@ function fallbackSearch(entries: KnowledgeManifestEntry[], query: string): Palet
       url: entry.url,
       meta: `${entry.categoryLabel} · ${entry.subtopicLabel ?? entry.pageType}`,
     }));
+  return [...bookResults, ...references].slice(0, 12);
 }
 
 function highlightMatch(value: string, query: string): React.ReactNode {
@@ -96,7 +110,7 @@ export default function GlobalCommandPalette() {
 
   const quickLinks = useMemo<PaletteResult[]>(() => [
     { id: 'research', title: '研究', excerpt: '自主项目、算法研究与源码专题', url: `${BASE_URL}research/`, meta: '常用入口' },
-    { id: 'knowledge', title: '知识', excerpt: '搜索文档、按领域筛选，继续收藏与阅读', url: `${BASE_URL}knowledge/library/`, meta: '常用入口' },
+    { id: 'knowledge', title: '知识库', excerpt: '按主题浏览文档、搜索及继续阅读', url: `${BASE_URL}knowledge/`, meta: '常用入口' },
     { id: 'toy', title: 'TOY', excerpt: '动手体验物理、视觉与交互实验', url: `${BASE_URL}about/`, meta: '常用入口' },
     ...entries.filter((entry) => entry.featured).slice(0, 4).map((entry) => ({ id: entry.slug, title: entry.title, excerpt: entry.summary, url: entry.url, meta: `精选 · ${entry.categoryLabel}` })),
   ], [entries]);
@@ -117,13 +131,16 @@ export default function GlobalCommandPalette() {
         if (!cancelled) {
           // Renamed articles keep previous titles as manifest aliases. Pagefind
           // indexes rendered content, so use aliases when full-text has no hits.
-          setResults(loaded.length ? loaded.map((item: any, index: number) => ({
+          const fullText = loaded.map((item: any, index: number) => ({
             id: item.url || String(index),
             title: item.meta?.title || item.sub_results?.[0]?.title || '未命名页面',
             excerpt: item.excerpt || '',
             url: item.url,
             meta: item.meta?.category || '全文搜索',
-          })) : fallbackSearch(entries, normalized));
+          }));
+          const fallback = fallbackSearch(entries, normalized);
+          setResults([...fallback.filter(item => item.url.includes('/knowledge/books/')), ...fullText, ...fallback]
+            .filter((item, index, all) => all.findIndex(candidate => candidate.url === item.url) === index).slice(0, 12));
         }
       } catch {
         if (!cancelled) setResults(fallbackSearch(entries, normalized));

@@ -12,7 +12,7 @@ const { domain } = Astro.props;
 const entries = await getCollection('knowledge', entry => !entry.data.draft && !entry.data.redirectTo);
 const groups = readingGroups(entries.map(entry => ({ slug: entry.slug, title: entry.data.title })));
 const group = groups.find(group => group.domain === domain.slug);
-const firstSlug = group?.sections[0]?.articles[0]?.slug;
+const firstSlug = domain.slug === 'engine' ? 'ue-niagara-parameters' : group?.sections[0]?.articles[0]?.slug;
 const entry = entries.find(entry => entry.slug === firstSlug) ?? entries.find(entry => entry.data.category === domain.data.category);
 ---
 {entry ? <KnowledgeDocument entry={entry} indexBody={false} /> : <Layout title={`${domain.data.title} · NITE`}>

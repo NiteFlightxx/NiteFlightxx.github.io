@@ -3,7 +3,7 @@ title: 凸体碰撞检测：SAT、GJK 与 EPA
 excerpt: 从投影与支撑映射推导凸体相交、距离和穿透查询，明确退化、容差与输出边界。
 date: '2026-07-08'
 category: Physics
-subtopic: Collision
+subtopic: RigidContact
 tags:
   - 碰撞检测
   - GJK
@@ -30,6 +30,8 @@ topics:
 sources:
   - title: Eberly：分离轴方法
     url: 'https://www.geometrictools.com/Documentation/MethodOfSeparatingAxes.pdf'
+reviewStatus: review
+readingOrder: 17
 ---
 两个凸体是否分离、相距多远、穿透后沿哪个方向推出，是不同的几何查询。SAT 从投影寻找分离证据，GJK 从支撑点和单纯形寻找最近点，EPA 在适用条件下扩展包围原点的多面体。
 

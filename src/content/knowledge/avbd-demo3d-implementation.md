@@ -1,9 +1,9 @@
 ---
-title: avbd-demo3d：刚体求解器实现
+title: avbd-demo3d：CPU 刚体 AVBD
 excerpt: 沿原生 AVBD 项目追踪惯性预测、刚体块更新、接触流形与热启动。
 date: '2026-07-03'
 category: Physics
-subtopic: ConstraintSolver
+subtopic: PhysicsImplementation
 tags:
   - AVBD
   - 刚体动力学
@@ -17,6 +17,7 @@ level: advanced
 pageType: source-analysis
 aliases:
   - AVBD 工程实现详解 — 从变分原理到刚体增广拉格朗日求解器（avbd-demo3d 源码精读）
+  - avbd-demo3d：刚体求解器实现
 prerequisites:
   - vbd-avbd-math
 nextArticles:
@@ -28,6 +29,8 @@ topics:
     role: practice
     order: 40
 sources: []
+reviewStatus: review
+readingOrder: 37
 ---
 avbd-demo3d 用刚体的位置与局部旋转构造六自由度更新块。一次时间步先建立惯性预测，再在碰撞与约束数据上交替更新刚体块和对偶状态，最后重建速度。
 

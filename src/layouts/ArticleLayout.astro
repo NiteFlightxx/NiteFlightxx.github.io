@@ -54,6 +54,7 @@ interface Props {
     nextArticles: { slug: string; title: string }[];
   };
   currentSlug: string;
+  bookChapter?: boolean;
   backlinks?: { slug: string; title: string }[];
   outgoingLinks?: { slug: string; title: string }[];
   sources?: KnowledgeSource[];
@@ -84,6 +85,7 @@ const {
   topicContext,
   learningLinks,
   currentSlug,
+  bookChapter = false,
   backlinks = [],
   sources = [],
   historyUrl,
@@ -127,11 +129,11 @@ const {
       <main id="main-content" class="reader-main min-w-0">
         <div class="document-mobile-bars">
           <details class="document-mobile-navigation rounded-lg border border-border-subtle">
-            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">文档目录</summary>
+            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">{bookChapter ? '全书章节' : '文档目录'}</summary>
             <div class="border-t border-border-subtle p-3"><DocumentNavigation groups={readingGroups} current={currentSlug} /></div>
           </details>
           <details class="document-reader-tools rounded-lg border border-border-subtle">
-            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">目录与设置</summary>
+            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">{bookChapter ? '讲义目录与设置' : '目录与设置'}</summary>
             <div class="space-y-3 border-t border-border-subtle p-3">
               <ArticleToc client:load headings={headings} lang={lang} />
               <ReaderActions client:media="(max-width: 1559px)" slug={currentSlug} title={title} category={category} url={canonicalPath} />
@@ -177,11 +179,11 @@ const {
         <slot />
 
         {readingContext && (readingContext.previous || readingContext.next) && <nav class="document-adjacent" aria-label="顺序阅读" data-pagefind-ignore>
-          {readingContext.previous && <a href={articleHref(readingContext.previous.slug)}><span>上一篇</span>{readingContext.previous.title}</a>}
-          {readingContext.next && <a href={articleHref(readingContext.next.slug)}><span>下一篇</span>{readingContext.next.title}</a>}
+          {readingContext.previous && <a href={articleHref(readingContext.previous.slug)}><span>{bookChapter ? '上一章' : '上一篇'}</span>{readingContext.previous.title}</a>}
+          {readingContext.next && <a href={articleHref(readingContext.next.slug)}><span>{bookChapter ? '下一章' : '下一篇'}</span>{readingContext.next.title}</a>}
         </nav>}
 
-        {!readingContext && learningLinks && (learningLinks.prerequisites.length > 0 || learningLinks.nextArticles.length > 0) && (
+        {(!readingContext || readingContext.section.mode === 'reference') && learningLinks && (learningLinks.prerequisites.length > 0 || learningLinks.nextArticles.length > 0) && (
           <section class="mt-12 pt-8 border-t border-border-subtle grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="文章学习关系">
             {learningLinks.prerequisites.length > 0 && (
               <div>
@@ -227,13 +229,13 @@ const {
         </div>}
 
         {/* Tag cloud */}
-        <div class="mt-12 pt-8 border-t border-border-subtle flex flex-wrap gap-2">
+        {tags.length > 0 && <div class="mt-12 pt-8 border-t border-border-subtle flex flex-wrap gap-2">
           {tags.map((tag) => (
             <span class="px-2.5 py-1 text-[12px] font-sans bg-surface-raised text-text-muted border border-border-subtle rounded">
               #{tag.toUpperCase()}
             </span>
           ))}
-        </div>
+        </div>}
 
         {!readingContext && topicContext && (topicContext.previous || topicContext.next) && (
           <nav class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-3" aria-label="专题文章导航">
@@ -269,9 +271,27 @@ const {
         <div class="reader-sidebar-stack sticky top-24">
           <ReaderActions client:media="(min-width: 1560px)" slug={currentSlug} title={title} category={category} url={canonicalPath} />
           <ArticleToc client:load headings={headings} lang={lang} />
-          <a href={`${import.meta.env.BASE_URL}knowledge/graph/?center=${currentSlug}`} class="reader-graph-link text-xs text-text-muted hover:text-accent-primary">在知识图谱中查看 ↗</a>
+          {!bookChapter && <a href={`${import.meta.env.BASE_URL}knowledge/graph/?center=${currentSlug}`} class="reader-graph-link text-xs text-text-muted hover:text-accent-primary">在知识图谱中查看 ↗</a>}
         </div>
       </aside>
     </div>
+    <script>
+      import { readReaderState, updateReaderState } from '../lib/readerState';
+      const folders = [...document.querySelectorAll<HTMLDetailsElement>('[data-directory-key]')];
+      const expanded = new Set(readReaderState().expandedFolders);
+      for (const folder of folders) {
+        const key = folder.dataset.directoryKey!;
+        folder.open = folder.dataset.directoryCurrent === 'true' || expanded.has(key);
+        folder.addEventListener('toggle', () => {
+          const state = readReaderState();
+          const next = new Set(state.expandedFolders);
+          if (folder.open) next.add(key); else next.delete(key);
+          if (next.size !== state.expandedFolders.length || (folder.open && !state.expandedFolders.includes(key))) {
+            updateReaderState(reader => ({...reader,expandedFolders:[...next]}));
+          }
+          for (const other of folders) if (other !== folder && other.dataset.directoryKey === key && other.open !== folder.open) other.open = folder.open;
+        });
+      }
+    </script>
   </body>
 </html>

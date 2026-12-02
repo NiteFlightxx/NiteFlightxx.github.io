@@ -3,7 +3,7 @@ title: JGS2：GPU 弹性体迭代求解
 excerpt: 围绕论文中的过冲、局部更新和 GPU 并行，分析方法假设与预计算边界。
 date: '2026-07-06'
 category: Physics
-subtopic: ConstraintSolver
+subtopic: Deformables
 tags:
   - JGS2
   - GPU
@@ -21,10 +21,14 @@ prerequisites:
   - vbd-avbd-math
   - iterative-linear-solvers
 nextArticles: []
-related: [deformable-body-dynamics, continuum-mechanics]
+related:
+  - deformable-body-dynamics
+  - continuum-mechanics
 sources:
   - title: JGS2 — arXiv v1 full text
     url: 'https://arxiv.org/html/2506.06494v1'
+reviewStatus: review
+readingOrder: 27
 ---
 JGS2 研究如何让并行局部更新考虑全局弹性耦合，从而减少过冲并改善收敛。关键在于为局部更新选择能够表达全局响应的扰动子空间，而不只是增加并行线程数。
 

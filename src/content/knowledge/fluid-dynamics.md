@@ -1,24 +1,40 @@
 ---
-title: "流体动力学：从守恒与压力到网格和粒子"
-excerpt: "先理解平流、压力、黏性和边界，再选择网格、SPH、PBF 或粒子网格混合方法。"
-date: "2026-10-24"
-category: "Physics"
-subtopic: "Fluid"
-tags: ["流体力学", "不可压缩", "压力投影", "SPH", "FLIP"]
-readTime: "阅读约22分钟"
-kind: "theory"
-level: "intermediate"
-pageType: "guide"
-prerequisites: ["continuum-mechanics"]
-nextArticles: ["sph-fluid-simulation"]
-related: ["pbf-fluid-simulation", "deformable-body-dynamics", "partial-differential-equations", "multiphysics-coupling"]
+title: 流体动力学：流动、压力与边界
+excerpt: 先理解平流、压力、黏性和边界，再选择网格、SPH、PBF 或粒子网格混合方法。
+date: '2026-10-24'
+category: Physics
+subtopic: Fluid
+tags:
+  - 流体力学
+  - 不可压缩
+  - 压力投影
+  - SPH
+  - FLIP
+readTime: 阅读约22分钟
+kind: theory
+level: intermediate
+pageType: guide
+prerequisites:
+  - continuum-mechanics
+nextArticles:
+  - sph-fluid-simulation
+related:
+  - pbf-fluid-simulation
+  - deformable-body-dynamics
+  - partial-differential-equations
+  - multiphysics-coupling
 sources:
-  - title: "Bridson and Müller-Fischer — Fluid Simulation"
-    url: "https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf"
-  - title: "Macklin and Müller — Position Based Fluids"
-    url: "https://mmacklin.com/pbf_sig_preprint.pdf"
-  - title: "Stomakhin et al. — A Material Point Method for Snow Simulation"
-    url: "https://disneyanimation.com/publications/a-material-point-method-for-snow-simulation/"
+  - title: Bridson and Müller-Fischer — Fluid Simulation
+    url: 'https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf'
+  - title: Macklin and Müller — Position Based Fluids
+    url: 'https://mmacklin.com/pbf_sig_preprint.pdf'
+  - title: Stomakhin et al. — A Material Point Method for Snow Simulation
+    url: >-
+      https://disneyanimation.com/publications/a-material-point-method-for-snow-simulation/
+aliases:
+  - 流体动力学：从守恒与压力到网格和粒子
+reviewStatus: review
+readingOrder: 31
 ---
 流体会沿速度场搬运物质，压力与黏性会改变速度，边界又限制物质和动量如何通过。不可压缩牛顿流体的模拟，需要同时协调这些作用和体积条件。
 

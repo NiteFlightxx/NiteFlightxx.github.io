@@ -1,9 +1,9 @@
 ---
-title: AircraftLab：四旋翼动力学、轨迹规划与飞行控制
+title: AircraftLab：动力学与飞行控制实现
 excerpt: 从牛顿—欧拉方程推导四旋翼的推力与姿态，再用源码和算例解释路径拟合、时间参数化、MPCC、串级 PID、旋翼分配及 Dataflow 路线预演。
 date: '2026-10-13'
-category: Physics
-subtopic: FlightController
+category: Control
+subtopic: ControlApplication
 tags:
   - 飞控
   - Chaos
@@ -19,6 +19,7 @@ aliases:
   - 无人机飞控
   - Flight Controller
   - MPCC
+  - AircraftLab：四旋翼动力学、轨迹规划与飞行控制
 prerequisites:
   - quadcopter-basics-interactive
   - classical-mechanics
@@ -28,12 +29,14 @@ nextArticles: []
 related: []
 sources:
   - title: Geometric Tracking Control of a Quadrotor UAV on SE(3)
-    url: https://mleok.science/LeLeMc2010_quadrotor.html
+    url: 'https://mleok.science/LeLeMc2010_quadrotor.html'
   - title: Minimum Snap Trajectory Generation and Control for Quadrotors
-    url: https://doi.org/10.1109/ICRA.2011.5980409
+    url: 'https://doi.org/10.1109/ICRA.2011.5980409'
   - title: Model Predictive Contouring Control for Time-Optimal Quadrotor Flight
-    url: https://arxiv.org/abs/2108.13205
+    url: 'https://arxiv.org/abs/2108.13205'
 featured: true
+reviewStatus: review
+readingOrder: 53
 ---
 
 给四旋翼三个航点，为什么机体往往会在转弯前就减速，越过拐角时又偏离航线？两种现象分别出现在闭环的不同位置。规划器预先估算转向和制动需要的距离。飞控根据误差调整推力方向，而姿态、转速和速度都要经过一段时间才能改变。把输入折线、计划轨迹和仿真飞行轨迹叠在一起，才能看出偏差从哪里产生。

@@ -1,19 +1,25 @@
 ---
-title: "骨骼姿态与父子空间"
-excerpt: "用简化骨架观察局部姿态如何传播到组件空间，再区分组件空间和世界空间。"
-date: "2026-10-21"
-category: "Animation"
-subtopic: "AnimationNode"
-tags: ["角色动画", "骨骼姿态", "坐标空间"]
-readTime: "阅读约13分钟"
-redirectTo: "ue-animation-node-math"
-contentRole: "lesson"
-kind: "theory"
-level: "foundation"
-prerequisites: ["course-math-points-vectors"]
+title: 骨骼姿态与父子空间
+excerpt: 用简化骨架观察局部姿态如何传播到组件空间，再区分组件空间和世界空间。
+date: '2026-10-21'
+category: Animation
+subtopic: AnimationFoundation
+tags:
+  - 角色动画
+  - 骨骼姿态
+  - 坐标空间
+readTime: 阅读约13分钟
+redirectTo: ue-animation-node-math
+contentRole: lesson
+kind: theory
+level: foundation
+prerequisites:
+  - course-math-points-vectors
 nextArticles: []
-pageType: "guide"
-aliases: ["骨骼姿态与父子空间：移动父骨骼会改变什么？"]
+pageType: guide
+aliases:
+  - 骨骼姿态与父子空间：移动父骨骼会改变什么？
+reviewStatus: review
 ---
 骨骼局部变换不变，组件空间位置仍然可能随着父骨骼运动而改变。下面用纯平移的三节点骨架观察这条传播关系，再区分组件空间和世界空间。点与位移的语义见[空间量](./course-math-points-vectors.md)，完整矩阵与旋转约定见[UE 空间数学](./ue-linear-algebra-guide.md)。
 

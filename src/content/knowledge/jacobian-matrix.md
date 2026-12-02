@@ -1,38 +1,47 @@
 ---
-title: Jacobian 矩阵与局部线性化
+title: Jacobian：局部线性化与逆问题
 excerpt: 用导数矩阵描述输入扰动到输出变化的映射，连接链式法则、IK 与约束。
 date: '2026-06-25'
 category: Mathematics
-subtopic: LinearAlgebra
+subtopic: DifferentialOptimization
 tags:
   - 数学
   - 线性代数
   - 雅可比
-readTime: 阅读约40分钟
+readTime: 阅读约48分钟
 kind: theory
 level: intermediate
 pageType: guide
 aliases:
   - 雅可比矩阵详解 — 从导数到机器人、飞控与游戏物理的统一框架
+  - Jacobian 矩阵与局部线性化
 prerequisites:
   - calculus-foundations
   - ue-linear-algebra-guide
 nextArticles:
   - hessian-matrix
-  - iterative-linear-solvers
-  - ue-animation-node-math
-related: []
+  - constrained-optimization
+  - physics_constraints_deep_dive
+  - ue-fullbody-ik-math
+related:
+  - calculus-foundations
 sources:
   - title: OpenStax Calculus Volume 3 — The Chain Rule
-    url: https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule
+    url: 'https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule'
   - title: Modern Robotics — Statics of Open Chains
-    url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/
+    url: >-
+      https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/
   - title: Modern Robotics — Singularities
-    url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/
+    url: >-
+      https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/
   - title: Modern Robotics — Manipulability
-    url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/
+    url: >-
+      https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/
   - title: Modern Robotics — Numerical Inverse Kinematics
-    url: https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/
+    url: >-
+      https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/
+reviewStatus: review
+readingOrder: 3
 ---
 Jacobian 把输入变化映射为输出变化。给定这张局部映射之后，可以继续问三个问题：什么运动不改变约束，作用力怎样映回自由度，以及怎样从输出误差反求输入修正。
 
@@ -614,6 +623,121 @@ $$
 $$
 
 对与输出变化共轭的作用或梯度，转置给出输入端对应量；要反求输入修正，则需要另选线性求解、最小二乘或优化方法。先说明正在做哪一种操作，再解释矩阵的作用。
+
+## 向量输入、Jacobian 与多元链式法则
+
+### 从一个输出到多个输出
+
+再用微分基础中的椭圆碗与单位圆组成一个双输出映射：
+
+$$
+\mathbf F(x,y)=\begin{bmatrix}x^2+2y^2\\x^2+y^2-1\end{bmatrix}.
+$$
+
+第一项对两个输入的偏导分别为 $2x,4y$；第二项分别为 $2x,2y$。每个输出占一行，各输入按列排列：
+
+$$
+J=\begin{bmatrix}2x&4y\\2x&2y\end{bmatrix}.
+$$
+
+这个矩阵叫 Jacobian（雅可比矩阵）。它把两个输出各自的一阶变化一起写出来：
+
+$$
+\begin{bmatrix}\Delta F_1\\\Delta F_2\end{bmatrix}
+\approx
+\begin{bmatrix}2x&4y\\2x&2y\end{bmatrix}
+\begin{bmatrix}\Delta x\\\Delta y\end{bmatrix}.
+$$
+
+这个实例的两行分别描述目标和约束，列分别对应两个输入。后面可以对同一组输入变化同时核对两种预测。
+
+### 把两个输出的变化实际算出来
+
+取当前输入 $(x,y)=(1,1)$，两个输出为 $(3,1)^{\mathsf T}$，Jacobian 是
+
+$$
+J(1,1)=\begin{bmatrix}2&4\\2&2\end{bmatrix}.
+$$
+
+现在横向增加 $0.1$，纵向减少 $0.05$。一阶预测逐行计算：
+
+$$
+\begin{aligned}
+\Delta F_1&\approx2(0.1)+4(-0.05)=0,\\
+\Delta F_2&\approx2(0.1)+2(-0.05)=0.1.
+\end{aligned}
+$$
+
+把新输入 $(1.1,0.95)$ 直接代入原函数，得到真实变化
+
+$$
+\begin{aligned}
+\Delta F_1&=1.1^2+2(0.95)^2-3=0.015,\\
+\Delta F_2&=1.1^2+(0.95)^2-1-1=0.1125.
+\end{aligned}
+$$
+
+两种结果分别相差 $0.015$ 和 $0.0125$，正好来自省略的平方项。Jacobian 预测的是当前点附近的一阶变化；第一项的一阶预测为零，也不表示沿这个方向走一段有限距离后函数值完全不变。
+
+这个操作始终是“给输入变化，求输出变化”，只需要矩阵乘法。若反过来指定输出变化，再找输入修正，才会遇到解方程、无解、多解或奇异性的问题。二者不应在定义 Jacobian 时混在一起。
+
+### 逐层传播与转置
+
+设 $\mathbf{z}=\mathbf{G}(\mathbf{x})$，输出能量 $U=\phi(\mathbf{z})$。小变化满足
+
+$$
+d\mathbf{z}=J_Gd\mathbf{x},\qquad
+dU=(\nabla_{\mathbf{z}}\phi)^{\mathsf T}d\mathbf{z}.
+$$
+
+先把第一式代入第二式，再把行列次序写清楚：
+
+$$
+dU=(\nabla_{\mathbf z}\phi)^{\mathsf T}J_Gd\mathbf x
+=\left(J_G^{\mathsf T}\nabla_{\mathbf z}\phi\right)^{\mathsf T}d\mathbf x.
+$$
+
+另一方面，根据输入梯度的定义，$dU=(\nabla_{\mathbf x}U)^{\mathsf T}d\mathbf x$。比较任意输入变化量前面的系数，就得到
+
+$$
+\nabla_{\mathbf{x}}U=J_G^{\mathsf T}\nabla_{\mathbf{z}}\phi.
+$$
+
+正向的 Jacobian 将输入变化映射到输出变化；转置将输出端的标量变化率映射回输入梯度。维度核对是可靠的检查，不应凭记忆在公式中随意加转置。
+
+沿用刚才的两个输出，令 $U=(F_1^2+F_2^2)/2$。在 $(1,1)$，输出端梯度为 $(3,1)^{\mathsf T}$，所以
+
+$$
+\nabla_{\mathbf x}U
+=\begin{bmatrix}2&2\\4&2\end{bmatrix}
+ \begin{bmatrix}3\\1\end{bmatrix}
+=\begin{bmatrix}8\\14\end{bmatrix}.
+$$
+
+第一项输入同时影响两个输出，因此其系数是 $2\times3+2\times1$；第二项同理。这正是前面“逐条传播后相加”的链式法则，没有增加一种新的求导规则。
+
+如果第二层也有多个输出，设 $\mathbf y=\mathbf H(\mathbf G(\mathbf x))$，相同代入直接给出
+
+$$
+d\mathbf y=J_HJ_Gd\mathbf x.
+$$
+
+若输入、中间量、输出分别有 $n,k,m$ 个分量，则 $J_G$ 为 $k\times n$，$J_H$ 为 $m\times k$，乘积为 $m\times n$。后执行的映射写在左侧，顺序由实际依赖关系决定。
+
+### 全系统梯度与粒子块
+
+将 $N$ 个三维粒子的位置按顺序拼接：
+
+$$
+\mathbf{x}=\begin{bmatrix}\mathbf{x}_1\\\vdots\\\mathbf{x}_N\end{bmatrix}
+\in\mathbb R^{3N},\qquad
+\nabla_{\mathbf{x}}U=
+\begin{bmatrix}\nabla_{\mathbf{x}_1}U\\\vdots\\\nabla_{\mathbf{x}_N}U\end{bmatrix}.
+$$
+
+对单个粒子求梯度，得到三个分量；对整个系统求梯度，得到 $3N$ 个分量。某条弹簧只连接两个粒子时，它对其他粒子位置的梯度为零。这种局部依赖产生稀疏性，也决定了求解器需要访问哪些邻居。
+
+这里已经得到多输出的一阶模型、输入输出维度和标量链式法则。粒子距离与能量的具体例子可在微分基础的约束梯度和力章节查阅。
 
 ## 延伸查阅
 

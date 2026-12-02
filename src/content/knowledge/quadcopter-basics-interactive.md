@@ -1,9 +1,9 @@
 ---
-title: 四旋翼飞行原理：动力学与交互演示
+title: 四旋翼飞行原理与交互演示
 excerpt: 用五个 3D 实验观察旋翼推力、机身倾斜、惯性、定高反馈与控制分配。
 date: '2026-09-19'
-category: Physics
-subtopic: FlightController
+category: Control
+subtopic: ControlApplication
 tags:
   - 无人机
   - 飞控
@@ -20,6 +20,7 @@ aliases:
   - 四旋翼入门
   - Drone Sandbox
   - 四旋翼无人机基础详解 — 升力、姿态、6DOF 动力学与 PID 控制的交互式 3D 图解
+  - 四旋翼飞行原理：动力学与交互演示
 prerequisites:
   - classical-mechanics
 nextArticles:
@@ -27,6 +28,8 @@ nextArticles:
 related: []
 sources: []
 featured: true
+reviewStatus: review
+readingOrder: 52
 ---
 
 四旋翼靠四个电机改变合推力和三轴力矩。合推力决定它怎样加速，力矩改变机身朝向，又会改变下一刻的推力方向。沙盒中的五个实验把这条因果链拆开，逐个观察转速、受力和运动。

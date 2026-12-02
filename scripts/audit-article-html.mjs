@@ -27,6 +27,13 @@ for (const { slug } of publicArticles) {
   }
   pages.set(slug, { html, ids: new Set(ids) });
 }
+const relocated = JSON.parse(fs.readFileSync('src/data/knowledge-relocated-anchors.json', 'utf8'));
+for (const [slug, mapping] of Object.entries(relocated)) {
+  for (const [id, target] of Object.entries(mapping)) {
+    assert.ok(pages.get(slug)?.ids.has(id), slug + ': missing relocated source anchor ' + id);
+    assert.ok(pages.get(target.slug)?.ids.has(target.fragment), slug + ': missing relocated destination ' + target.slug + '#' + target.fragment);
+  }
+}
 let checked = 0;
 for (const [slug, { html, ids }] of pages) {
   for (const match of html.matchAll(/\bhref="([^"]+)"/g)) {

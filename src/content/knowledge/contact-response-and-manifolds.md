@@ -1,22 +1,35 @@
 ---
-title: "接触响应：从几何碰撞到持续支撑"
-excerpt: "解释接触点、法线、冲量、摩擦和流形如何把候选运动变成可接受的状态。"
-date: "2026-10-23"
-category: "Physics"
-subtopic: "Collision"
-tags: ["接触响应", "碰撞流形", "冲量", "摩擦"]
-readTime: "阅读约20分钟"
-kind: "theory"
-level: "intermediate"
-pageType: "guide"
-prerequisites: ["rigid-body-dynamics"]
-nextArticles: ["2d-physics-engine"]
-related: ["rigid-body-dynamics", "collision-detection-gjk-epa-sat", "gjk-collision-detection"]
+title: 接触响应：冲量、摩擦与流形
+excerpt: 解释接触点、法线、冲量、摩擦和流形如何把候选运动变成可接受的状态。
+date: '2026-10-23'
+category: Physics
+subtopic: RigidContact
+tags:
+  - 接触响应
+  - 碰撞流形
+  - 冲量
+  - 摩擦
+readTime: 阅读约20分钟
+kind: theory
+level: intermediate
+pageType: guide
+prerequisites:
+  - rigid-body-dynamics
+nextArticles:
+  - 2d-physics-engine
+related:
+  - rigid-body-dynamics
+  - collision-detection-gjk-epa-sat
+  - gjk-collision-detection
 sources:
-  - title: "Erin Catto — Contact Manifolds"
-    url: "https://box2d.org/files/ErinCatto_ContactManifolds_GDC2007.pdf"
-  - title: "Box2D — Simulation and Contacts"
-    url: "https://box2d.org/documentation/md_simulation.html"
+  - title: Erin Catto — Contact Manifolds
+    url: 'https://box2d.org/files/ErinCatto_ContactManifolds_GDC2007.pdf'
+  - title: Box2D — Simulation and Contacts
+    url: 'https://box2d.org/documentation/md_simulation.html'
+aliases:
+  - 接触响应：从几何碰撞到持续支撑
+reviewStatus: review
+readingOrder: 18
 ---
 碰撞检测得到几何关系，接触响应决定运动怎样改变。一个球落到地面上，先需要一致的法线与间隙，再需要冲量处理撞击，随后用持续约束承担重力并限制滑动。
 

@@ -1,29 +1,54 @@
 ---
-title: "PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍"
-excerpt: "用统一符号和可复算例子比较四种方法的求解目标、更新块、乘子、收敛条件及 CPU/GPU 工程代价。"
-date: "2026-10-29"
-category: "Physics"
-subtopic: "ConstraintSolver"
-tags: ["PBD", "XPBD", "VBD", "AVBD", "约束求解", "数值优化"]
-readTime: "阅读约55分钟"
-kind: "comparison"
-level: "advanced"
-pageType: "guide"
-aliases: ["PBD XPBD VBD AVBD 对比", "位置投影与顶点块下降", "位置求解器选型"]
-prerequisites: ["numerical-integration-methods", "physics_constraints_deep_dive"]
-nextArticles: []
-related: ["pbd-xpbd-math", "vbd-avbd-math", "iterative-linear-solvers", "hessian-matrix", "avbd-demo3d-implementation", "three-avbd-gpu-solver", "gpu-physics-plugin"]
+title: PBD / XPBD / VBD / AVBD 方法比较
+excerpt: 用统一符号和可复算例子比较四种方法的求解目标、更新块、乘子、收敛条件及 CPU/GPU 工程代价。
+date: '2026-10-29'
+category: Physics
+subtopic: ConstraintSolver
+tags:
+  - PBD
+  - XPBD
+  - VBD
+  - AVBD
+  - 约束求解
+  - 数值优化
+readTime: 阅读约55分钟
+kind: comparison
+level: advanced
+pageType: guide
+aliases:
+  - PBD XPBD VBD AVBD 对比
+  - 位置投影与顶点块下降
+  - 位置求解器选型
+  - PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍
+prerequisites:
+  - pbd-xpbd-math
+  - vbd-avbd-math
+nextArticles:
+  - avbd-demo3d-implementation
+  - three-avbd-gpu-solver
+  - gpu-physics-plugin
+related:
+  - pbd-xpbd-math
+  - vbd-avbd-math
+  - iterative-linear-solvers
+  - hessian-matrix
+  - avbd-demo3d-implementation
+  - three-avbd-gpu-solver
+  - gpu-physics-plugin
 sources:
-  - title: "Müller et al. — Position Based Dynamics"
-    url: "https://matthias-research.github.io/pages/publications/posBasedDyn.pdf"
-  - title: "Macklin et al. 2016 — XPBD"
-    url: "https://mmacklin.com/xpbd.pdf"
-  - title: "Chen et al. 2024 — Vertex Block Descent, arXiv v4"
-    url: "https://arxiv.org/html/2403.06321v4"
-  - title: "Giles et al. 2025 — Augmented Vertex Block Descent"
-    url: "https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf"
-  - title: "Macklin et al. 2019 — Small Steps in Physics Simulation"
-    url: "https://mmacklin.com/smallsteps.pdf"
+  - title: Müller et al. — Position Based Dynamics
+    url: 'https://matthias-research.github.io/pages/publications/posBasedDyn.pdf'
+  - title: Macklin et al. 2016 — XPBD
+    url: 'https://mmacklin.com/xpbd.pdf'
+  - title: 'Chen et al. 2024 — Vertex Block Descent, arXiv v4'
+    url: 'https://arxiv.org/html/2403.06321v4'
+  - title: Giles et al. 2025 — Augmented Vertex Block Descent
+    url: >-
+      https://graphics.cs.utah.edu/research/projects/avbd/Augmented_VBD-SIGGRAPH25.pdf
+  - title: Macklin et al. 2019 — Small Steps in Physics Simulation
+    url: 'https://mmacklin.com/smallsteps.pdf'
+reviewStatus: review
+readingOrder: 24
 ---
 PBD、XPBD、VBD 与 AVBD 都会更新位置，但它们使用不同的目标、更新块和乘子状态。比较它们，首先要固定同一个物理问题和计算预算。
 
@@ -101,36 +126,16 @@ $W_j$ 是有效逆质量；$W_j^{-1}$ 才是相应有效质量。约束不独立
 
 ### 一次投影怎样得到
 
-对当前约束线性化：
+PBD 的核心更新是当前约束的一阶质量加权投影。对统一符号中的标量约束 $C(x)$，有效逆质量为 $W_j=J_jM^{-1}J_j^{\mathsf T}$，修正使用
 
 $$
-C(x+\Delta x)\approx C(x)+J\Delta x.
+\Delta\lambda=-\frac{C_j}{W_j},\qquad
+\Delta x=sM^{-1}J_j^{\mathsf T}\Delta\lambda,\quad 0\le s\le1.
 $$
 
-寻找满足线性化约束、且质量加权位移最小的修正：
+该局部模型按质量分配几何修正。若 $W_j=0$，没有可用的动态修正方向；非线性约束还需在后续迭代重新线性化。完整投影推导、距离约束算例和退化条件集中在 PBD 与 XPBD 主文。这里保留统一公式，便于比较四种方法的更新对象。
 
-$$
-\min_{\Delta x}\frac12\Delta x^{\mathsf T}M\Delta x,
-\qquad C+J\Delta x=0.
-$$
-
-消元得到：
-
-$$
-\Delta\lambda=-\frac{C}{JM^{-1}J^{\mathsf T}},
-\qquad
-\Delta x=sM^{-1}J^{\mathsf T}\Delta\lambda,\quad 0\le s\le1.
-$$
-
-这解释了轻物体移动多、重物体移动少。它没有将一个具体弹性模量自动转换为 $s$，也没有通过一次线性化求出所有非线性约束的共同解。
-
-基础流程是预测、生成接触、若干轮约束修正、位置提交与速度重建：
-
-$$
-v^{n+1}=\frac{x^{n+1}-x^n}{h}.
-$$
-
-原始 PBD 的算法及投影见[原论文的 Position Based Simulation](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf)，其在线性化基础上逐约束更新。本文接下来的强度分析是对单个标量例子的独立计算，不是复杂场景保证。
+完成位置求解后，基本时间步使用 $v^{n+1}=(x^{n+1}-x^n)/h$ 重建速度。传统刚度因子 $s$ 的含义与下文连续迭代相关，其效果依赖具体更新顺序和预算。参见 [Position Based Simulation 原论文](https://matthias-research.github.io/pages/publications/posBasedDyn.pdf)。
 
 ### 为什么迭代次数会改变“硬度”
 

@@ -6,6 +6,7 @@ import { knowledgeCategoryZh, knowledgeSubtopicZh } from '../lib/taxonomy';
 import { getRelatedArticles } from '../lib/relatedArticles';
 import { buildKnowledgeArtifacts } from '../lib/knowledgeArtifacts';
 import type { ContentArticle } from '../types';
+import relocatedAnchors from '../data/knowledge-relocated-anchors.json';
 
 interface Props { entry: CollectionEntry<'knowledge'>; indexBody?: boolean; }
 const { entry, indexBody = true } = Astro.props;
@@ -20,6 +21,7 @@ const numberedHeadings = headings.map((heading) => {
 });
 
 const baseURL = import.meta.env.BASE_URL;
+const relocated = (relocatedAnchors as Record<string, Record<string, {slug: string; fragment: string}>>)[entry.slug];
 
 // Localize the ISO date the same way the SPA loader does (content.ts formatZhDate).
 function formatZhDate(iso: string): string {
@@ -43,6 +45,7 @@ function toArticleShape(slug: string, data: Record<string, any>): ContentArticle
     date: formatZhDate(String(data.date ?? '')),
     category: knowledgeCategoryZh(categoryKey),
     categoryKey,
+    subtopicKey,
     subtopic: subtopicKey ? knowledgeSubtopicZh(categoryKey, subtopicKey) : undefined,
     tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     readTime: data.readTime ? String(data.readTime) : undefined,
@@ -160,7 +163,7 @@ if (primaryTopic && primaryTopicRef) {
   backLabel="全部文档"
   breadcrumbs={[
     { label: '知识库', href: `${baseURL}knowledge/` },
-    ...(readingContext ? [{ label: readingContext.group.title }, { label: readingContext.section.title }] : []),
+    ...(readingContext ? [{ label: readingContext.group.title, href: `${baseURL}knowledge/?category=${readingContext.group.categoryKey}` }, { label: readingContext.section.title, href: `${baseURL}knowledge/?category=${readingContext.group.categoryKey}&chapter=${readingContext.section.id}` }] : []),
   ]}
   lang="zh"
   relatedArticles={relatedArticles}
@@ -174,4 +177,14 @@ if (primaryTopic && primaryTopicRef) {
   rawUrl={`https://github.com/NiteFlightxx/NiteFlightxx.github.io/blob/master/src/content/knowledge/${entry.slug}.md`}
 >
   <Content />
+  {relocated && <script is:inline define:vars={{ relocated, baseURL }}>
+    const followMovedSection = () => {
+      let fragment;
+      try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target = Object.hasOwn(relocated, fragment) ? relocated[fragment] : null;
+      if (target) location.replace(baseURL + 'knowledge/' + target.slug + '/#' + encodeURIComponent(target.fragment));
+    };
+    followMovedSection();
+    window.addEventListener('hashchange', followMovedSection);
+  </script>}
 </ArticleLayout>

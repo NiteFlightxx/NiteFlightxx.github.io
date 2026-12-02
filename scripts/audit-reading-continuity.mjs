@@ -11,6 +11,7 @@ import { parseKnowledgeLink } from '../src/lib/knowledgeLinks.mjs';
 const root = 'src/content/knowledge';
 const parser = unified().use(remarkParse).use(remarkMath);
 const navigationPages = new Set(['physics-simulation-overview']);
+const relocated = JSON.parse(fs.readFileSync('src/data/knowledge-relocated-anchors.json', 'utf8'));
 let articles = 0;
 let links = 0;
 const paragraphs = new Map();
@@ -39,7 +40,11 @@ for (const file of fs.readdirSync(root).filter(f => f.endsWith('.md') && !f.star
       const knowledgeTarget = child.type === 'link' ? parseKnowledgeLink(child.url) : undefined;
       if (knowledgeTarget) {
         links++;
-        assert.ok(optional || navigationPages.has(slug),
+        const movedSection = node.type === 'paragraph'
+          && plain(node).startsWith('本节完整内容已整理到')
+          && Object.values(relocated[slug] ?? {}).some(target => target.slug === knowledgeTarget.slug
+            && child.url.endsWith('#' + target.fragment));
+        assert.ok(optional || navigationPages.has(slug) || movedSection,
           slug + ': article hand-off inside main text: ' + plain(child));
         if (optional) {
           const target = knowledgeTarget.slug;

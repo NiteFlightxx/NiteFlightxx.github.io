@@ -1,5 +1,5 @@
 ---
-title: PBF 流体：密度约束与位置修正
+title: PBF：密度约束与位置修正
 excerpt: 推导密度约束、乘子与位置修正，区分不可压缩求解和速度后处理。
 date: '2026-09-06'
 category: Physics
@@ -16,12 +16,15 @@ level: advanced
 pageType: guide
 aliases:
   - PBF 流体模拟详解 — 位置基不可压缩约束、XSPH 粘度与涡度增强
+  - PBF 流体：密度约束与位置修正
 prerequisites:
-  - partial-differential-equations
   - sph-fluid-simulation
+  - pbd-xpbd-math
 nextArticles: []
 related: []
 sources: []
+reviewStatus: review
+readingOrder: 33
 ---
 PBF 将粒子密度偏差写成位置约束，在预测位置上迭代修正，再通过位移重建速度。邻域、核函数、密度梯度与乘子共同决定这次修正怎样影响其他粒子。
 

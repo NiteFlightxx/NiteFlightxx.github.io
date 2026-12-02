@@ -1,9 +1,9 @@
 ---
-title: Niagara：参数、模块与 GPU 数据接口
+title: Niagara：执行阶段、参数与数据接口
 excerpt: 按层级、命名空间与执行阶段查阅参数，连接模块、数据接口和 GPU 交互。
 date: '2026-09-06'
 category: Engine
-subtopic: VFXSystem
+subtopic: GPUInfrastructure
 tags:
   - Niagara
   - UE5
@@ -16,17 +16,22 @@ level: intermediate
 pageType: guide
 aliases:
   - UE Niagara 基础参数详解 — 系统/发射器/空间/属性与自定义模块
+  - Niagara：参数、模块与 GPU 数据接口
 prerequisites: []
 nextArticles: []
 related: []
 sources:
   - title: Epic — Overview of Niagara
-    url: 'https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine'
+    url: >-
+      https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine
   - title: Epic — Niagara System Settings
     url: >-
       https://dev.epicgames.com/documentation/zh-cn/unreal-engine/system-settings-reference-for-niagara-effects-in-unreal-engine
   - title: Epic — Niagara Scalability and Best Practices
-    url: 'https://dev.epicgames.com/documentation/unreal-engine/scalability-and-best-practices-for-niagara'
+    url: >-
+      https://dev.epicgames.com/documentation/unreal-engine/scalability-and-best-practices-for-niagara
+reviewStatus: review
+readingOrder: 55
 ---
 Niagara 参数的意义取决于它属于哪个对象、在哪个阶段执行、使用什么空间，以及由谁写入。模块顺序和数据接口决定这些参数怎样成为粒子状态与渲染输入。
 

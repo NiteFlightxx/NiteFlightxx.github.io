@@ -1,9 +1,9 @@
 ---
-title: 经典力学：牛顿、拉格朗日与哈密顿
+title: 分析力学：牛顿、拉格朗日与哈密顿
 excerpt: 用同一摆模型比较力、广义坐标和相空间，并说明三种表述的适用条件。
 date: '2026-07-02'
 category: Physics
-subtopic: DynamicsFoundations
+subtopic: Mechanics
 tags:
   - 经典力学
   - 牛顿力学
@@ -17,10 +17,16 @@ level: foundation
 pageType: guide
 aliases:
   - 经典力学三大体系详解 — 牛顿、拉格朗日与哈密顿的等价框架与工程映射
+  - 经典力学：牛顿、拉格朗日与哈密顿
 prerequisites:
   - particle-dynamics
 nextArticles: []
-related: [rigid-body-dynamics, calculus-foundations, differential-equations, numerical-integration-methods, physics_constraints_deep_dive]
+related:
+  - rigid-body-dynamics
+  - calculus-foundations
+  - differential-equations
+  - numerical-integration-methods
+  - physics_constraints_deep_dive
 topics:
   - id: ue-chaos-physics
     stage: foundation
@@ -30,6 +36,8 @@ sources:
   - title: MIT 8.09：分析力学与约束
     url: >-
       https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/d9bac33f6c60b304dc0398e99b327102_MIT8_09F14_full.pdf
+reviewStatus: review
+readingOrder: 15
 ---
 一个单摆可以用质点位置加杆长约束描述，也可以只用摆角描述。同一个运动问题由此引出三种语言：牛顿方程组织力，拉格朗日方程组织坐标与能量，哈密顿方程组织坐标与动量。
 

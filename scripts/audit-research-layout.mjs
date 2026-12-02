@@ -14,11 +14,14 @@ const knowledge = read('knowledge/library/index.html');
 const documentHome = read('knowledge/index.html');
 const order = JSON.parse(fs.readFileSync(path.join(root, 'src/data/reading-order.json'), 'utf8'));
 const forbidden = /学完能做什么|练习与验收|手动完成|我已完成本课|查看课程|课程目录|课节完成与导航|规划中/;
-assert.match(documentHome, /class="article-body /);
-assert.match(documentHome, /动力学总览：刚体、软体与流体的共同脉络/);
-assert.match(documentHome, /class="physics-atlas"/);
-assert.match(documentHome, /知识库文档目录/);
-assert.ok(documentHome.includes('href="https://niteflightxx.github.io/knowledge/physics-simulation-overview/"'), 'Overview alias must use its canonical URL');
+const books = JSON.parse(fs.readFileSync(path.join(root, 'src/data/books.json'), 'utf8'));
+assert.equal((documentHome.match(/class="book-card\s/g) ?? []).length, books.length);
+assert.match(documentHome, /工程数学/);
+assert.match(documentHome, /物理模拟/);
+assert.match(documentHome, /角色动画/);
+assert.match(documentHome, /控制系统与动力学/);
+assert.match(documentHome, /引擎架构与 GPU 工程/);
+assert.match(documentHome, /aria-label="知识书籍"/);
 assert.doesNotMatch(documentHome, forbidden);
 assert.doesNotMatch(documentHome, /data-pagefind-body/);
 const firstDocument = read('knowledge/' + order[0].sections[0].articles[0] + '/index.html');
@@ -33,14 +36,17 @@ for (const group of order) {
     previousPosition = position;
   }
 }
-for (const group of order.filter(group => ['engineering-math', 'rigid-body-physics', 'character-animation'].includes(group.id))) {
-  const slug = group.sections[0].articles[0];
+const compatibilityAliases = [
+  ['engineering-math','mathematics','ue-linear-algebra-guide'],
+  ['rigid-body-physics',null,'rigid-body-dynamics'],
+  ['character-animation','animation','ue-animation-node-math'],
+];
+for (const [course, domain, slug] of compatibilityAliases) {
   const canonical = read('knowledge/' + slug + '/index.html');
   assert.match(canonical, /data-pagefind-body/);
-  assert.match(canonical, /class="katex/);
   assert.doesNotMatch(canonical, forbidden);
-  const aliases = ['knowledge/courses/' + group.id + '/'];
-  if (group.domain) aliases.push('knowledge/domain/' + group.domain + '/');
+  const aliases = ['knowledge/courses/' + course + '/'];
+  if (domain) aliases.push('knowledge/domain/' + domain + '/');
   for (const alias of aliases) {
     const html = read(alias + 'index.html');
     assert.match(html, /class="article-body /);
@@ -81,6 +87,9 @@ for (const route of ['index.html', 'research/index.html', 'about/index.html', 'k
 const renderedArticleCards = [...knowledge.matchAll(/<a\b[^>]*\bclass="([^"]*)"/g)]
   .filter((match) => match[1].split(/\s+/).includes('browser-article'));
 assert.equal(renderedArticleCards.length, manifest.length, 'Public articles must render without client JavaScript');
+for (const book of books) {
+  assert.ok(documentHome.includes('href="/knowledge/books/' + book.id + '/"'));
+}
 assert.match(knowledge, /aria-label="搜索知识库"|搜索知识库/);
 for (const legacy of ['course-math-points-vectors', 'course-animation-pose-spaces', 'course-physics-state-timestep']) {
   const html = read(`knowledge/${legacy}/index.html`);

@@ -1,9 +1,9 @@
 ---
-title: UE 动画重定向：IK Retargeter 执行管线
+title: IK Retargeter：重定向执行管线
 excerpt: 沿 Op 堆栈追踪骨盆、FK 链与 IK 目标，说明比例、参考姿态和地面约束的作用。
 date: '2026-06-25'
 category: Animation
-subtopic: Retargeting
+subtopic: Kinematics
 tags:
   - UE5
   - IK
@@ -15,12 +15,15 @@ level: advanced
 pageType: source-analysis
 aliases:
   - UE IK Retargeter Op 堆栈详解 — 堆栈架构与逐 Op 公式拆解
+  - UE 动画重定向：IK Retargeter 执行管线
 prerequisites:
   - ue-animation-node-math
   - ue-fullbody-ik-math
 nextArticles: []
 related: []
 sources: []
+reviewStatus: review
+readingOrder: 49
 ---
 重定向需要把源动作映射到具有不同参考姿态、链长和空间约定的目标骨架。动作能否保持，取决于姿态映射、链旋转、目标生成和末端修正之间怎样传递数据。
 

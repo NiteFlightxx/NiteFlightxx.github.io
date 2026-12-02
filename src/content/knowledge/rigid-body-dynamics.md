@@ -1,23 +1,39 @@
 ---
-title: "刚体动力学：从质心运动到三维转动"
-excerpt: "从质点系建立质心、力矩、惯性与角动量，再把平移和姿态演化连接为完整运动模型。"
-date: "2026-10-23"
-category: "Physics"
-subtopic: "RigidBodyDynamics"
-tags: ["刚体动力学", "质心", "惯性张量", "角动量", "力矩"]
-readTime: "阅读约25分钟"
-kind: "theory"
-level: "foundation"
-pageType: "guide"
-aliases: ["刚体动力学：状态、质量与受力"]
-prerequisites: ["particle-dynamics"]
-nextArticles: ["contact-response-and-manifolds"]
-related: ["ue-linear-algebra-guide", "classical-mechanics", "contact-response-and-manifolds", "physics_constraints_deep_dive"]
+title: 刚体动力学：质心、转动与惯量
+excerpt: 从质点系建立质心、力矩、惯性与角动量，再把平移和姿态演化连接为完整运动模型。
+date: '2026-10-23'
+category: Physics
+subtopic: RigidContact
+tags:
+  - 刚体动力学
+  - 质心
+  - 惯性张量
+  - 角动量
+  - 力矩
+readTime: 阅读约25分钟
+kind: theory
+level: foundation
+pageType: guide
+aliases:
+  - 刚体动力学：状态、质量与受力
+  - 刚体动力学：从质心运动到三维转动
+prerequisites:
+  - particle-dynamics
+nextArticles:
+  - contact-response-and-manifolds
+related:
+  - ue-linear-algebra-guide
+  - classical-mechanics
+  - contact-response-and-manifolds
+  - physics_constraints_deep_dive
 sources:
-  - title: "David Baraff — Rigid Body Dynamics"
-    url: "https://www.cs.cmu.edu/~baraff/sigcourse/notesd1.pdf"
-  - title: "MIT — Rigid Body Dynamics, Chapters 2.1–2.4"
-    url: "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/d9bac33f6c60b304dc0398e99b327102_MIT8_09F14_full.pdf"
+  - title: David Baraff — Rigid Body Dynamics
+    url: 'https://www.cs.cmu.edu/~baraff/sigcourse/notesd1.pdf'
+  - title: 'MIT — Rigid Body Dynamics, Chapters 2.1–2.4'
+    url: >-
+      https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/d9bac33f6c60b304dc0398e99b327102_MIT8_09F14_full.pdf
+reviewStatus: review
+readingOrder: 16
 ---
 在箱子的质心处推一下，或在边角施加同样的力，质心可以得到相同的线加速度，但后一种情况还可能引起转动。解释这种差异，需要同时保存质心运动、姿态与质量分布。
 

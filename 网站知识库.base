@@ -1,79 +1,271 @@
 filters:
   and:
-    - file.folder == "src/content/knowledge"
+    - or:
+        - file.folder == "src/content/knowledge"
+        - file.folder == "src/content/books/mathematics"
+        - file.folder == "src/content/books/physics"
+        - file.folder == "src/content/books/animation"
+        - file.folder == "src/content/books/control"
+        - file.folder == "src/content/books/engine"
     - file.ext == "md"
     - file.name != "_template"
 formulas:
   article: file.asLink(note.title)
-  status: if(note.redirectTo, "已归并", if(note.draft == true, "草稿", "已发布"))
+  status: 'if(note.redirectTo, "已归并", if(note.draft == true, "草稿", "已发布"))'
+  review: >-
+    if(note.reviewStatus == "reviewed", "已技术审校", if(note.reviewStatus ==
+    "restructure", "待重构", "待技术审校"))
+  domain: >-
+    if(note.category == "Mathematics", "工程数学", if(note.category == "Physics",
+    "物理模拟", if(note.category == "Animation", "角色动画", if(note.category ==
+    "Control", "控制与动力系统", if(note.category == "Engine", "引擎与 GPU 工程",
+    note.category)))))
+  chapter: >-
+    if(note.subtopic == "SpatialMath", "空间与线性代数", if(note.subtopic ==
+    "DifferentialOptimization", "微分与优化", if(note.subtopic ==
+    "NumericalComputing", "微分方程与数值计算", if(note.subtopic == "MathReference",
+    "数学速查", if(note.subtopic == "Mechanics", "力学与物理模型", if(note.subtopic ==
+    "RigidContact", "刚体动力学与碰撞", if(note.subtopic == "ConstraintSolver",
+    "约束与求解方法", if(note.subtopic == "Deformables", "可变形体与布料", if(note.subtopic ==
+    "Fluid", "流体模拟", if(note.subtopic == "Multiphysics", "多物理耦合",
+    if(note.subtopic == "PhysicsImplementation", "物理引擎实现", if(note.subtopic ==
+    "AnimationFoundation", "动画基础与节点", if(note.subtopic == "Kinematics", "运动学、IK
+    与重定向", if(note.subtopic == "MotionPlanning", "接触规划与动作选择", if(note.subtopic
+    == "ControlApplication", "动力学与控制应用", if(note.subtopic ==
+    "GPUInfrastructure", "GPU 工程基础", note.subtopic))))))))))))))))
+  chapterOrder: >-
+    if(note.subtopic == "SpatialMath", 1, if(note.subtopic ==
+    "DifferentialOptimization", 2, if(note.subtopic == "NumericalComputing", 3,
+    if(note.subtopic == "MathReference", 4, if(note.subtopic == "Mechanics", 1,
+    if(note.subtopic == "RigidContact", 2, if(note.subtopic ==
+    "ConstraintSolver", 3, if(note.subtopic == "Deformables", 4,
+    if(note.subtopic == "Fluid", 5, if(note.subtopic == "Multiphysics", 6,
+    if(note.subtopic == "PhysicsImplementation", 7, if(note.subtopic ==
+    "AnimationFoundation", 1, if(note.subtopic == "Kinematics", 2,
+    if(note.subtopic == "MotionPlanning", 3, if(note.subtopic ==
+    "ControlApplication", 1, if(note.subtopic == "GPUInfrastructure", 1,
+    999))))))))))))))))
+  book: >-
+    if(note.book == "mathematics", "工程数学", if(note.book == "physics", "实时物理模拟",
+    if(note.book == "animation", "角色动画系统", if(note.book == "control",
+    "控制系统与动力学", if(note.book == "engine", "引擎架构与 GPU 工程", note.book)))))
 properties:
   formula.article:
     displayName: 文章
   formula.status:
-    displayName: 状态
+    displayName: 发布状态
+  formula.review:
+    displayName: 内容审校
+  formula.domain:
+    displayName: 知识领域
+  formula.chapter:
+    displayName: 章节
   note.category:
-    displayName: 分类
+    displayName: 领域 ID
   note.subtopic:
-    displayName: 子主题
+    displayName: 章节 ID
+  note.readingOrder:
+    displayName: 阅读顺序
+  note.kind:
+    displayName: 内容类型
   note.level:
     displayName: 难度
+  note.reviewStatus:
+    displayName: 编辑状态
+  note.excerpt:
+    displayName: 摘要
   note.date:
     displayName: 发布日期
-  note.draft:
-    displayName: 草稿
   note.redirectTo:
     displayName: 归并目标
   file.name:
     displayName: Slug
+  formula.book:
+    displayName: 书籍
+  note.chapter:
+    displayName: 章序
 views:
   - type: table
-    name: 已发布文章
-    filters: formula.status == "已发布"
+    name: 书籍目录
+    filters: &ref_0
+      and:
+        - or: &ref_4
+            - file.folder == "src/content/books/mathematics"
+            - file.folder == "src/content/books/physics"
+            - file.folder == "src/content/books/animation"
+            - file.folder == "src/content/books/control"
+            - file.folder == "src/content/books/engine"
+        - formula.status == "已发布"
+    groupBy: &ref_1
+      property: formula.book
+      direction: ASC
+    groupOrder: &ref_2
+      - 工程数学
+      - 实时物理模拟
+      - 角色动画系统
+      - 控制系统与动力学
+      - 引擎架构与 GPU 工程
+    order:
+      - formula.article
+      - note.chapter
+      - note.excerpt
+      - formula.review
+      - note.readTime
+    sort: &ref_3
+      - property: note.chapter
+        direction: ASC
+  - type: cards
+    name: 章节卡片
+    filters: *ref_0
+    groupBy: *ref_1
+    groupOrder: *ref_2
+    order:
+      - formula.article
+      - note.chapter
+      - note.excerpt
+      - formula.review
+    sort: *ref_3
+  - type: table
+    name: 讲义审校
+    filters:
+      and:
+        - or: *ref_4
+        - formula.status == "已发布"
+        - note.reviewStatus != "reviewed"
+    groupBy: *ref_1
+    groupOrder: *ref_2
+    order:
+      - formula.article
+      - note.chapter
+      - formula.review
+    sort: *ref_3
+  - type: table
+    name: 知识目录
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"
+        - formula.status == "已发布"
     groupBy:
-      property: category
+      property: formula.domain
+      direction: ASC
+    groupOrder:
+      - 工程数学
+      - 物理模拟
+      - 角色动画
+      - 控制与动力系统
+      - 引擎与 GPU 工程
+    order:
+      - formula.article
+      - formula.chapter
+      - note.kind
+      - note.level
+      - note.readingOrder
+      - formula.review
+    sort:
+      - property: formula.chapterOrder
+        direction: ASC
+      - property: note.readingOrder
+        direction: ASC
+    columnSize:
+      formula.article: 400
+      formula.chapter: 175
+      formula.review: 120
+  - type: cards
+    name: 文章卡片
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"
+        - formula.status == "已发布"
+    groupBy:
+      property: formula.domain
+      direction: ASC
+    groupOrder:
+      - 工程数学
+      - 物理模拟
+      - 角色动画
+      - 控制与动力系统
+      - 引擎与 GPU 工程
+    order:
+      - formula.article
+      - formula.chapter
+      - note.excerpt
+      - note.kind
+      - note.readTime
+    sort:
+      - property: formula.chapterOrder
+        direction: ASC
+      - property: note.readingOrder
+        direction: ASC
+  - type: table
+    name: 内容审校
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"
+        - formula.status == "已发布"
+        - note.reviewStatus != "reviewed"
+    groupBy:
+      property: formula.review
       direction: ASC
     order:
       - formula.article
-      - subtopic
-      - level
-      - date
+      - formula.domain
+      - formula.chapter
+      - note.reviewStatus
+      - note.kind
+      - note.level
     sort:
-      - property: formula.article
-        direction: DESC
-      - property: subtopic
+      - property: note.readingOrder
         direction: ASC
-      - property: date
-        direction: ASC
-    columnSize:
-      formula.article: 520
-      note.subtopic: 220
-      note.level: 120
-      note.date: 140
   - type: table
-    name: 草稿
-    filters: formula.status == "草稿"
+    name: 编辑分类与顺序
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"
+        - formula.status == "已发布"
+    groupBy:
+      property: formula.domain
+      direction: ASC
+    groupOrder:
+      - 工程数学
+      - 物理模拟
+      - 角色动画
+      - 控制与动力系统
+      - 引擎与 GPU 工程
     order:
       - formula.article
-      - file.name
-      - category
-      - draft
-      - date
-    columnSize:
-      formula.article: 520
-      file.name: 260
-      note.category: 130
-      note.date: 140
+      - note.category
+      - note.subtopic
+      - note.readingOrder
+      - note.reviewStatus
+    sort:
+      - property: formula.chapterOrder
+        direction: ASC
+      - property: note.readingOrder
+        direction: ASC
+  - type: table
+    name: 草稿
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"
+        - formula.status == "草稿"
+    order:
+      - formula.article
+      - note.category
+      - note.subtopic
+      - note.reviewStatus
+      - note.date
   - type: table
     name: 全部文档
     order:
       - formula.article
       - formula.status
       - file.name
-      - category
-      - redirectTo
-    columnSize:
-      formula.article: 520
-      formula.status: 100
-      file.name: 300
-      note.category: 140
-      note.redirectTo: 260
+      - formula.domain
+      - note.redirectTo
+      - note.date
+    sort:
+      - property: note.readingOrder
+        direction: ASC
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"

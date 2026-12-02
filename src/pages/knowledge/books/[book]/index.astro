@@ -1,0 +1,63 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import StaticSiteHeader from '../../../../components/StaticSiteHeader.astro';
+import Footer from '../../../../components/Footer';
+import books from '../../../../data/books.json';
+import { slug } from 'github-slugger';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+export function getStaticPaths() {
+  return books.map(book => ({ params: { book: book.id }, props: { book } }));
+}
+const { book } = Astro.props;
+const base = import.meta.env.BASE_URL + 'knowledge/';
+const chapterUrl = (chapter: string) => base + 'books/' + book.id + '/' + chapter + '/';
+---
+<Layout title={book.title + ' · 知识库 · NITE'}>
+  <StaticSiteHeader activeTab="knowledge" />
+  <main id="main-content" class="mx-auto max-w-4xl px-5 pt-32 pb-20 md:px-8">
+    <a href={base} class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-accent-primary"><ArrowLeft size={16} />知识书架</a>
+    <header class="my-8 pb-8 border-b border-border-subtle">
+      <h1 class="font-display font-semibold text-3xl md:text-4xl text-text-primary">{book.title}</h1>
+      <p class="mt-4 text-text-muted text-sm leading-relaxed">{book.description}</p>
+      <p class="mt-4 text-text-muted text-sm leading-relaxed">预备知识 · {book.prerequisites}</p>
+      <p class="mt-2 text-text-muted text-sm leading-relaxed">{book.outcome}</p>
+      <a id="start-book" data-book={book.id} class="mt-6 inline-flex gap-2 items-center rounded-lg border border-accent-primary/40 px-4 py-2 text-sm text-accent-primary hover:bg-accent-primary/10" href={chapterUrl(book.chapters[0].slug)}><span>开始阅读</span> <ArrowRight size={16} /></a>
+    </header>
+    <h2 class="mb-5 text-lg font-semibold text-text-primary">全书目录</h2>
+    <div class="space-y-4">
+      {book.chapters.map(chapter => <details data-chapter={`books/${book.id}/${chapter.slug}`} class="book-chapter rounded-xl border border-border-subtle bg-surface-card" open={chapter.number === 1}>
+        <summary class="cursor-pointer p-5 text-text-primary">
+          <span class="ml-2 text-sm text-accent-primary">第 {chapter.number} 章</span>
+          <span class="ml-2 font-semibold">{chapter.title}</span>
+          <small class="ml-2 text-text-faint">{chapter.lectures.length} 讲</small>
+          <small class="chapter-progress ml-2 text-accent-primary"></small>
+        </summary>
+        <div class="border-t border-border-subtle px-5 py-4">
+          <p class="mb-4 text-sm text-text-muted">{chapter.goal}</p>
+          <ol class="space-y-2">{chapter.lectures.map((lecture, index) => <li><a href={chapterUrl(chapter.slug) + '#' + slug(lecture)} class="flex gap-3 text-sm text-text-secondary hover:text-accent-primary"><span class="font-mono text-text-faint">{chapter.number}.{index+1}</span>{lecture}</a></li>)}</ol>
+          <a class="mt-5 inline-flex items-center gap-2 text-sm text-accent-primary hover:underline" href={chapterUrl(chapter.slug)}>阅读本章 <ArrowRight size={15} /></a>
+        </div>
+      </details>)}
+    </div>
+    <a class="mt-8 inline-block text-sm text-text-muted hover:text-accent-primary" href={base + 'library/'}>查阅相关研究资料 ↗</a>
+  </main>
+  <Footer lang="zh" />
+</Layout>
+<script>
+  import { readReaderState } from '../../../../lib/readerState';
+  const state = readReaderState();
+  const start = document.querySelector<HTMLAnchorElement>('#start-book');
+  const recent = state.recents.find(entry => entry.slug.startsWith('books/' + start?.dataset.book + '/'));
+  if (recent && start) {
+    start.href = recent.url;
+    const label = start.querySelector('span');
+    if (label) label.textContent = '继续阅读';
+  }
+  for (const item of document.querySelectorAll<HTMLDetailsElement>('[data-chapter]')) {
+    const key = item.dataset.chapter!;
+    const progress = Math.round(state.progress[key] ?? 0);
+    const label = item.querySelector('.chapter-progress');
+    if (label && progress > 0) label.textContent = '已读 ' + progress + '%';
+    if (recent) item.open = key === recent.slug;
+  }
+</script>

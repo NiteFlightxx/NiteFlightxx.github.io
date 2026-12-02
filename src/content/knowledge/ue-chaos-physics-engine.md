@@ -1,9 +1,9 @@
 ---
-title: Chaos 物理引擎：架构与求解流水线
+title: Chaos：架构与刚体执行流水线
 excerpt: 沿刚体状态和时间步梳理 Chaos 的碰撞、约束、并行调度与结果回写。
 date: '2026-07-04'
 category: Physics
-subtopic: ChaosPhysics
+subtopic: PhysicsImplementation
 tags:
   - UE5
   - Chaos
@@ -20,6 +20,7 @@ aliases:
   - UE 物理引擎
   - Chaos Solver
   - UE Chaos Physics 引擎详解 — 源码架构、约束求解器与并行流水线
+  - Chaos 物理引擎：架构与求解流水线
 prerequisites:
   - classical-mechanics
   - numerical-integration-methods
@@ -36,6 +37,8 @@ topics:
     order: 10
 sources: []
 featured: true
+reviewStatus: review
+readingOrder: 35
 ---
 Chaos 的一次刚体演化步，需要在状态管理、碰撞生成、岛划分、约束求解和结果回写之间建立一致的所有权与时序。
 

@@ -1,9 +1,9 @@
 ---
-title: UE 全身 IK：FullBodyIK 与 PBIK
+title: UE FullBodyIK 与 PBIK
 excerpt: 区分 Jacobian 型 FullBodyIK 与位置型 PBIK，查阅目标、限位及关键求解参数。
 date: '2026-06-30'
 category: Animation
-subtopic: ControlRigIK
+subtopic: Kinematics
 tags:
   - UE5
   - IK
@@ -16,6 +16,7 @@ level: advanced
 pageType: source-analysis
 aliases:
   - UE FullBodyIK 插件详解 — 雅可比矩阵与 XPBD 位置动力学的双范式拆解
+  - UE 全身 IK：FullBodyIK 与 PBIK
 prerequisites:
   - ue-animation-node-math
   - jacobian-matrix
@@ -24,6 +25,8 @@ nextArticles:
   - ik-retargeter-ops-math
 related: []
 sources: []
+reviewStatus: review
+readingOrder: 48
 ---
 FullBodyIK 与 PBIK 都可以调整全身姿态，但它们组织误差、自由度和局部更新的方式不同。比较两者，首先要确认目标怎样进入求解、在哪个空间计算，以及限位如何参与。
 

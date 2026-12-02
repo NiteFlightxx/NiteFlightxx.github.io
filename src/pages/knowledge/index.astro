@@ -1,7 +1,44 @@
 ---
-import { getEntry } from 'astro:content';
-import KnowledgeDocument from '../../components/KnowledgeDocument.astro';
-const entry = await getEntry('knowledge', 'physics-simulation-overview');
-if (!entry || entry.data.draft || entry.data.redirectTo) throw new Error('Knowledge overview must be public.');
+import Layout from '../../layouts/Layout.astro';
+import StaticSiteHeader from '../../components/StaticSiteHeader.astro';
+import Footer from '../../components/Footer';
+import books from '../../data/books.json';
+import { BookOpen, ArrowRight, Search } from 'lucide-react';
+const base = import.meta.env.BASE_URL;
 ---
-<KnowledgeDocument entry={entry} indexBody={false} />
+<Layout title="知识库 · NITE">
+  <StaticSiteHeader activeTab="knowledge" />
+  <main id="main-content" class="mx-auto max-w-6xl px-5 pt-32 pb-20 md:px-8">
+    <header class="mb-10 flex flex-wrap items-end justify-between gap-5">
+      <div>
+        <h1 class="text-3xl font-display font-semibold text-text-primary md:text-4xl">知识库</h1>
+        <p class="mt-3 max-w-xl text-sm text-text-muted leading-relaxed">从基础原理到工程实践，按书籍和章节循序渐进地阅读。</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <button id="book-search" class="inline-flex items-center gap-2 text-text-muted hover:text-accent-primary"><Search size={16} />搜索知识库</button>
+        <a class="text-text-muted hover:text-accent-primary" href={base + 'knowledge/library/'}>研究资料 ↗</a>
+      </div>
+    </header>
+    <a id="recent-book" hidden class="mb-6 block rounded-lg border border-border-subtle bg-surface-card px-5 py-4 text-sm text-text-secondary hover:border-accent-primary/40" href={base + 'knowledge/'}></a>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-label="知识书籍">
+      {books.map(book => <a class="book-card group flex min-h-56 flex-col rounded-xl border border-border-subtle bg-surface-card p-6 transition-colors hover:border-accent-primary/50" href={base + 'knowledge/books/' + book.id + '/'}>
+        <BookOpen className="mb-5 h-6 w-6 text-accent-primary" />
+        <h2 class="text-xl font-semibold text-text-primary group-hover:text-accent-primary">{book.title}</h2>
+        <p class="mt-3 mb-6 text-sm text-text-muted leading-relaxed">{book.description}</p>
+        <div class="mt-auto flex items-center justify-between text-xs text-text-faint"><span>{book.chapters.length} 章 · {book.chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0)} 讲</span><ArrowRight size={16} className="text-accent-primary" /></div>
+      </a>)}
+    </div>
+  </main>
+  <Footer lang="zh" />
+</Layout>
+<script>
+  import { readReaderState } from '../../lib/readerState';
+  document.getElementById('book-search')?.addEventListener('click', () => window.dispatchEvent(new Event('nite:open-command-palette')));
+  const recent = readReaderState().recents.find(entry => entry.slug.startsWith('books/'));
+  const link = document.querySelector<HTMLAnchorElement>('#recent-book');
+  if (recent && link) {
+    link.href = recent.url;
+    link.textContent = '继续阅读 · ' + (recent.category ? recent.category + ' / ' : '') + recent.title;
+    link.hidden = false;
+  }
+</script>

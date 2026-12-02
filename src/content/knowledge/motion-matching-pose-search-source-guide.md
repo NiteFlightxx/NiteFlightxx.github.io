@@ -1,9 +1,9 @@
 ---
-title: UE Motion Matching：姿态搜索与混合
+title: Motion Matching 与 Pose Search
 excerpt: 沿历史姿态、轨迹、特征、数据库和评分，追踪姿态选择与 Blend Stack 输出。
 date: '2026-09-23'
 category: Animation
-subtopic: MotionMatching
+subtopic: MotionPlanning
 tags:
   - Motion Matching
   - Pose Search
@@ -20,12 +20,15 @@ aliases:
   - FAnimNode_MotionMatching
   - 运动匹配
   - UE Motion Matching 源码详解 — Pose Search、Query、Cost 与 Blend Stack
+  - UE Motion Matching：姿态搜索与混合
 prerequisites:
   - ue-animation-node-math
 nextArticles: []
 related: []
 sources: []
 featured: true
+reviewStatus: review
+readingOrder: 51
 ---
 Motion Matching 将当前运动需求与动画数据库中的特征进行比较，再决定继续播放、重新搜索、切换和混合。动画是否连贯，取决于特征采样、查询、评分和播放控制共同保持一致。
 

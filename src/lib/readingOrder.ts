@@ -2,12 +2,13 @@ import order from '../data/reading-order.json';
 
 export interface ReadingArticle { slug: string; title: string; }
 export interface ReadingSection {
+  id?: string;
   title: string;
   mode: 'sequence' | 'reference';
   notes?: Record<string, string>;
   articles: ReadingArticle[];
 }
-export interface ReadingGroup { id: string; title: string; domain?: string; description?: string; sections: ReadingSection[]; }
+export interface ReadingGroup { id: string; title: string; categoryKey?: string; domain?: string; description?: string; sections: ReadingSection[]; }
 export const articleHref = (slug: string) => `${import.meta.env.BASE_URL}knowledge/${slug}/`;
 
 /** Only public entries supplied by the caller can enter navigation. No planned placeholders. */
@@ -15,6 +16,7 @@ export function readingGroups(articles: ReadingArticle[]): ReadingGroup[] {
   const bySlug = new Map(articles.map(article => [article.slug, article]));
   const assigned = new Set<string>();
   const groups: ReadingGroup[] = order.map(group => ({ ...group, sections: group.sections.map(section => ({
+    id: section.id,
     title: section.title,
     mode: section.mode as ReadingSection['mode'],
     notes: 'notes' in section ? section.notes as Record<string, string> : undefined,

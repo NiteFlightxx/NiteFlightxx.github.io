@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 // Execute the exact published examples: never maintain a parallel integrator.
-async function example(slug, marker) {
-  const body = fs.readFileSync(`src/content/knowledge/${slug}.md`, 'utf8').replace(/\r\n/g, '\n');
+async function example(slug, marker, collection = 'knowledge') {
+  const body = fs.readFileSync(`src/content/${collection}/${slug}.md`, 'utf8').replace(/\r\n/g, '\n');
   const code = [...body.matchAll(/~~~js\n([\s\S]*?)\n~~~/g)]
     .map(match => match[1]).find(code => code.startsWith(`// ${marker}\n`));
   assert.ok(code, `${slug}: missing executable example ${marker}`);
@@ -11,6 +11,38 @@ async function example(slug, marker) {
 }
 const { step, advance, harmonicEnergy } = await example('numerical-integration-methods', 'knowledge-numerics-example');
 const near = (actual, expected, tolerance = 1e-11) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} != ${expected}`);
+const { compareOscillatorStep } = await example('mathematics/04-time-discretization', 'book-oscillator-step', 'books');
+const bookStep = compareOscillatorStep(1, 0, 2, 0.1);
+near(bookStep.explicit.x, 1); near(bookStep.explicit.v, -0.4);
+near(bookStep.semiImplicit.x, 0.96); near(bookStep.semiImplicit.v, -0.4);
+near(bookStep.implicit.x, 1 / 1.04); near(bookStep.implicit.v, -0.4 / 1.04);
+const { compareSoftSpring } = await example('physics/05-position-variational-solvers', 'book-soft-spring', 'books');
+const softSpring = compareSoftSpring(1.2, 1, 1, 100, 0.1);
+near(softSpring.hardProjection, 1);
+near(softSpring.xpbd, 1.1); near(softSpring.energyMinimizer, 1.1); near(softSpring.force, -10);
+for (const stiffness of [10, 100, 1000]) {
+  const sample = compareSoftSpring(1.2, 1, 2, stiffness, 0.05);
+  near(sample.xpbd, sample.energyMinimizer);
+}
+const { forwardKinematics, solveTwoBone } = await example('animation/03-kinematics', 'book-two-bone-ik', 'books');
+for (const [x, y, l1, l2] of [[1, 1, 1, 1], [1.2, 0.4, 1, 0.8], [-1, 1, 1, 1]]) {
+  const solution = solveTwoBone(x, y, l1, l2);
+  assert.ok(solution);
+  const point = forwardKinematics(...solution, l1, l2);
+  near(point[0], x); near(point[1], y);
+}
+assert.equal(solveTwoBone(3, 0, 1, 1), null);
+assert.equal(solveTwoBone(0, 0, 1, 1), null);
+const { temperatureAtTime } = await example('control/01-system-model', 'book-passive-cooling', 'books');
+near(temperatureAtTime(30, 20, 0.2, 5), 20 + 10 / Math.E);
+near(temperatureAtTime(30, 20, 0.2, 0), 30);
+const { buildAdjacency } = await example('engine/05-rdg-parallel', 'book-csr-construction', 'books');
+assert.deepEqual(buildAdjacency(4, [[0, 1], [1, 2], [2, 3]]), {
+  counts: [1, 2, 2, 1], offsets: [0, 1, 3, 5, 6], neighbors: [1, 0, 2, 1, 3, 2],
+});
+assert.deepEqual(buildAdjacency(3, [[0, 2]]), {
+  counts: [1, 0, 1], offsets: [0, 1, 1, 2], neighbors: [2, 0],
+});
 const { fall, oscillator: exactOscillator } = await example('particle-dynamics', 'knowledge-particle-example');
 const dropped = fall(.5);
 near(dropped.x, .775); near(dropped.v, -4.9);
@@ -252,7 +284,7 @@ assert.throws(()=>springEnergyGradient([0,0,0],[1,0,0],1,0),/invalid/);
 assert.throws(()=>springEnergyGradient([NaN,0,0],[1,0,0]),/invalid/);
 assert.throws(()=>checkSpringDirection([0,0,0],[2,0,0],[0,0,0,2,0,0]),/invalid/);
 assert.throws(()=>checkSpringDirection([0,0,0],[2,0,0],directions[0],0),/invalid/);
-const { circleState } = await example('calculus-foundations', 'knowledge-calculus-circle-example');
+const { circleState } = await example('constrained-optimization', 'knowledge-calculus-circle-example');
 for (const [theta, sign] of [[Math.PI/4, 1], [5*Math.PI/4, -1]]) {
   const circle = circleState(theta), multiplier = sign/Math.sqrt(2);
   near(circle.constraint,0); near(circle.objectiveRate,0);
@@ -312,7 +344,7 @@ for(const q of [[0,0,3,4],[.2,-.3,1.4,.8]]){
 }
 assert.throws(()=>distanceRow([0,0],[0,0]),/degenerate/);
 assert.throws(()=>transposeAction([1,NaN],2),/invalid/);
-const { dispatchPlan, gravityStep } = await example('gpu-physics-plugin', 'knowledge-gpu-dispatch-example');
+const { dispatchPlan, gravityStep } = await example('ue-compute-shader-rdg', 'knowledge-gpu-dispatch-example');
 assert.deepEqual(dispatchPlan(1000), { groups: 16, threads: 1024, tail: 24 });
 // Every live element must have exactly one (group, local) owner, including partial tails.
 for (const count of [0, 1, 63, 64, 65, 130, 1000]) {

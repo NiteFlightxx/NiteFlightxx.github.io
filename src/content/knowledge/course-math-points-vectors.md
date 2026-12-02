@@ -1,19 +1,25 @@
 ---
-title: "点、方向与位移"
-excerpt: "区分位置、位移和单位方向，用平移交互观察它们在空间变换中的不同含义。"
-date: "2026-10-21"
-category: "Mathematics"
-subtopic: "LinearAlgebra"
-tags: ["工程数学", "向量", "空间变换"]
-readTime: "阅读约12分钟"
-redirectTo: "ue-linear-algebra-guide"
-contentRole: "lesson"
-kind: "theory"
-level: "foundation"
+title: 点、方向与位移
+excerpt: 区分位置、位移和单位方向，用平移交互观察它们在空间变换中的不同含义。
+date: '2026-10-21'
+category: Mathematics
+subtopic: SpatialMath
+tags:
+  - 工程数学
+  - 向量
+  - 空间变换
+readTime: 阅读约12分钟
+redirectTo: ue-linear-algebra-guide
+contentRole: lesson
+kind: theory
+level: foundation
 prerequisites: []
-nextArticles: ["course-animation-pose-spaces"]
-pageType: "guide"
-aliases: ["点、方向与位移：同样三个数，为什么不能混用？"]
+nextArticles:
+  - course-animation-pose-spaces
+pageType: guide
+aliases:
+  - 点、方向与位移：同样三个数，为什么不能混用？
+reviewStatus: review
 ---
 位置描述“在哪里”，位移描述“移动了多少”，方向只描述“朝哪里”。三者可以使用相同的数据结构，却不能套用相同的运算规则。下面先用平移实验区分这些语义，再讨论长度、单位与零向量。
 

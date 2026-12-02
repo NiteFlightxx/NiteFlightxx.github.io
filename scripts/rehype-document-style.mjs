@@ -6,7 +6,8 @@ export default function rehypeDocumentStyle() {
   return (tree, file) => {
     const source = String(file.path ?? file.history?.[0] ?? '').replaceAll('\\', '/');
     const slug = source.match(/\/src\/content\/knowledge\/([^/]+)\.md$/)?.[1];
-    if (!slug || slug.startsWith('_')) return;
+    const chapter = source.match(/\/src\/content\/books\/[^/]+\/(\d+)-[^/]+\.md$/)?.[1];
+    if ((!slug || slug.startsWith('_')) && !chapter) return;
     const legacy = aliases[slug] ?? {};
     const ids = new Set();
     const counts = Array(7).fill(0);
@@ -29,7 +30,7 @@ export default function rehypeDocumentStyle() {
         counts[depth]++;
         counts.fill(0, depth + 1);
         node.properties ??= {};
-        node.properties.dataSectionNumber = counts.slice(2, depth + 1).join('.');
+        node.properties.dataSectionNumber = [...(chapter ? [Number(chapter)] : []), ...counts.slice(2, depth + 1)].join('.');
         const anchors = (targets.get(String(node.properties.id)) ?? []).map(id => ({
           type: 'element', tagName: 'span', properties: { id, className: ['document-anchor-alias'], ariaHidden: 'true' }, children: [],
         }));

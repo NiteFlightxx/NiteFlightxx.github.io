@@ -1,20 +1,37 @@
 ---
-title: 微分基础：从导数到梯度与物理求解
-excerpt: 从变化率与局部近似出发，逐步推导偏导数、梯度及其在约束、弹性能量与物理求解中的作用。
+title: 微分基础：函数、导数与梯度
+excerpt: 从函数和变化率开始，理解一元与多元微分、梯度、弹簧能量导数及可复算的差分检验。
 date: '2026-09-06'
 category: Mathematics
-subtopic: Calculus
-tags: [微积分, 导数, 偏导数, 梯度, 物理求解]
-readTime: 阅读约75分钟
+subtopic: DifferentialOptimization
+tags:
+  - 微积分
+  - 导数
+  - 偏导数
+  - 梯度
+  - 物理求解
+readTime: 阅读约49分钟
 kind: theory
 level: foundation
 pageType: guide
 aliases:
   - 工程微积分：变化率、累积与局部近似
   - 微积分详解 — 从极限到微分、积分与向量微积分
+  - 微分基础：从导数到梯度与物理求解
 prerequisites: []
-nextArticles: [differential-equations, jacobian-matrix]
-related: [hessian-matrix, pbd-xpbd-math, vbd-avbd-math, pbd-xpbd-vbd-avbd-comparison]
+nextArticles:
+  - jacobian-matrix
+  - hessian-matrix
+  - constrained-optimization
+  - differential-equations
+related:
+  - hessian-matrix
+  - pbd-xpbd-math
+  - vbd-avbd-math
+  - pbd-xpbd-vbd-avbd-comparison
+  - constrained-optimization
+  - jacobian-matrix
+  - calculus-integral-field-reference
 topics:
   - id: ue-chaos-physics
     stage: foundation
@@ -22,25 +39,32 @@ topics:
     order: 10
 sources:
   - title: OpenStax Calculus Volume 1 — Defining the Derivative
-    url: https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative
+    url: >-
+      https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative
   - title: OpenStax Calculus Volume 3 — Partial Derivatives
-    url: https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives
+    url: 'https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives'
   - title: OpenStax Calculus Volume 3 — Tangent Planes and Linear Approximations
-    url: https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations
+    url: >-
+      https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations
   - title: OpenStax Calculus Volume 3 — The Chain Rule
-    url: https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule
+    url: 'https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule'
   - title: OpenStax Calculus Volume 3 — Directional Derivatives and the Gradient
-    url: https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient
+    url: >-
+      https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient
   - title: OpenStax Calculus Volume 3 — Lagrange Multipliers
-    url: https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers
+    url: >-
+      https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers
   - title: OpenStax Calculus Volume 1 — The Fundamental Theorem of Calculus
-    url: https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus
+    url: >-
+      https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus
   - title: OpenStax Calculus Volume 3 — Conservative Vector Fields
-    url: https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields
+    url: >-
+      https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields
+reviewStatus: review
+readingOrder: 2
 ---
-导数回答“输入稍微变化，输出会怎样变化”；偏导数分别观察各个输入；梯度把标量输出的变化率组合起来；Jacobian 则同时描述多个输出。物理中的约束修正、弹性力和能量最小化，都建立在这条连续的推导上。
 
-本文从函数和变化量开始，用抛物线、椭圆碗、单位圆与双粒子弹簧，依次推导导数、偏导数、梯度、约束极值、Jacobian、多元链式法则和力。理解这些例子所需的定义、计算和单位都在正文中给出。积分与向量场列在附录，按需查阅。
+函数、导数与梯度描述小幅输入变化如何影响标量输出。本篇从一元函数进入多元微分，使用椭圆碗与双粒子弹簧解释局部近似、梯度、力和导数检查。约束极值、向量映射、二阶优化以及积分和场的独立推导通过文末专题延伸。
 
 ## 函数、变量与变化量
 
@@ -485,267 +509,17 @@ $$
 
 即使当前负梯度是下降方向，也不代表沿它走任意远都会下降。对 $f(x)=x^2$，在 $x=1$ 用 $x_{\mathrm{new}}=x-\eta f'(x)$：取 $\eta=0.1$ 得到 $0.8$，函数下降；取 $\eta=2$ 得到 $-3$，函数反而增大。方向和步长必须分别考虑。
 
-## 约束极值与拉格朗日乘子
+## 约束下的极值
 
-### 只能沿单位圆移动时，怎样寻找极值
+等式约束的允许方向位于切空间，驻点要求目标梯度与允许方向正交。拉格朗日乘子描述目标梯度和约束梯度之间的关系。
 
-考虑一个简单问题：让 $f(x,y)=x+y$ 尽可能大，但位置必须满足
+本节完整内容已整理到[约束极值：拉格朗日乘子与允许方向](./constrained-optimization.md#约束极值与拉格朗日乘子)。
 
-$$
-g(x,y)=x^2+y^2-1=0.
-$$
+## 向量映射与链式法则
 
-在整个平面上，沿右上方可以一直增加目标值；单位圆约束限制了我们能够到达的位置。例如 $(1,0)$ 是可行点，但直接沿目标梯度 $(1,1)^{\mathsf T}$ 走一小段，会离开圆周。
+向量函数的每个输出对应 Jacobian 的一行，一阶预测由矩阵乘以输入扰动得到。链式法则使用映射的矩阵乘积。
 
-因此首先要问：在当前位置，哪些方向是圆周允许的切向方向？其次才问：在这些方向中，是否还能提高目标值？
-
-### 从约束不变得到允许方向
-
-设一条圆周上的光滑路径为 $\mathbf{r}(s)$，参数 $s$ 表示沿路径的位置，且 $\mathbf{r}(0)=\mathbf{p}$。因为路径始终满足约束，
-
-$$
-g(\mathbf{r}(s))=0.
-$$
-
-两边对 $s$ 求导，左边使用链式法则：
-
-$$
-\frac{d}{ds}g(\mathbf{r}(s))\bigg|_{s=0}
-=\nabla g(\mathbf p)^{\mathsf T}\mathbf r'(0)=0.
-$$
-
-$\mathbf t=\mathbf r'(0)$ 是切向量，因此允许的切向变化满足 $\nabla g^{\mathsf T}\mathbf t=0$。在 $(1,0)$，约束梯度为 $(2,0)^{\mathsf T}$，切线是竖直方向。沿正切向 $(0,1)^{\mathsf T}$，目标变化率为 $1$，所以这个点还不是极大点。
-
-这里描述的是一阶方向。沿切线直着走一段距离一般会离开圆周：从 $(1,0)$ 走到 $(1,s)$，约束误差为 $s^2$。真正沿圆周运动时，路径还会弯曲。切向量不能直接当作任意有限可行位移。
-
-### 极值点为什么要求两个梯度平行
-
-假设圆周上某个点已经是局部极大或极小点。把目标函数限制在圆周路径上，它就变成一元函数 $f(\mathbf r(s))$。在这个内部极值点，一元导数必须为零：
-
-$$
-\frac{d}{ds}f(\mathbf r(s))\bigg|_{s=0}
-=\nabla f(\mathbf p)^{\mathsf T}\mathbf t=0.
-$$
-
-现在得到两个条件：约束梯度与切线垂直，目标梯度也与切线垂直。在二维中，非零切线的法向空间只有一个维度，因此目标梯度必然是约束梯度的标量倍数：
-
-$$
-\nabla f=\lambda\nabla g.
-$$
-
-$\lambda$ 叫拉格朗日乘子（Lagrange Multiplier）。它表示这里两个梯度之间的比例；它的数值由具体目标、约束定义和解的位置共同决定。
-
-![单位圆上的目标等值线、约束法线及最大值与最小值候选](../../../public/images/knowledge/lagrange-circle.svg)
-
-图中目标等值线满足 $x+y=\text{常数}$。在正向极值点，目标等值线与单位圆相切，目标梯度和约束梯度同向；负向极值点对应最小值。示意图采用等比例坐标，箭头长度仅用于区分方向。
-
-### 把两个候选点都算出来
-
-首先逐项求导：
-
-$$
-\nabla f=\begin{bmatrix}1\\1\end{bmatrix},\qquad
-\nabla g=\begin{bmatrix}2x\\2y\end{bmatrix}.
-$$
-
-把梯度关系与原约束一起写成三个标量方程：
-
-$$
-\begin{cases}
-1=2\lambda x,\\
-1=2\lambda y,\\
-x^2+y^2=1.
-\end{cases}
-$$
-
-前两式说明 $\lambda\ne0$ 且 $x=y$。代入约束得到 $2x^2=1$，因此有两个候选点：
-
-$$
-\mathbf p_+=\begin{bmatrix}1/\sqrt2\\1/\sqrt2\end{bmatrix},\qquad
-\mathbf p_-=\begin{bmatrix}-1/\sqrt2\\-1/\sqrt2\end{bmatrix}.
-$$
-
-目标值分别为 $\sqrt2$ 与 $-\sqrt2$，对应乘子分别为 $1/\sqrt2$ 与 $-1/\sqrt2$。又因为圆周上恒有 $|x+y|\le\sqrt2\sqrt{x^2+y^2}=\sqrt2$，这两个值分别是全局最大值和最小值。只求出正号分支会漏掉另一个极值。
-
-下面的代码采样单位圆及其切向量，用于核对这两个候选点的一阶条件。它直接使用圆周参数化，不是寻找极值的迭代算法，所有量均无量纲。
-
-~~~js
-// knowledge-calculus-circle-example
-export function circleState(theta) {
-  if (!Number.isFinite(theta)) throw new Error('invalid angle');
-  const position = [Math.cos(theta), Math.sin(theta)];
-  const tangent = [-position[1], position[0]];
-  return {
-    position, tangent,
-    objective: position[0]+position[1],
-    objectiveRate: tangent[0]+tangent[1],
-    constraint: position[0]**2+position[1]**2-1,
-    constraintGradient: position.map(value => 2*value),
-  };
-}
-~~~
-
-### 从几何条件写出拉格朗日函数
-
-为了把三个条件组织成统一的求导问题，定义
-
-$$
-\mathcal L(x,y,\lambda)=f(x,y)-\lambda g(x,y).
-$$
-
-分别对三个输入求偏导并令其为零：
-
-$$
-\begin{aligned}
-\partial_x\mathcal L&=f_x-\lambda g_x=0,\\
-\partial_y\mathcal L&=f_y-\lambda g_y=0,\\
-\partial_\lambda\mathcal L&=-g=0.
-\end{aligned}
-$$
-
-前两式正是梯度平行条件，最后一式恢复原约束。因此这个函数只是把已经推导出的关系组织起来。若改用 $f+\lambda g$，乘子的符号约定随之改变，不能把两个约定的乘子直接混用。
-
-### 适用条件与多约束推广
-
-上面的必要条件要求目标和约束足够光滑，并在候选点有 $\nabla g\ne0$，使约束局部具有规则切线或切平面。在三维中，要对整个切平面内的所有允许方向检查目标的一阶变化，而不能只选择其中一条切线。具体条件见 [OpenStax 乘子定理](https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers)。
-
-满足乘子方程只说明找到了候选点，通常还要比较目标值、检查二阶性质或边界。约束退化时也可能漏解：一元约束 $g(x)=x^2=0$ 只允许 $x=0$，此时目标 $f(x)=x$ 在可行集合上同时取得最大和最小值，但没有任何 $\lambda$ 能使 $1=\lambda\,0$。
-
-多个独立等式约束限制了更多方向。相应正则条件下，目标梯度位于各约束法线张成的空间：
-
-$$
-\nabla f=\sum_j\lambda_j\nabla g_j.
-$$
-
-把各约束梯度按行组成矩阵后，同一关系写为 $\nabla f=J^{\mathsf T}\boldsymbol\lambda$。下一节直接从前面已经求出的偏导数构造这张矩阵，并解释正向变化和转置映射。
-
-## 向量输入、Jacobian 与多元链式法则
-
-### 从一个输出到多个输出
-
-前面每次只研究一个标量输出。现在同时观察椭圆碗的函数值与单位圆的约束值，把它们作为两个输出：
-
-$$
-\mathbf F(x,y)=\begin{bmatrix}x^2+2y^2\\x^2+y^2-1\end{bmatrix}.
-$$
-
-第一项对两个输入的偏导分别为 $2x,4y$；第二项分别为 $2x,2y$。每个输出占一行，各输入按列排列：
-
-$$
-J=\begin{bmatrix}2x&4y\\2x&2y\end{bmatrix}.
-$$
-
-这个矩阵叫 Jacobian（雅可比矩阵）。它把两个输出各自的一阶变化一起写出来：
-
-$$
-\begin{bmatrix}\Delta F_1\\\Delta F_2\end{bmatrix}
-\approx
-\begin{bmatrix}2x&4y\\2x&2y\end{bmatrix}
-\begin{bmatrix}\Delta x\\\Delta y\end{bmatrix}.
-$$
-
-如果只有一个输出，只需要一行；如果有更多输出，就继续往下加行。对一般函数 $\mathbf F:\mathbb R^n\to\mathbb R^m$，输入有 $n$ 个分量，输出有 $m$ 个分量，于是
-
-$$
-J_{ij}=\frac{\partial F_i}{\partial x_j},\qquad
-\Delta\mathbf{F}\approx J\Delta\mathbf{x}.
-$$
-
-$J$ 有 $m$ 行、$n$ 列，乘以 $n$ 维输入扰动得到 $m$ 维输出扰动。对只有一个输出的标量函数，本文约定下有
-
-$$
-J_f=(\nabla f)^{\mathsf T}.
-$$
-
-梯度是列向量，标量函数的 Jacobian 是行向量；它们包含相同的一阶信息，形状却不同。这也是物理公式里经常出现转置的原因。
-
-### 把两个输出的变化实际算出来
-
-取当前输入 $(x,y)=(1,1)$，两个输出为 $(3,1)^{\mathsf T}$，Jacobian 是
-
-$$
-J(1,1)=\begin{bmatrix}2&4\\2&2\end{bmatrix}.
-$$
-
-现在横向增加 $0.1$，纵向减少 $0.05$。一阶预测逐行计算：
-
-$$
-\begin{aligned}
-\Delta F_1&\approx2(0.1)+4(-0.05)=0,\\
-\Delta F_2&\approx2(0.1)+2(-0.05)=0.1.
-\end{aligned}
-$$
-
-把新输入 $(1.1,0.95)$ 直接代入原函数，得到真实变化
-
-$$
-\begin{aligned}
-\Delta F_1&=1.1^2+2(0.95)^2-3=0.015,\\
-\Delta F_2&=1.1^2+(0.95)^2-1-1=0.1125.
-\end{aligned}
-$$
-
-两种结果分别相差 $0.015$ 和 $0.0125$，正好来自省略的平方项。Jacobian 预测的是当前点附近的一阶变化；第一项的一阶预测为零，也不表示沿这个方向走一段有限距离后函数值完全不变。
-
-这个操作始终是“给输入变化，求输出变化”，只需要矩阵乘法。若反过来指定输出变化，再找输入修正，才会遇到解方程、无解、多解或奇异性的问题。二者不应在定义 Jacobian 时混在一起。
-
-### 逐层传播与转置
-
-设 $\mathbf{z}=\mathbf{G}(\mathbf{x})$，输出能量 $U=\phi(\mathbf{z})$。小变化满足
-
-$$
-d\mathbf{z}=J_Gd\mathbf{x},\qquad
-dU=(\nabla_{\mathbf{z}}\phi)^{\mathsf T}d\mathbf{z}.
-$$
-
-先把第一式代入第二式，再把行列次序写清楚：
-
-$$
-dU=(\nabla_{\mathbf z}\phi)^{\mathsf T}J_Gd\mathbf x
-=\left(J_G^{\mathsf T}\nabla_{\mathbf z}\phi\right)^{\mathsf T}d\mathbf x.
-$$
-
-另一方面，根据输入梯度的定义，$dU=(\nabla_{\mathbf x}U)^{\mathsf T}d\mathbf x$。比较任意输入变化量前面的系数，就得到
-
-$$
-\nabla_{\mathbf{x}}U=J_G^{\mathsf T}\nabla_{\mathbf{z}}\phi.
-$$
-
-正向的 Jacobian 将输入变化映射到输出变化；转置将输出端的标量变化率映射回输入梯度。维度核对是可靠的检查，不应凭记忆在公式中随意加转置。
-
-沿用刚才的两个输出，令 $U=(F_1^2+F_2^2)/2$。在 $(1,1)$，输出端梯度为 $(3,1)^{\mathsf T}$，所以
-
-$$
-\nabla_{\mathbf x}U
-=\begin{bmatrix}2&2\\4&2\end{bmatrix}
- \begin{bmatrix}3\\1\end{bmatrix}
-=\begin{bmatrix}8\\14\end{bmatrix}.
-$$
-
-第一项输入同时影响两个输出，因此其系数是 $2\times3+2\times1$；第二项同理。这正是前面“逐条传播后相加”的链式法则，没有增加一种新的求导规则。
-
-如果第二层也有多个输出，设 $\mathbf y=\mathbf H(\mathbf G(\mathbf x))$，相同代入直接给出
-
-$$
-d\mathbf y=J_HJ_Gd\mathbf x.
-$$
-
-若输入、中间量、输出分别有 $n,k,m$ 个分量，则 $J_G$ 为 $k\times n$，$J_H$ 为 $m\times k$，乘积为 $m\times n$。后执行的映射写在左侧，顺序由实际依赖关系决定。
-
-### 全系统梯度与粒子块
-
-将 $N$ 个三维粒子的位置按顺序拼接：
-
-$$
-\mathbf{x}=\begin{bmatrix}\mathbf{x}_1\\\vdots\\\mathbf{x}_N\end{bmatrix}
-\in\mathbb R^{3N},\qquad
-\nabla_{\mathbf{x}}U=
-\begin{bmatrix}\nabla_{\mathbf{x}_1}U\\\vdots\\\nabla_{\mathbf{x}_N}U\end{bmatrix}.
-$$
-
-对单个粒子求梯度，得到三个分量；对整个系统求梯度，得到 $3N$ 个分量。某条弹簧只连接两个粒子时，它对其他粒子位置的梯度为零。这种局部依赖产生稀疏性，也决定了求解器需要访问哪些邻居。
-
-这里已经得到多输出的一阶模型、输入输出维度和标量链式法则。接下来把它用于同一对粒子的距离与能量，观察几何误差怎样产生力。
+本节完整内容已整理到[Jacobian：局部线性化与逆问题](./jacobian-matrix.md#向量输入jacobian-与多元链式法则)。
 
 ## 物理中的约束梯度、能量梯度与力
 
@@ -862,61 +636,11 @@ $C$ 的单位是米；$\nabla C$ 是长度对长度的比值，无量纲；$\nab
 
 如果改用平方距离约束，必须重新推导导数、单位和柔度。若变量换成刚体平移与旋转，还需要旋转自由度对应的导数。本文的粒子位置公式不能原样充当四元数或刚体角向更新。
 
-## 从一阶变化到二阶变化
+## 二阶变化与曲率
 
-### 二阶导数与 Hessian
+Hessian 记录标量函数的二阶变化。局部二次模型结合梯度和曲率，解释 Newton 方向及其适用范围。
 
-一阶导数描述函数怎样变化；二阶导数描述一阶导数怎样变化。对 $f(x)=x^2$，$f'(x)=2x$，$f''(x)=2$：越往右走，斜率按固定速率增加。
-
-多元函数把所有二阶偏导排列成 Hessian 矩阵：
-
-$$
-H_{ij}=\frac{\partial}{\partial x_j}
-\left(\frac{\partial f}{\partial x_i}\right),\qquad
-H=J_{\nabla f}.
-$$
-
-当二阶偏导连续时，混合偏导相等，Hessian 对称。对椭圆碗，
-
-$$
-\nabla f=\begin{bmatrix}2x\\4y\end{bmatrix},\qquad
-H=\begin{bmatrix}2&0\\0&4\end{bmatrix}.
-$$
-
-沿 $y$ 方向，梯度变化比沿 $x$ 更快，这与等高线在 $y$ 方向更紧密一致。
-
-### 从切平面到局部二次模型
-
-对二阶连续可微函数，局部展开为
-
-$$
-f(\mathbf{x}+\mathbf{s})
-=f(\mathbf{x})+\nabla f^{\mathsf T}\mathbf{s}
-+\tfrac12\mathbf{s}^{\mathsf T}H\mathbf{s}
-+o(\|\mathbf{s}\|^2).
-$$
-
-$o(\|\mathbf{s}\|^2)$ 表示余项相对 $\|\mathbf{s}\|^2$ 趋于零。对本例这个精确二次函数，余项就是零。在 $(1,1)$ 处，完整变化量为
-
-$$
-\Delta f=2s_x+4s_y+s_x^2+2s_y^2.
-$$
-
-若取 $(s_x,s_y)=(0.1,-0.05)$，一阶项相消，但真实变化为 $0.015$。切线方向只保证一阶变化为零，不保证走一段直线后还留在原等高线上。
-
-### 曲率与 Newton 方向
-
-在驻点附近，若所有方向二次项均为正，则该点具有严格局部极小的充分条件；有正有负则是鞍点。二次项为零的方向需要继续分析，不能只凭 Hessian 判定。
-
-把局部二次模型对 $\mathbf{s}$ 的梯度设为零，得到
-
-$$
-H\mathbf{s}=-\nabla f.
-$$
-
-这是 Newton 最优化的线性子问题。工程上应求解该方程，不是先显式构造完整逆矩阵。对椭圆碗，由于模型精确且 Hessian 正定，完整步直接到原点；一般非线性函数没有这个一步性质。
-
-梯度决定当前的一阶响应，Hessian 描述这个响应如何随位置改变。局部 Hessian 正定可使二次模型具有唯一最小值；离开局部邻域后仍需重新求导并检查实际下降，不能仅凭一个矩阵就保证全局收敛。
+本节完整内容已整理到[Hessian 与二阶优化](./hessian-matrix.md#从一阶变化到二阶变化)。
 
 ## 这些导数如何进入物理求解器
 
@@ -1169,170 +893,11 @@ $$
 
 这里用展开符号而不无条件写逐点相等：收敛方式需要额外假设，跳跃点还涉及左右极限均值与 Gibbs 现象。两种展开解决的问题不同。
 
-## 附录：积分与累积
+## 积分与场的参考
 
-### 不定积分与定积分
+积分将变化累积为整体量；散度、旋度和拉普拉斯描述空间场的局部结构。
 
-导数描述局部变化率，积分描述累积。若 $F'=f$，则不定积分写为
-
-$$
-\int f(x)\,dx=F(x)+c.
-$$
-
-常数 $c$ 表示所有原函数之间相差的常量。例如 $\int2x\,dx=x^2+c$，而 $\int(1/x)\,dx=\ln|x|+c$，后者在不跨越零点的区间讨论。
-
-定积分可以由许多小区间上的函数值乘宽度求和，再取极限定义。它是带符号的累积，函数在轴线下方时贡献为负；不一定等于几何面积。
-
-对连续函数，微积分基本定理把累积与原函数联系起来：
-
-$$
-\int_a^b f(x)\,dx=F(b)-F(a).
-$$
-
-若 $A(x)=\int_a^x f(t)\,dt$，则 $A'(x)=f(x)$。连续性等条件与完整表述见[微积分基本定理](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus)。连续函数还在区间某点取得其积分平均值。
-
-对运动，位置变化是速度的时间积分：
-
-$$
-x(t)-x(t_0)=\int_{t_0}^{t}v(\tau)\,d\tau.
-$$
-
-已知位置可以求速度，但只知道速度还需要初始位置才能恢复完整运动。这也是初值问题需要初始状态的原因。
-
-### 换元与分部积分
-
-换元是链式法则的逆向使用。令 $u=\phi(x)$，有
-
-$$
-\int f(\phi(x))\phi'(x)\,dx=F(\phi(x))+c.
-$$
-
-例如 $\int2xe^{x^2}\,dx=e^{x^2}+c$。定积分换元还要变换上下限，并确认变换与定义域适用；三角换元常用来处理平方根中的二次项。
-
-分部积分来自乘积求导：
-
-$$
-\int u\,dv=uv-\int v\,du.
-$$
-
-例如 $\int xe^x\,dx=xe^x-e^x+c$。这些是解析积分工具，与时间求解器每子步怎样更新状态是不同层面的事情。
-
-### 数值求积与时间推进
-
-当函数已知但积分难以解析时，可用矩形、梯形或 Simpson 求积。等宽节点 $x_i=a+i\Delta x$，$\Delta x=(b-a)/n$ 下，复合梯形公式是
-
-$$
-\int_a^b f(x)\,dx\approx
-\frac{\Delta x}{2}\sum_{i=0}^{n-1}[f(x_i)+f(x_{i+1})].
-$$
-
-对正偶数 $n$，复合 Simpson 公式是
-
-$$
-\int_a^b f(x)\,dx\approx\frac{\Delta x}{3}
-\left[f(x_0)+4\sum_{\substack{i=1\\i\text{ 为奇数}}}^{n-1}f(x_i)
-+2\sum_{\substack{i=2\\i\text{ 为偶数}}}^{n-2}f(x_i)+f(x_n)\right].
-$$
-
-在适当有界高阶导数条件下，复合梯形与 Simpson 的全局误差分别为二阶和四阶；非光滑函数不能直接套用这些精度结论。步数还须为正，不能只检查偶数性。
-
-已知函数的求积，与力依赖未知位置和速度时的动力学时间推进不同。例如 Euler 取本步起点的变化率推进状态，隐式 Euler 则在未知的新状态上求变化率；后者一般需要解方程。选择求积公式并不自动解决这个状态依赖。
-
-### 多重积分、路径与曲面
-
-空间分布需要对面积或体积积分。例如密度 $\rho$ 给出总质量与质心：
-
-$$
-m=\iiint_\Omega\rho\,dV,\qquad
-\mathbf{x}_{\mathrm{com}}=\frac1m\iiint_\Omega\mathbf{x}\rho\,dV.
-$$
-
-换坐标必须包含体积缩放：极坐标中 $dA=r\,dr\,d\theta$；球坐标以极角 $\phi$、方位角 $\theta$ 表示时，$dV=r^2\sin\phi\,dr\,d\phi\,d\theta$。其来源是 Jacobian 行列式，不能只替换函数表达式而遗漏测度。
-
-沿参数曲线 $\mathbf{r}(t)$，标量的弧长积分与力的做功分别为
-
-$$
-\int_\Gamma f\,ds=\int_a^b f(\mathbf{r}(t))\|\mathbf{r}'(t)\|\,dt,
-$$
-
-$$
-W=\int_\Gamma\mathbf{F}\cdot d\mathbf{r}
-=\int_a^b\mathbf{F}(\mathbf{r}(t))^{\mathsf T}\mathbf{r}'(t)\,dt.
-$$
-
-曲面积分则累积曲面上的标量或通量。曲线方向、曲面法线和参数化都参与符号约定，涉及闭合边界的关系见下节。
-
-## 附录：向量场与空间微分
-
-### 梯度、散度、旋度与拉普拉斯
-
-梯度将标量场的空间变化组织为向量；对三维向量场 $\mathbf{F}=(F_x,F_y,F_z)^{\mathsf T}$，散度将各方向流出变化相加，结果为标量：
-
-$$
-\nabla\cdot\mathbf{F}=\partial_xF_x+\partial_yF_y+\partial_zF_z.
-$$
-
-旋度是描述局部旋转的向量，采用标准右手定向的分量公式：
-
-$$
-\nabla\times\mathbf{F}=
-\begin{bmatrix}
-\partial_yF_z-\partial_zF_y\\
-\partial_zF_x-\partial_xF_z\\
-\partial_xF_y-\partial_yF_x
-\end{bmatrix}.
-$$
-
-接入具体引擎时，要核对坐标定向、叉乘和角向量约定。拉普拉斯算子对标量场是梯度的散度：
-
-$$
-\nabla^2f=\nabla\cdot\nabla f=\partial_{xx}f+\partial_{yy}f+\partial_{zz}f.
-$$
-
-它是 Hessian 的迹，是一个数；Hessian 保留全部二阶方向信息，是矩阵。二者不能互换。
-
-对速度场，不可压缩条件是散度为零；对力场，散度为零并不能直接解释为流体不可压缩。场代表什么物理量，必须先定义。压力通过梯度改变速度，黏性在简单牛顿流体模型中与速度的空间二阶导有关。离散这些算子时，还需要边界条件与空间尺度。
-
-### 恒等式与积分定理
-
-在足够光滑的区域，混合偏导相等给出
-
-$$
-\nabla\times\nabla f=\mathbf0,\qquad
-\nabla\cdot(\nabla\times\mathbf{F})=0,
-$$
-
-$$
-\nabla\times(\nabla\times\mathbf{F})
-=\nabla(\nabla\cdot\mathbf{F})-\nabla^2\mathbf{F}.
-$$
-
-Green 定理把平面正向边界上的线积分与内部旋度分量联系起来：
-
-$$
-\oint_{\partial D}P\,dx+Q\,dy
-=\iint_D(\partial_xQ-\partial_yP)\,dA.
-$$
-
-散度定理与 Stokes 定理分别写为
-
-$$
-\iiint_\Omega\nabla\cdot\mathbf{F}\,dV
-=\iint_{\partial\Omega}\mathbf{F}\cdot\mathbf{n}\,dS,
-$$
-
-$$
-\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,dS
-=\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}.
-$$
-
-这些关系要求相应光滑场、规则区域和一致边界定向，不能在穿过奇点时无条件使用。它们也是连续守恒律与通量离散的基础，其中守恒定律控制质量和动量，材料关系决定应力如何依赖形变或速度。
-
-### 保守场与势函数
-
-若向量场存在势函数 $\phi$，使 $\mathbf{F}=\nabla\phi$，则沿路径的积分仅由端点决定，称为保守场。物理力使用势能 $U$ 时通常采用 $\mathbf{F}=-\nabla U$，二者只差势函数的符号约定。
-
-光滑梯度场无旋；反过来，从无旋推出存在全局势函数，还需要定义域条件，例如在单连通开区域内的适当光滑场。绕过奇点的有孔区域可能存在无旋但不保守的场。[保守向量场](https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields)说明了这种局部与全局的区别。
+本节完整内容已整理到[积分与向量场：累积、空间微分与参考](./calculus-integral-field-reference.md#附录积分与累积)。
 
 ## 来源与继续阅读
 
@@ -1352,3 +917,5 @@ $$
 - [流体动力学：从守恒与压力到网格和粒子](./fluid-dynamics.md)
 - [连续介质力学：从质点到固体与流体](./continuum-mechanics.md)
 - [数学符号与 LaTeX 速查](./mathematical-notation-reference.md)
+- [约束极值：拉格朗日乘子与允许方向](./constrained-optimization.md)
+- [积分与向量场：累积、空间微分与参考](./calculus-integral-field-reference.md)

@@ -1,9 +1,9 @@
 ---
-title: Chaos GJK：距离、容差与退化处理
+title: Chaos GJK：距离、容差与退化
 excerpt: 对照 Chaos GJK 的距离、相交与穿透接口，关注 margin、终止条件和退化处理。
 date: '2026-07-06'
 category: Physics
-subtopic: Collision
+subtopic: RigidContact
 tags:
   - UE5
   - GJK
@@ -17,6 +17,7 @@ level: advanced
 pageType: source-analysis
 aliases:
   - GJK 碰撞检测算法详解 — 从 support function 到 Chaos 引擎实现
+  - Chaos GJK：距离、容差与退化处理
 prerequisites:
   - collision-detection-gjk-epa-sat
 nextArticles:
@@ -28,6 +29,8 @@ topics:
     role: source
     order: 10
 sources: []
+reviewStatus: review
+readingOrder: 19
 ---
 在 Chaos 中使用凸体查询，首先要确定正在请求相交、距离还是穿透，并确认输入空间、margin 和输出有效性。一个布尔值通常不足以承担这些语义。
 

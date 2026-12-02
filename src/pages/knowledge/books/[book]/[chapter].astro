@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
+import books from '../../../../data/books.json';
+import { readingContext, type ReadingGroup } from '../../../../lib/readingOrder';
+export async function getStaticPaths() {
+  const entries = await getCollection('books', entry => !entry.data.draft);
+  return entries.map(entry => {
+    const book = books.find(book => book.id === entry.data.book)!;
+    const chapter = book.chapters.find(chapter => chapter.number === entry.data.chapter)!;
+    return { params: { book: book.id, chapter: chapter.slug }, props: { entry, book, chapter } };
+  });
+}
+const { entry, book, chapter } = Astro.props;
+const { Content, headings } = await entry.render();
+const slug = 'books/' + book.id + '/' + chapter.slug;
+const groups: ReadingGroup[] = [{
+  id: 'book-' + book.id, title: book.title,
+  sections: [{ id: 'chapters', title: '全书章节', mode: 'sequence', articles: book.chapters.map(item => ({
+    slug: 'books/' + book.id + '/' + item.slug, title: item.title,
+  })) }],
+}];
+const base = import.meta.env.BASE_URL + 'knowledge/';
+const bookHref = base + 'books/' + book.id + '/';
+---
+<ArticleLayout
+  title={`第 ${chapter.number} 章 · ${chapter.title}`}
+  excerpt={entry.data.excerpt}
+  date={entry.data.date}
+  readTime={entry.data.readTime}
+  category={book.title}
+  tags={[]}
+  headings={headings}
+  backHref={bookHref}
+  backLabel="返回全书目录"
+  breadcrumbs={[{ label: '知识库', href: base }, { label: book.title, href: bookHref }]}
+  lang="zh"
+  currentSlug={slug}
+  readingGroups={groups}
+  readingContext={readingContext(groups, slug)}
+  bookChapter
+>
+  <Content />
+</ArticleLayout>

@@ -1,9 +1,9 @@
 ---
-title: 2D 物理引擎：从状态更新到约束求解
+title: 实现一个 2D 刚体物理引擎
 excerpt: 串联刚体状态、SAT、接触冲量、摩擦与关节，观察一个小型引擎如何完成时间步。
 date: '2026-09-06'
 category: Physics
-subtopic: RigidBodyDynamics
+subtopic: RigidContact
 tags:
   - 物理引擎
   - 刚体动力学
@@ -16,16 +16,24 @@ level: intermediate
 pageType: guide
 aliases:
   - 2D 物理引擎详解 — 向量、刚体、SAT 碰撞与冲量法约束求解
+  - 2D 物理引擎：从状态更新到约束求解
 prerequisites:
   - contact-response-and-manifolds
+  - physics_constraints_deep_dive
 nextArticles: []
-related: [collision-detection-gjk-epa-sat, ue-chaos-physics-engine, pbd-xpbd-math, vbd-avbd-math]
+related:
+  - collision-detection-gjk-epa-sat
+  - ue-chaos-physics-engine
+  - pbd-xpbd-math
+  - vbd-avbd-math
 topics:
   - id: ue-chaos-physics
     stage: comparison
     role: comparison
     order: 10
 sources: []
+reviewStatus: review
+readingOrder: 20
 ---
 一个二维物理引擎需要把受力、积分、碰撞和约束连接成一次可提交的更新。本文从刚体状态开始，沿固定步追踪候选接触、法向与摩擦冲量、关节、缓存和最终状态，说明每个阶段为什么存在、读取什么，以及何时可以修改结果。
 

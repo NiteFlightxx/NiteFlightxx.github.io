@@ -1,22 +1,37 @@
 ---
-title: "连续介质力学：从质点到固体与流体"
-excerpt: "用运动映射、质量守恒、应力和材料关系，连接刚体、可变形固体与流体。"
-date: "2026-10-24"
-category: "Physics"
-subtopic: "ContinuumMechanics"
-tags: ["连续介质", "守恒律", "形变梯度", "应力", "材料模型"]
-readTime: "阅读约20分钟"
-kind: "theory"
-level: "intermediate"
-pageType: "guide"
-prerequisites: ["particle-dynamics"]
+title: 连续介质：形变、守恒与应力
+excerpt: 用运动映射、质量守恒、应力和材料关系，连接刚体、可变形固体与流体。
+date: '2026-10-24'
+category: Physics
+subtopic: Mechanics
+tags:
+  - 连续介质
+  - 守恒律
+  - 形变梯度
+  - 应力
+  - 材料模型
+readTime: 阅读约20分钟
+kind: theory
+level: intermediate
+pageType: guide
+prerequisites:
+  - particle-dynamics
 nextArticles: []
-related: ["rigid-body-dynamics", "deformable-body-dynamics", "fluid-dynamics", "numerical-integration-methods", "partial-differential-equations"]
+related:
+  - rigid-body-dynamics
+  - deformable-body-dynamics
+  - fluid-dynamics
+  - numerical-integration-methods
+  - partial-differential-equations
 sources:
-  - title: "Sifakis — FEM Simulation of 3D Deformable Solids, Part One"
-    url: "https://www.cs.toronto.edu/~jacobson/seminar/sifakis-course-notes-2012.pdf"
-  - title: "Bridson and Müller-Fischer — Fluid Simulation Course Notes"
-    url: "https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf"
+  - title: 'Sifakis — FEM Simulation of 3D Deformable Solids, Part One'
+    url: 'https://www.cs.toronto.edu/~jacobson/seminar/sifakis-course-notes-2012.pdf'
+  - title: Bridson and Müller-Fischer — Fluid Simulation Course Notes
+    url: 'https://www.cs.ubc.ca/~rbridson/fluidsimulation/fluids_notes.pdf'
+aliases:
+  - 连续介质力学：从质点到固体与流体
+reviewStatus: review
+readingOrder: 14
 ---
 木块、橡胶和水都具有质量、动量并受到重力，但它们的内部响应不同：木块近似保持形状，橡胶会恢复形状，水会流动并重新组织表面。连续介质用材料点、场、应力和守恒描述这些共同点与差异。
 

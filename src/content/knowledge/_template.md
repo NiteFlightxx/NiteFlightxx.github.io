@@ -7,6 +7,7 @@ subtopic: "ConstraintSolver"
 tags: ["约束", "数值方法", "刚体"]
 readTime: "阅读约15分钟"
 draft: true
+reviewStatus: review
 kind: "algorithm"
 level: "intermediate"
 pageType: "guide"

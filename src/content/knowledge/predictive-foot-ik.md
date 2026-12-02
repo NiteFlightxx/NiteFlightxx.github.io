@@ -1,9 +1,9 @@
 ---
-title: 预测式 Foot IK：落脚规划与接触状态
+title: 预测式 Foot IK：落脚与接触规划
 excerpt: 将脚步预测、环境候选、接触锁定和骨盆补偿分开，连接规划与最终 IK 求解。
 date: '2026-09-26'
 category: Animation
-subtopic: ControlRigIK
+subtopic: MotionPlanning
 tags:
   - 预测式 IK
   - Foot IK
@@ -16,6 +16,7 @@ level: intermediate
 pageType: guide
 aliases:
   - 预测式 Foot IK 详解 — 从接触时间估计到落脚规划与骨盆补偿
+  - 预测式 Foot IK：落脚规划与接触状态
 prerequisites:
   - ue-linear-algebra-guide
   - ue-animation-node-math
@@ -23,6 +24,8 @@ nextArticles:
   - ue-fullbody-ik-math
 related: []
 sources: []
+reviewStatus: review
+readingOrder: 50
 ---
 预测式 Foot IK 需要估计接触时间、比较未来落脚候选，并在移动表面上维护接触状态。目标规划、支撑状态和最终骨骼姿态求解分别承担不同任务。
 

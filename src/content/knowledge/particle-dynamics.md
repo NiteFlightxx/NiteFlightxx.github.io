@@ -1,26 +1,45 @@
 ---
-title: "质点动力学：从运动描述到动量与能量"
-excerpt: "在同一套参考系和状态约定下，解释力、冲量、功、能量以及弹簧阻尼怎样决定运动。"
-date: "2026-10-24"
-category: "Physics"
-subtopic: "ParticleDynamics"
-tags: ["质点动力学", "运动学", "动量", "能量", "弹簧阻尼"]
-readTime: "阅读约25分钟"
-kind: "theory"
-level: "foundation"
-pageType: "guide"
-prerequisites: ["physics-simulation-overview"]
-nextArticles: ["continuum-mechanics"]
-related: ["calculus-foundations", "differential-equations", "classical-mechanics", "numerical-integration-methods"]
+title: 质点动力学：状态、力与能量
+excerpt: 在同一套参考系和状态约定下，解释力、冲量、功、能量以及弹簧阻尼怎样决定运动。
+date: '2026-10-24'
+category: Physics
+subtopic: Mechanics
+tags:
+  - 质点动力学
+  - 运动学
+  - 动量
+  - 能量
+  - 弹簧阻尼
+readTime: 阅读约25分钟
+kind: theory
+level: foundation
+pageType: guide
+prerequisites:
+  - physics-simulation-overview
+nextArticles:
+  - continuum-mechanics
+related:
+  - calculus-foundations
+  - differential-equations
+  - classical-mechanics
+  - numerical-integration-methods
 sources:
-  - title: "OpenStax — Newton's Second Law"
-    url: "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
-  - title: "OpenStax — Conservative and Non-Conservative Forces"
-    url: "https://openstax.org/books/university-physics-volume-1/pages/8-2-conservative-and-non-conservative-forces"
-  - title: "OpenStax — Simple Harmonic Motion"
-    url: "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion"
-  - title: "OpenStax — Damped Oscillations"
-    url: "https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations"
+  - title: OpenStax — Newton's Second Law
+    url: >-
+      https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law
+  - title: OpenStax — Conservative and Non-Conservative Forces
+    url: >-
+      https://openstax.org/books/university-physics-volume-1/pages/8-2-conservative-and-non-conservative-forces
+  - title: OpenStax — Simple Harmonic Motion
+    url: >-
+      https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion
+  - title: OpenStax — Damped Oscillations
+    url: >-
+      https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations
+aliases:
+  - 质点动力学：从运动描述到动量与能量
+reviewStatus: review
+readingOrder: 13
 ---
 质点模型把物体的整体平移集中到位置、速度与质量上。给定参考系、受力规律和初始状态，就可以描述动量如何改变，以及物体沿什么轨迹运动。
 

@@ -7,7 +7,7 @@ const domainDir = path.join(root, 'src', 'content', 'knowledgeDomains');
 const articleDir = path.join(root, 'src', 'content', 'knowledge');
 const files = (dir) => fs.readdirSync(dir).filter((name) => name.endsWith('.md'));
 const articleSlugs = new Set(files(articleDir).filter((name) => name !== '_template.md')
-  .filter((name) => !matter(fs.readFileSync(path.join(articleDir, name), 'utf8')).data.redirectTo)
+  .filter((name) => { const {data}=matter(fs.readFileSync(path.join(articleDir, name), 'utf8')); return !data.redirectTo && !data.draft; })
   .map((name) => name.replace(/\.md$/, '')));
 const errors = [];
 const ids = new Set();

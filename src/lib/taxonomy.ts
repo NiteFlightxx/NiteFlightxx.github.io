@@ -18,85 +18,18 @@ export const PROJECT_STATUSES = {
 } as const;
 export type ProjectStatus = keyof typeof PROJECT_STATUSES;
 
-// ---- Knowledge categories (7) ----
-export const KNOWLEDGE_CATEGORIES = {
-  Engine: "引擎",
-  Physics: "物理",
-  Animation: "动画",
-  Rendering: "渲染",
-  Gameplay: "玩法",
-  AI: "智能",
-  Mathematics: "数学",
-} as const;
-export type KnowledgeCategory = keyof typeof KNOWLEDGE_CATEGORIES;
+// The ordered directory defines the five active fields and their chapters.
+import knowledgeOrder from '../data/reading-order.json';
 
-// ---- Knowledge subtopics (受控子主题词表) ----
-// 每个分类下的固定子主题，与 config.ts 中 KNOWLEDGE_SUBTOPICS 对齐。
-// 作者只能从对应分类的子主题列表中选取 subtopic，避免自由膨胀。
-// 新增子主题需在此处与 config.ts 同步登记。
-export const KNOWLEDGE_SUBTOPICS: Record<KnowledgeCategory, Record<string, string>> = {
-  Engine: {
-    SourceArchitecture: "源码架构",
-    ModuleSystem: "模块系统",
-    MemoryManagement: "内存管理",
-    JobSystem: "任务系统",
-    AssetPipeline: "资产管线",
-    ReflectionSerialization: "反射与序列化",
-    VFXSystem: "VFX 与粒子系统",
-  },
-  Physics: {
-    DynamicsFoundations: "动力学基础",
-    ParticleDynamics: "质点动力学",
-    ContinuumMechanics: "连续介质力学",
-    DeformableDynamics: "可变形体动力学",
-    Multiphysics: "多物理耦合",
-    ConstraintSolver: "约束求解器",
-    ChaosPhysics: "Chaos 物理",
-    Collision: "碰撞与接触",
-    RigidBodyDynamics: "刚体动力学",
-    VehicleDynamics: "载具动力学",
-    FlightController: "飞控系统",
-    Fluid: "流体",
-  },
-  Animation: {
-    AnimationNode: "动画节点",
-    ControlRigIK: "控制绑定与 IK",
-    Retargeting: "重定向",
-    MotionMatching: "运动匹配",
-    PoseSearch: "姿态搜索",
-    ProceduralAnimation: "程序化动画",
-  },
-  Rendering: {
-    RDG: "渲染依赖图",
-    Shader: "着色器",
-    Nanite: "Nanite 几何",
-    Lumen: "Lumen 光照",
-    Material: "材质",
-    PostProcess: "后处理",
-  },
-  Gameplay: {
-    GAS: "游戏能力系统",
-    Combat: "战斗系统",
-    Interaction: "交互系统",
-    StateMachine: "状态机",
-    Networking: "网络同步",
-  },
-  AI: {
-    Agent: "智能体",
-    BehaviorTree: "行为树",
-    Pathfinding: "寻路",
-    MCP: "模型上下文协议",
-    RAG: "检索增强生成",
-  },
-  Mathematics: {
-    LinearAlgebra: "线性代数",
-    Calculus: "微积分",
-    Optimization: "优化",
-    NumericalMethods: "数值方法",
-    Probability: "概率统计",
-    DifferentialEquations: "微分方程",
-  },
+// Empty legacy fields remain valid for old domain URLs.
+export const KNOWLEDGE_CATEGORIES: Record<string, string> = {
+  ...Object.fromEntries(knowledgeOrder.map(group => [group.categoryKey, group.title])),
+  Rendering: '渲染', Gameplay: '玩法', AI: '智能',
 };
+export type KnowledgeCategory = keyof typeof KNOWLEDGE_CATEGORIES;
+export const KNOWLEDGE_SUBTOPICS: Record<string, Record<string, string>> = Object.fromEntries(knowledgeOrder.map(group => [
+  group.categoryKey, Object.fromEntries(group.sections.map(section => [section.id, section.title])),
+]));
 
 // ---- Archive skill matrix categories (6) ----
 export const SKILL_CATEGORIES = {

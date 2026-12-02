@@ -2,17 +2,27 @@
 
 ## Obsidian 编辑与发布
 
-将仓库根目录 `wanglinfeng-portfolio` 作为 Obsidian Vault。网站正文直接编辑 `src/content/knowledge/` 中的 Markdown 文件，无需复制或同步另一份文章。已配置相对 Markdown 链接、附件目录和知识图谱过滤。打开仓库根目录的 [网站知识库.base](../网站知识库.base)，可以按分类浏览发布文章、查看草稿与归并记录。已启用 `website-knowledge-only.css`，Obsidian 文件树仅显示此入口，文章仍可从管理视图打开。需要复制模板时，通过快速切换器（Ctrl+O）查找 `_template` 或在代码编辑器中复制原文件。
+将仓库根目录 `wanglinfeng-portfolio` 作为 Obsidian Vault。打开 [网站知识库.base](../网站知识库.base)，使用书籍目录、章节卡片和讲义审校视图管理新书稿，也可以从原有视图打开研究资料。正文直接编辑仓库中的 Markdown，无需同步第二份内容。已启用 `website-knowledge-only.css`，Obsidian 文件树仅显示管理入口。配置依据见 [Obsidian Bases 语法](https://obsidian.md/help/bases/syntax)。
+
+## 书籍与章节维护
+
+网站知识库首页展示五本书。每本书在 `src/data/books.json` 中定义简介、先修知识、章节顺序和讲义标题。正文位于 `src/content/books/<book>/<chapter-slug>.md`，每章一个文件，每讲一个二级标题。网站自动生成全书及章内目录、讲义锚点和相邻章节链接。
+
+章节 frontmatter 包含 `book`（书籍 ID）、`chapter`（章序）、`title`、`excerpt`、`date`、`readTime`、`reviewStatus` 和 `draft`。修改章节名称、增加或调整讲义时同步更新 catalog 中对应标题及顺序。引用研究资料使用 `[标题](../../knowledge/article-slug.md)`。执行 `npm run audit:books` 检查书稿结构、公式和文件链接，执行 `npm run build` 验证站点生成和讲义导航。
+
+每章从一个明确的问题出发，逐讲展开定义、推导、数值示例及工程含义，并在末尾用贯穿算例连接所学概念。章内的二级标题与书籍目录一致。跨书章节使用相对 Markdown 链接，例如 `../mathematics/03-optimization.md`，也可以加具体讲义标题作为片段；网站构建时转换成可访问的章节 URL。涉及具体 UE 源码或实验结论时链接相应研究资料，审校完成之前保持 `reviewStatus: review`。
+
+## 研究资料维护
 
 - 新文章复制 `src/content/knowledge/_template.md`，使用稳定的英文 slug 文件名，填写 YAML 属性，编辑时保留 `draft: true`。复杂的 `sources` 和 `topics` 嵌套属性使用源码模式编辑。
 - 文章链接使用 `[文章标题](./article-slug.md)`，Obsidian 可以跳转并显示反向链接，Astro 在构建时转换为 `/knowledge/article-slug/`。章节链接使用 Markdown 标题片段，发布前验证实际锚点。已用站点 URL 的链接依然受支持。
 - 本地图片使用 `![图注](../../../public/images/knowledge/filename.svg)`，Obsidian 读取仓库中的原始附件，Astro 构建时转换为公开媒体 URL。外部 URL 依然有效。自定义 HTML、视频和交互组件通过网站预览检查。
-- 发布前把草稿改为 `draft: false`，按下方规范更新阅读顺序和关联字段，执行构建检查，再通过 Git 提交并发布。草稿标记只控制网站生成，私密研究笔记应放在独立的本地库或私有仓库。
+- 发布前把草稿改为 `draft: false`，填写真实关联及 `readingOrder`（同一章节内唯一的正整数，留出插入空间）。执行 `npm run sync:knowledge` 生成网站目录与 Bases 公式，再运行构建检查。草稿标记只控制网站生成，私密研究笔记应放在独立的本地库或私有仓库。
 - 站点目录、知识图谱、正文和搜索均由现有构建生成；Obsidian 配置用于本地知识维护，网站继续由 GitHub Pages 部署。
 
 ## 组织原则
 
-知识库采用直接阅读的文档形式，不是课程平台。内容按理解所需的先后关系排列，但不添加学习目标、练习验收、完成打卡或空白规划课节。
+研究资料用于源码分析、独立专题和项目记录，按需要查阅。书籍讲义提供循序渐进的阅读主线。
 
 每个概念只保留一份完整解释。其他文章保留理解当前上下文必需的符号、公式与短摘要，再链接主文。不为了缩短篇幅删除独特的源码证据、推导或交互。
 
@@ -20,11 +30,11 @@
 
 正文放在 `src/content/knowledge/<slug>.md`，规范 URL 为 `/knowledge/<slug>/`。已公开文件名不随标题修改；改变标题时，把旧标题放入 aliases，保留检索能力。
 
-`/knowledge/` 直接显示入口文档；`/knowledge/library/` 提供搜索、筛选、收藏和最近阅读。旧课程和领域地址只是兼容别名，不新增介绍页。
+`/knowledge/` 显示五本书的卡片书架，`/knowledge/books/<book>/` 显示全书目录，`/knowledge/books/<book>/<chapter-slug>/` 显示章节讲义。`/knowledge/library/` 用于浏览独立研究资料，原有文章、课程和领域地址继续兼容。
 
-`src/data/reading-order.json` 是侧栏和上一篇/下一篇的顺序来源。每篇公开文章恰好出现一次；没有正文的主题不进入目录。`prerequisites` 表示真正必要的概念依赖，不能把“可能相关”都写成先修要求，也不能形成循环。
+`src/data/reading-order.json` 定义领域、章节及显示顺序；各 Markdown 的 `category`、`subtopic` 和 `readingOrder` 决定文章的唯一归属与章节内顺序。`npm run sync:knowledge` 根据这些属性更新目录中的文章列表和 Bases 分类公式，构建审计检查同步状态。没有正文的主题不进入目录。`prerequisites` 表示真正必要的概念依赖，不能把“可能相关”都写成先修要求，也不能形成循环。
 
-当前入口为“动力学总览”，共同基础为总览、质点的状态与守恒、连续介质；之后平行展开刚体、可变形体和流体，再通过多物理耦合连接。数值积分、约束、理论表述和源码是各分支的共享工具，不能将完整刚体引擎设成软体/流体的统一前置要求。先建立物理模型，再区分空间离散、时间离散与数值求解。主文需交代概念的依赖及其解决的问题，避免只有相同标题模板。
+工程数学、物理模拟、角色动画、控制与动力系统、引擎与 GPU 工程为五个领域。物理分支从总览、质点状态与守恒、连续介质进入刚体、可变形体和流体，再通过多物理耦合连接。数值积分位于工程数学；约束方法服务多个物理模型；源码分析位于对应领域。先建立物理模型，再区分空间离散、时间离散与数值求解。
 
 每个目录 section 必须声明 `mode: sequence` 或 `mode: reference`。只有前者显示序号和同一 section 内的上一篇/下一篇；后者按需查阅，不跨节强行串联。主线的 frontmatter 依赖、后续文章与导航保持一致；可选工具放在 related 或正文上下文链接中。
 
@@ -54,6 +64,8 @@ subtopic: "ConstraintSolver"
 tags: ["约束", "数值方法", "刚体"]
 readTime: "阅读约15分钟"
 draft: false
+readingOrder: 100
+reviewStatus: review
 kind: "algorithm"
 level: "intermediate"
 pageType: "guide"
@@ -66,7 +78,7 @@ sources:
     url: "https://example.com/primary-source"
 ~~~
 
-category 与 subtopic 必须使用 `src/content/config.ts` 与 `src/lib/taxonomy.ts` 中的配对枚举。tags 为 3–6 项。date 采用 ISO 日期，readTime 是估算，不表示完整运行验证耗时。
+category 与 subtopic 使用 `src/data/reading-order.json` 中的配对 ID，schema 与网站标签从这份目录派生。tags 为 3–6 项。date 使用 ISO 日期，readTime 是估算，不表示完整运行验证耗时。reviewStatus 使用 restructure（待重构）、review（待技术审校）或 reviewed（有记录的技术审校），不能因结构完成或静态构建成功就标为 reviewed。
 
 kind 可用 theory、source、algorithm、comparison、practice、experiment；level 为 foundation、intermediate、advanced。它们用于检索与范围判断，不用于考试或完成度。
 
@@ -102,6 +114,7 @@ kind 可用 theory、source、algorithm、comparison、practice、experiment；l
 ## 验证
 
 ~~~sh
+npm run sync:knowledge
 npm run check
 npm run audit:document-style
 npm run audit:knowledge-learning
@@ -155,6 +168,8 @@ git diff --check
 ## 章节迁移与验收
 
 自动编号不进入 canonical fragment。既有章节改名或正文重写时，在 `src/data/knowledge-legacy-anchors.json` 将旧 id 指向语义对应的新标题 id，渲染时在目标章节处生成兼容锚点。不要一律指向文章开头。
+
+跨文章拆分时，将旧片段与新文档实际片段的映射登记到 `src/data/knowledge-relocated-anchors.json`，同时保留原文中对应的摘要及目标链接。网站对旧片段自动跳转；Obsidian 用户可使用原文的 Markdown 链接访问新文档。文章 HTML 审计同时检查映射两端。
 
 迁移记录区分全文重写、局部修订和保留内容的格式整理；不能把“34 篇通过格式检查”写成“34 篇技术结论全部重验”。每批核对 URL、正文深链、旧锚点、交互挂载、中文检索和窄屏溢出。
 

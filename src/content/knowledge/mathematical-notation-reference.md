@@ -3,7 +3,7 @@ title: 数学符号与 LaTeX 速查
 excerpt: 按运算、集合、微积分与线性代数查阅常用符号，并对照 LaTeX 写法。
 date: '2026-09-06'
 category: Mathematics
-subtopic: Calculus
+subtopic: MathReference
 tags:
   - 数学
   - 符号
@@ -27,6 +27,8 @@ topics:
     role: theory
     order: 5
 sources: []
+reviewStatus: review
+readingOrder: 11
 ---
 同一个数学符号可能在不同领域表示不同的量。例如 lambda 可以表示特征值、约束乘子或其他参数，实际含义由当前公式的定义决定。
 

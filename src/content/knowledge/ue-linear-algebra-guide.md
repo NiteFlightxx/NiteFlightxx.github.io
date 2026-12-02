@@ -1,9 +1,9 @@
 ---
-title: UE 空间数学：向量、矩阵与变换
+title: 空间数学：向量、矩阵与旋转
 excerpt: 围绕坐标空间、投影、矩阵组合、FTransform 与旋转，说明数学约定如何对应 UE API。
 date: '2026-09-25'
 category: Mathematics
-subtopic: LinearAlgebra
+subtopic: SpatialMath
 tags:
   - 线性代数
   - FVector
@@ -11,7 +11,7 @@ tags:
   - FTransform
   - FQuat
   - UE源码
-readTime: 阅读约30分钟
+readTime: 阅读约35分钟
 kind: theory
 level: foundation
 pageType: guide
@@ -20,14 +20,15 @@ aliases:
   - FVector FMatrix FTransform
   - UE Math
   - UE 线性代数详解 — 坐标系、向量、矩阵、FTransform 与四元数
-prerequisites:
-  - mathematical-notation-reference
+  - UE 空间数学：向量、矩阵与变换
+prerequisites: []
 nextArticles:
   - jacobian-matrix
-  - iterative-linear-solvers
 related: []
 sources: []
 featured: true
+reviewStatus: review
+readingOrder: 1
 ---
 空间计算需要区分点与方向、局部与世界、矩阵与变换，以及旋转的不同表示。数学表达和 UE API 还必须采用一致的向量、乘法及组合顺序。
 
@@ -332,6 +333,82 @@ bool AreDirectionsNearlyParallel(const FVector& A, const FVector& B, double SinT
 ```
 
 ---
+
+## 点、位移与方向的算例
+
+角色位于点 $P$，目标位于点 $Q$。坐标以厘米计：
+
+$
+\mathbf p=(100,20,0)\,\mathrm{cm},\qquad
+\mathbf q=(130,60,0)\,\mathrm{cm}.
+$
+
+“向目标移动”不是把目标坐标直接当速度。目标坐标描述**在哪里**，我们先要算“从角色到目标差多少”：
+
+$
+\mathbf d=\mathbf q-\mathbf p=(30,40,0)\,\mathrm{cm}.
+$
+
+长度是：
+
+$
+\|\mathbf d\|=\sqrt{30^2+40^2}=50\,\mathrm{cm}.
+$
+
+如果只要“朝哪里”，再去掉距离：
+
+$
+\widehat{\mathbf d}=\frac{\mathbf d}{\|\mathbf d\|}
+=(0.6,0.8,0).
+$
+
+这里三个对象含义不同：位置依赖坐标原点；位移有方向和长度；单位方向只描述朝向，不携带距离。
+
+如果指定移动速度为 $200\,\mathrm{cm/s}$，才得到速度：
+
+$
+\mathbf v=200\,\mathrm{cm/s}\;\widehat{\mathbf d}
+=(120,160,0)\,\mathrm{cm/s}.
+$
+
+这还不是完整移动系统：它没有停止距离、碰撞或加速度限制。本文只建立输入的语义，不承诺这种追踪方式可直接用于游戏角色。
+
+## 为什么两个位置相减得到向量？
+
+把角色和目标都向同一个方向平移：
+
+$
+\mathbf t=(70,-10,0)\,\mathrm{cm},\qquad
+\mathbf p_{\mathrm{moved}}=\mathbf p+\mathbf t,\qquad
+\mathbf q_{\mathrm{moved}}=\mathbf q+\mathbf t.
+$
+
+此时角色和目标的坐标改变，但相对关系没变：
+
+$
+\mathbf q_{\mathrm{moved}}-\mathbf p_{\mathrm{moved}}
+=(\mathbf q+\mathbf t)-(\mathbf p+\mathbf t)
+=\mathbf q-\mathbf p.
+$
+
+因此“从角色指向目标的位移”不应再加一次平移。如果把位移也加上角色世界位置，就把“差多少”误当成了“在哪里”。
+
+**另一个容易混淆的问题：移动物体，不等于移动坐标原点。**
+
+保持物体不动，把新原点放在旧坐标中的 $\mathbf o=(70,-10,0)\,\mathrm{cm}$，并保持轴方向不变，新坐标应为：
+
+$
+\mathbf p'=\mathbf p-\mathbf o,\qquad
+\mathbf q'=\mathbf q-\mathbf o.
+$
+
+两种操作的符号相反，但两点的位移都不变。说“平移坐标”时，必须说明究竟移动了物体还是参考系。
+
+## 小实验：只改变一个变量
+
+<div data-demo="course-points">无 JavaScript 时：令共同平移的 X 分量依次为 0、50、100 厘米，分别计算两点坐标；每次位移应仍为 (30,40,0) 厘米，长度仍为 50 厘米。</div>
+
+先只改变共同平移，观察位置和位移。再保持角色不动，单独移动目标，这次位移才应该变化。这个对照能检查你到底在算绝对位置，还是两点的相对关系。
 
 ## 矩阵：理解 UE 的行向量语义
 

@@ -1,5 +1,5 @@
 ---
-title: 位置约束求解：PBD 与 XPBD
+title: PBD 与 XPBD：位置投影与柔度
 excerpt: 推导位置投影、柔度与乘子更新，说明时间步、迭代和约束状态的关系。
 date: '2026-07-01'
 category: Physics
@@ -17,12 +17,15 @@ level: intermediate
 pageType: guide
 aliases:
   - PBD 与 XPBD 详解 — 从位置投影到柔度可控的约束求解
+  - 位置约束求解：PBD 与 XPBD
 prerequisites:
   - numerical-integration-methods
   - physics_constraints_deep_dive
 nextArticles:
-  - vbd-avbd-math
-related: ["pbd-xpbd-vbd-avbd-comparison"]
+  - pbd-xpbd-vbd-avbd-comparison
+  - pbf-fluid-simulation
+related:
+  - pbd-xpbd-vbd-avbd-comparison
 topics:
   - id: ue-chaos-physics
     stage: constraint
@@ -33,6 +36,8 @@ sources:
     url: 'https://matthias-research.github.io/pages/publications/posBasedDyn.pdf'
   - title: XPBD
     url: 'https://mmacklin.com/xpbd.pdf'
+reviewStatus: review
+readingOrder: 22
 ---
 PBD 在预测位置上修正约束误差，XPBD 在同一流程中加入柔度和步内累计乘子。两者的差别体现在修正方程及其状态，而不只是是否存在一个迭代循环。
 

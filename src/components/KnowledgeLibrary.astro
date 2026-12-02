@@ -4,12 +4,12 @@ import StaticSiteHeader from './StaticSiteHeader.astro';
 import KnowledgeView from './KnowledgeView';
 import Footer from './Footer';
 import { loadKnowledge } from '../lib/content';
-interface Props { title?: string; }
-const { title = '知识 · NITE' } = Astro.props;
+interface Props { title?: string; directory?: boolean; }
+const { title = '知识库 · NITE', directory = false } = Astro.props;
 const articles = await loadKnowledge();
 ---
 <Layout title={title}>
   <StaticSiteHeader activeTab="knowledge" />
-  <main id="main-content"><KnowledgeView client:load articles={articles} lang="zh" /></main>
+  <main id="main-content"><KnowledgeView client:load articles={articles} lang="zh" directory={directory} /></main>
   <Footer lang="zh" />
 </Layout>

@@ -77,11 +77,11 @@ docs/
 |---|---|
 | 定位 | 知识沉淀 / 技术分析 / 教学内容 |
 | 分类字段 | `category` + `subtopic` |
-| 分类取值 | Engine / Physics / Animation / Rendering / Gameplay / AI / Mathematics |
+| 分类取值 | Mathematics / Physics / Animation / Control / Engine |
 | 路由 | `/knowledge/<slug>/` |
 | `readTime` | 必填 |
 
-每篇文章点击后在**新标签页**打开，拥有独立可分享的永久链接；文章页左侧带分级折叠目录（每个 `##` 可独立折叠其 `###` 子项）+ scroll-spy 高亮。分类的中文显示名由 `src/lib/taxonomy.ts` 单一映射，frontmatter 只写英文枚举。
+每篇文章拥有独立可分享的永久链接；知识库按领域和章节组织，保留文章卡片及列表视图。`src/data/reading-order.json` 与 Markdown 的分类、阅读顺序属性定义统一目录，文章侧栏与 Obsidian 使用相同结构。
 
 **添加新文章请严格遵循 [`docs/ADDING_ARTICLES.md`](docs/ADDING_ARTICLES.md)**，其中规定了 frontmatter 模板、正文约定（不写手动目录、围栏式 `$$` 公式、标题层级）与发布前检查清单。`src/content/knowledge/_template.md` 提供了可直接复制的模板。
 
@@ -89,7 +89,7 @@ docs/
 
 ## Obsidian 知识管理
 
-在 Obsidian 中打开仓库根目录，文件列表仅显示 `网站知识库.base`，通过管理视图访问文章。写作及发布流程见 [ADDING_ARTICLES.md](docs/ADDING_ARTICLES.md)。
+在 Obsidian 中打开仓库根目录，文件列表仅显示 `网站知识库.base`，通过知识目录、文章卡片、内容审校、编辑分类与顺序等管理视图访问文章。修改分类或顺序、发布新文章后执行 `npm run sync:knowledge`。写作及发布流程见 [ADDING_ARTICLES.md](docs/ADDING_ARTICLES.md)。
 
 ## 本地开发
 

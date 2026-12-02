@@ -1,10 +1,13 @@
 ---
 import { getEntry } from 'astro:content';
 import KnowledgeDocument from '../../../components/KnowledgeDocument.astro';
-import order from '../../../data/reading-order.json';
 // Compatibility URLs now render documents, not course landing pages.
 export function getStaticPaths() {
-  return order.filter(group => ['engineering-math', 'rigid-body-physics', 'character-animation'].includes(group.id)).map(group => ({ params: { course: group.id }, props: { slug: group.sections[0].articles[0] } }));
+  return [
+    ['engineering-math', 'ue-linear-algebra-guide'],
+    ['rigid-body-physics', 'rigid-body-dynamics'],
+    ['character-animation', 'ue-animation-node-math'],
+  ].map(([course, slug]) => ({ params: { course }, props: { slug } }));
 }
 const { slug } = Astro.props;
 const entry = await getEntry('knowledge', slug);

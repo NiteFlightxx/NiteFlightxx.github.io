@@ -14,7 +14,7 @@
               "type": "bases",
               "state": {
                 "file": "网站知识库.base",
-                "viewName": "已发布文章"
+                "viewName": "知识目录"
               },
               "icon": "lucide-table",
               "title": "网站知识库"
@@ -205,31 +205,33 @@
   },
   "active": "e9df61a58bb17866",
   "lastOpenFiles": [
-    "src/content/knowledge/rigid-body-dynamics.md",
+    "src/content/knowledge/position-based-elastic-rods.md",
     "网站知识库.base",
-    "node_modules/yargs/README.md",
-    "src/content/knowledge/未命名.base",
-    "src/content/knowledge/motion-matching-pose-search-source-guide.md",
-    "src/content/knowledge/ue-animation-node-math.md",
     "src/content/knowledge/ue-chaos-physics-engine.md",
-    "src/content/knowledge/ik-retargeter-ops-math.md",
-    "dist/pagefind/fragment/zh-cn_ff5f52d.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_f8fb8ac.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_fdea43b.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_eeb18f7.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_eae615b.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_e309d53.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_e46220c.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_d737e1c.pf_fragment",
+    "src/pages/research.astro",
+    "src/lib/siteNavigation.ts",
+    "src/components/StaticSiteHeader.astro",
+    "src/components/KnowledgeDocument.astro",
+    "src/components/HomeView.tsx",
+    "README.md",
+    "package.json",
+    "package-lock.json",
+    "src/pages/projects/[slug].astro",
+    "src/pages/index.astro",
     "dist/ticket-favicon.svg",
     "dist/og-image.jpg",
     "dist/licenses/react-bits-NOTICE.md",
     "dist/licenses/react-bits-LICENSE.md",
     "dist/licenses/fonts-NOTICE.md",
     "dist/images/knowledge/solver-update-blocks.svg",
-    "dist/images/knowledge/lagrange-circle.svg",
     "dist/images/knowledge/gpu-dispatch.svg",
+    "dist/images/knowledge/lagrange-circle.svg",
     "dist/images/cases/ticket-tear-preview.png",
-    "dist/favicon.svg"
+    "dist/favicon.svg",
+    "src/content/knowledge/rigid-body-dynamics.md",
+    "node_modules/yargs/README.md",
+    "src/content/knowledge/motion-matching-pose-search-source-guide.md",
+    "src/content/knowledge/ue-animation-node-math.md",
+    "src/content/knowledge/ik-retargeter-ops-math.md"
   ]
 }

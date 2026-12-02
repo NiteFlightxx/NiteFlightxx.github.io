@@ -1,9 +1,9 @@
 ---
-title: 常微分方程：状态、初值与动力系统
+title: 常微分方程：状态与初值
 excerpt: 把受力、衰减和弹簧写成状态方程，区分物理模型、初始条件与数值推进。
 date: '2026-09-06'
 category: Mathematics
-subtopic: DifferentialEquations
+subtopic: NumericalComputing
 tags:
   - ODE
   - 数值积分
@@ -11,12 +11,13 @@ tags:
   - Verlet
   - RK4
   - C++
-readTime: 阅读约10分钟
+readTime: 阅读约18分钟
 kind: theory
 level: foundation
 pageType: guide
 aliases:
   - 常微分方程与数值方法详解 — 从牛顿运动方程到欧拉、Verlet 与龙格-库塔
+  - 常微分方程：状态、初值与动力系统
 prerequisites:
   - calculus-foundations
 nextArticles:
@@ -30,7 +31,10 @@ topics:
     order: 40
 sources:
   - title: MIT ES.1803：ODE 与初值
-    url: 'https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic_full.pdf'
+    url: >-
+      https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic_full.pdf
+reviewStatus: review
+readingOrder: 7
 ---
 运动方程既描述当前位置受到什么作用，也描述状态接下来怎样变化。把位置、速度及其他需要记忆的量组成状态，再给出初值，就得到一个可以沿时间推进的问题。
 
@@ -197,6 +201,104 @@ q(t)=q_0\cos(\omega_0t)+\frac{v_0}{\omega_0}\sin(\omega_0t).
 $$
 
 临界阻尼对应 $\zeta=1$，但“最快且无超调”必须限定初始条件、响应指标及这个线性模型；任意初速度仍可能越过目标。目标移动时还要说明阻尼相对世界速度还是目标相对速度，两种模型并不相同。
+
+## 恒速状态与时间推进
+
+取一个固定坐标轴，向右为正。物体初始位置与恒定速度为：
+
+$
+x_0=0\,\mathrm m,\qquad v=2\,\mathrm{m/s}.
+$
+
+位置表示当前在哪里，速度表示每秒改变多少位置。时间间隔记为 $h$。在速度保持不变的前提下：
+
+$
+\Delta x=vh,\qquad x_{n+1}=x_n+vh.
+$
+
+为什么要乘时间？因为单位必须成立：
+
+$
+\frac{\mathrm m}{\mathrm s}\cdot\mathrm s=\mathrm m.
+$
+
+把速度直接加到位置，不仅语义错误，也会让运动依赖每秒执行多少次更新。
+
+这里的状态可以只记录位置与速度。步长是推进参数；它不是另一个位置，也不是固定必须等于显示器刷新间隔。
+
+## 手算四次推进
+
+令 $h=0.25\,\mathrm s$，每次位移都是 $0.5\,\mathrm m$。四次更新后：
+
+$
+x_1=0.5\,\mathrm m,\quad
+x_2=1\,\mathrm m,\quad
+x_3=1.5\,\mathrm m,\quad
+x_4=2\,\mathrm m.
+$
+
+对应模拟时间为：
+
+$
+t_4=4h=1\,\mathrm s.
+$
+
+改用 $h=0.1\,\mathrm s$ 推进十次，同一时刻仍得到 $2\,\mathrm m$。比较不同步长时，要比较**相同模拟时间**，不能比较相同步数。
+
+## 可操作的小实验
+
+<div data-demo="course-timestep">无 JavaScript 时：速度取每秒 2 米，分别用 0.25 秒推进 4 步、用 0.1 秒推进 10 步。两者在模拟时间 1 秒都应到达 2 米。</div>
+
+实验只验证恒定速度模型。若代码里每步只做“位置加速度”，缩小步长反而会增加一秒内的位移，这是检查丢失时间因子的直接方法。
+
+## 从模型写到代码
+
+以下为简化模型的示例代码，不是 Chaos 源码，也没有调用浏览器帧时钟：
+
+~~~js
+function step(state, h) {
+  return {
+    x: state.x + state.v * h,
+    v: state.v,
+  };
+}
+
+let state = { x: 0, v: 2 }; // 米、米每秒
+for (let i = 0; i < 4; i++) state = step(state, 0.25);
+console.assert(Math.abs(state.x - 2) < 1e-12);
+~~~
+
+这里没有重力，所以速度不需要变化。以后加入力时，必须为速度建立更新规则，不能把本文的准确性直接推广到任意积分器。
+
+## 一帧渲染，不一定只有一次物理更新
+
+渲染帧间隔与模拟步长是两个概念。固定步长累积器把渲染经过的时间存起来，只在足够推进完整一步时执行模拟：
+
+~~~js
+accumulator += frameDelta;
+while (accumulator >= h) {
+  state = step(state, h);
+  accumulator -= h;
+  simulationTime += h;
+}
+~~~
+
+取固定步长 $h=0.02\,\mathrm s$，初始剩余时间为零：
+
+- 第一帧经过 $0.018\,\mathrm s$：不足一步，不推进，剩余 $0.018\,\mathrm s$。
+- 第二帧经过 $0.034\,\mathrm s$：累计 $0.052\,\mathrm s$，推进两步，剩余 $0.012\,\mathrm s$。
+
+第二帧结束时：
+
+$
+t_{\mathrm{wall}}=0.052\,\mathrm s,\qquad
+t_{\mathrm{sim}}=0.04\,\mathrm s,\qquad
+a=0.012\,\mathrm s.
+$
+
+物理状态的位置为 $0.08\,\mathrm m$，不能把它当作墙钟时刻的解析位置 $0.104\,\mathrm m$。前者对应较早的模拟时间。
+
+**工程建议**：生产代码还要处理单帧追赶预算、暂停、超长帧与渲染插值。限制子步数后，是保留积压时间还是丢弃，属于明确的时间策略取舍。本例故意不加入这些策略，以免掩盖时间的账目。
 
 ## 解存在，不代表永远存在或容易计算
 
