@@ -164,13 +164,13 @@ AVBD 使用位置/姿态块与原对偶状态，不能只作为“稳定性更�
 
 ## 延伸查阅
 
-- [动力学总览：刚体、软体与流体的共同脉络](/knowledge/physics-simulation-overview/)
-- [UE 空间数学：向量、矩阵与变换](/knowledge/ue-linear-algebra-guide/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [凸体碰撞检测：SAT、GJK 与 EPA](/knowledge/collision-detection-gjk-epa-sat/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [avbd-demo3d：刚体求解器实现](/knowledge/avbd-demo3d-implementation/)
-- [Chaos 物理引擎：架构与求解流水线](/knowledge/ue-chaos-physics-engine/)
-- [three-avbd：WebGPU 刚体求解流水线](/knowledge/three-avbd-gpu-solver/)
+- [动力学总览：刚体、软体与流体的共同脉络](./physics-simulation-overview.md)
+- [UE 空间数学：向量、矩阵与变换](./ue-linear-algebra-guide.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [凸体碰撞检测：SAT、GJK 与 EPA](./collision-detection-gjk-epa-sat.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [avbd-demo3d：刚体求解器实现](./avbd-demo3d-implementation.md)
+- [Chaos 物理引擎：架构与求解流水线](./ue-chaos-physics-engine.md)
+- [three-avbd：WebGPU 刚体求解流水线](./three-avbd-gpu-solver.md)

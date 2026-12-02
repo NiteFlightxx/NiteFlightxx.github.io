@@ -1,3 +1,32 @@
 {
-  "promptDelete": false
+  "promptDelete": true,
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "attachmentFolderPath": "public/images/knowledge",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "src/content/knowledge",
+  "userIgnoreFilters": [
+    "node_modules/",
+    "dist/",
+    "dist-ticket/",
+    "build/",
+    "coverage/",
+    ".astro/",
+    "docs/",
+    "native/",
+    "public/",
+    "scripts/",
+    "ticket-tear/",
+    "src/components/",
+    "src/assets/",
+    "src/data/",
+    "src/layouts/",
+    "src/lib/",
+    "src/pages/",
+    "src/ticket/",
+    "src/content/knowledgeDomains/",
+    "src/content/topics/",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ]
 }

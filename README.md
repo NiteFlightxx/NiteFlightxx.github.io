@@ -2,7 +2,7 @@
 
 > Unreal Engine 工程师的个人作品 / 知识库站点。工程能力 · 研究能力 · 系统设计能力。
 
-基于 **Astro 5 + React 19** 的静态站点：首页为 React SPA 单页应用（`client:only="react"`），知识库文章为 Astro 原生静态路由页（独立 URL、左侧目录、KaTeX 公式）。部署于 GitHub Pages。
+基于 **Astro 5 + React 19** 的静态站点：首页为 React 单页应用（`client:load`），知识库文章为 Astro 原生静态路由页（独立 URL、左侧目录、KaTeX 公式）。部署于 GitHub Pages。
 
 线上地址：<https://niteflightxx.github.io/>
 
@@ -16,11 +16,11 @@
 | UI 岛 | React 19（`@astrojs/react`），首页 SPA shell |
 | 样式 | Tailwind CSS v4（CSS-first `@theme` 配置，`@tailwindcss/vite`） |
 | 动画 | Motion（Framer Motion v12，`motion/react`） |
-| 图形 | OGL（WebGL，`DynamicLinesBg` 动态线条背景） |
+| 图形 | OGL + Three.js（站点背景与交互演示） |
 | 图标 | lucide-react |
 | 数学 | remark-math + rehype-katex + KaTeX（构建时渲染，非客户端） |
 | 标题锚点 | rehype-slug（自动给 Markdown 标题生成 `id`） |
-| 字体 | Source Han Sans CN（思源黑体，全站 weight 900）+ JetBrains Mono + Noto Sans SC |
+| 字体 | Geist + Noto Sans SC + Geist Mono |
 
 ---
 
@@ -38,11 +38,10 @@ src/
 │   ├── HomeView.tsx           # 首页：精选系统 + 最新知识
 │   ├── ProjectsView.tsx       # 项目卡片 + ProjectDetailModal 详情弹窗
 │   ├── KnowledgeView.tsx      # 知识库 feed（卡片 → 新标签页打开文章）
-│   ├── ArchiveView.tsx        # 档案：技能矩阵
+│   ├── ToyGallery.tsx         # 交互实验展厅
 │   ├── ArticleToc.tsx         # 文章页左侧目录（分级折叠 + scroll-spy）
-│   ├── BorderGlow.tsx         # 卡片边框光效
-│   ├── SideRays.tsx           # 背景光线层
-│   └── DynamicLinesBg.tsx     # WebGL 动态线条背景
+│   ├── effects/              # 卡片边框光效
+│   └── backgrounds/          # 站点 WebGL 背景
 │
 ├── layouts/
 │   ├── Layout.astro           # SPA 页面骨架
@@ -88,6 +87,10 @@ docs/
 
 ---
 
+## Obsidian 知识管理
+
+在 Obsidian 中打开仓库根目录，文件列表仅显示 `网站知识库.base`，通过管理视图访问文章。写作及发布流程见 [ADDING_ARTICLES.md](docs/ADDING_ARTICLES.md)。
+
 ## 本地开发
 
 **前置**：Node.js 20+（与 GitHub Actions 部署一致）
@@ -123,7 +126,7 @@ npm run check    # astro check（类型检查，期望 0 errors 0 warnings）
 
 ## 文章阅读体验
 
-文章页（`ArticleLayout.astro`）与首页共享同一套视觉语言：固定黑色背景 + SideRays 光线层 + DynamicLinesBg WebGL 线条 + grain 颗粒叠加，glass-panel 玻璃面板容器，lime 强调色，思源黑体 weight 900。
+文章页（`ArticleLayout.astro`）与首页共享站点背景和主题体系，阅读页提供正文、目录与文档导航。
 
 - **左侧目录**（`ArticleToc.tsx`）：按 H2 分级折叠，每个一级标题独立展开/收起其 H3 子项；IntersectionObserver scroll-spy 跟踪视口顶部最近标题并高亮；点击目录项平滑滚动 + 更新 URL hash
 - **正文排版**（`index.css` 的 `.article-body`）：标题、段落、列表、代码块、表格、引用、分割线、KaTeX 公式全套暗色主题样式；块级公式居中（围栏式 `$$`）

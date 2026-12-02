@@ -1,5 +1,15 @@
 # 知识库文档维护流程
 
+## Obsidian 编辑与发布
+
+将仓库根目录 `wanglinfeng-portfolio` 作为 Obsidian Vault。网站正文直接编辑 `src/content/knowledge/` 中的 Markdown 文件，无需复制或同步另一份文章。已配置相对 Markdown 链接、附件目录和知识图谱过滤。打开仓库根目录的 [网站知识库.base](../网站知识库.base)，可以按分类浏览发布文章、查看草稿与归并记录。已启用 `website-knowledge-only.css`，Obsidian 文件树仅显示此入口，文章仍可从管理视图打开。需要复制模板时，通过快速切换器（Ctrl+O）查找 `_template` 或在代码编辑器中复制原文件。
+
+- 新文章复制 `src/content/knowledge/_template.md`，使用稳定的英文 slug 文件名，填写 YAML 属性，编辑时保留 `draft: true`。复杂的 `sources` 和 `topics` 嵌套属性使用源码模式编辑。
+- 文章链接使用 `[文章标题](./article-slug.md)`，Obsidian 可以跳转并显示反向链接，Astro 在构建时转换为 `/knowledge/article-slug/`。章节链接使用 Markdown 标题片段，发布前验证实际锚点。已用站点 URL 的链接依然受支持。
+- 本地图片使用 `![图注](../../../public/images/knowledge/filename.svg)`，Obsidian 读取仓库中的原始附件，Astro 构建时转换为公开媒体 URL。外部 URL 依然有效。自定义 HTML、视频和交互组件通过网站预览检查。
+- 发布前把草稿改为 `draft: false`，按下方规范更新阅读顺序和关联字段，执行构建检查，再通过 Git 提交并发布。草稿标记只控制网站生成，私密研究笔记应放在独立的本地库或私有仓库。
+- 站点目录、知识图谱、正文和搜索均由现有构建生成；Obsidian 配置用于本地知识维护，网站继续由 GitHub Pages 部署。
+
 ## 组织原则
 
 知识库采用直接阅读的文档形式，不是课程平台。内容按理解所需的先后关系排列，但不添加学习目标、练习验收、完成打卡或空白规划课节。

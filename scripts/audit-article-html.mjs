@@ -19,6 +19,8 @@ for (const { slug } of publicArticles) {
   assert.ok(/<h2\b/.test(html), `${slug}: headings were rendered as prose`);
   assert.ok(!/class="[^"]*\bkatex-error\b/.test(html), `${slug}: invalid rendered formula`);
   assert.match(html, /data-section-number="1"/, `${slug}: automatic section numbers missing`);
+  assert.doesNotMatch(html, /\bhref="(?:\.\/)?[a-z0-9_-]+\.md(?:#|")/i, `${slug}: unresolved Obsidian note link`);
+  assert.doesNotMatch(html, /\b(?:href|src)="\.\.\/\.\.\/\.\.\/public\//, `${slug}: unresolved Obsidian attachment`);
   for (const [oldId, target] of Object.entries(legacy[slug] ?? {})) {
     assert.ok(ids.includes(oldId), `${slug}: missing legacy anchor ${oldId}`);
     assert.ok(ids.includes(target), `${slug}: missing semantic target ${target}`);

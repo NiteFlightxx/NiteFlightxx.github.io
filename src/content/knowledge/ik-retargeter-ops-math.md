@@ -801,5 +801,5 @@ UE 的 IK Retargeter Op 堆栈是一个把"动画重定向"这件高度依赖美
 
 ## 延伸查阅
 
-- [UE 动画节点：数据流与算法参考](/knowledge/ue-animation-node-math/)
-- [UE 全身 IK：FullBodyIK 与 PBIK](/knowledge/ue-fullbody-ik-math/)
+- [UE 动画节点：数据流与算法参考](./ue-animation-node-math.md)
+- [UE 全身 IK：FullBodyIK 与 PBIK](./ue-fullbody-ik-math.md)

@@ -1,0 +1,72 @@
+filters:
+  and:
+    - file.folder == "src/content/knowledge"
+    - file.ext == "md"
+    - file.name != "_template"
+formulas:
+  article: file.asLink(note.title)
+  status: if(note.redirectTo, "已归并", if(note.draft == true, "草稿", "已发布"))
+properties:
+  formula.article:
+    displayName: 文章
+  formula.status:
+    displayName: 状态
+  note.category:
+    displayName: 分类
+  note.subtopic:
+    displayName: 子主题
+  note.level:
+    displayName: 难度
+  note.date:
+    displayName: 发布日期
+  note.draft:
+    displayName: 草稿
+  note.redirectTo:
+    displayName: 归并目标
+  file.name:
+    displayName: Slug
+views:
+  - type: table
+    name: 已发布文章
+    filters: formula.status == "已发布"
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - formula.article
+      - subtopic
+      - level
+      - date
+    columnSize:
+      formula.article: 520
+      note.subtopic: 220
+      note.level: 120
+      note.date: 140
+  - type: table
+    name: 草稿
+    filters: formula.status == "草稿"
+    order:
+      - formula.article
+      - file.name
+      - category
+      - draft
+      - date
+    columnSize:
+      formula.article: 520
+      file.name: 260
+      note.category: 130
+      note.date: 140
+  - type: table
+    name: 全部文档
+    order:
+      - formula.article
+      - formula.status
+      - file.name
+      - category
+      - redirectTo
+    columnSize:
+      formula.article: 520
+      formula.status: 100
+      file.name: 300
+      note.category: 140
+      note.redirectTo: 260

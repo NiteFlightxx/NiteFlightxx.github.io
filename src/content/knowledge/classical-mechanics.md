@@ -378,10 +378,10 @@ $$
 
 ## 延伸查阅
 
-- [质点动力学：从运动描述到动量与能量](/knowledge/particle-dynamics/)
-- [动力学总览：刚体、软体与流体的共同脉络](/knowledge/physics-simulation-overview/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [常微分方程：状态、初值与动力系统](/knowledge/differential-equations/)
-- [Chaos 物理引擎：架构与求解流水线](/knowledge/ue-chaos-physics-engine/)
+- [质点动力学：从运动描述到动量与能量](./particle-dynamics.md)
+- [动力学总览：刚体、软体与流体的共同脉络](./physics-simulation-overview.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [常微分方程：状态、初值与动力系统](./differential-equations.md)
+- [Chaos 物理引擎：架构与求解流水线](./ue-chaos-physics-engine.md)

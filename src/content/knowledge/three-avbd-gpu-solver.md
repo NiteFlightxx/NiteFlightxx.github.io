@@ -1049,9 +1049,9 @@ bench-scenes 的 jointedDrop 是关节刚体 stand-in；ragdollCloth 使用薄�
 
 ## 延伸查阅
 
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [avbd-demo3d：刚体求解器实现](/knowledge/avbd-demo3d-implementation/)
-- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](/knowledge/gpu-physics-plugin/)
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
-- [凸体碰撞检测：SAT、GJK 与 EPA](/knowledge/collision-detection-gjk-epa-sat/)
-- [Jacobian 矩阵与局部线性化](/knowledge/jacobian-matrix/)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [avbd-demo3d：刚体求解器实现](./avbd-demo3d-implementation.md)
+- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](./gpu-physics-plugin.md)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)
+- [凸体碰撞检测：SAT、GJK 与 EPA](./collision-detection-gjk-epa-sat.md)
+- [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)

@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { extractKnowledgeLinks } from './knowledgeLinks.mjs';
 import { knowledgeCategoryZh, knowledgeSubtopicZh } from './taxonomy';
 import type {
   KnowledgeGraph,
@@ -11,22 +12,12 @@ import type {
 type KnowledgeEntry = CollectionEntry<'knowledge'>;
 type TopicEntry = CollectionEntry<'topics'>;
 
-const knowledgeLinkPattern = /\]\((?:https?:\/\/niteflightxx\.github\.io)?\/?knowledge\/([^/#?\s)]+)\/?(?:#[^)\s]+)?\)/gi;
-
 export interface KnowledgeArtifacts {
   manifest: KnowledgeManifestEntry[];
   graph: KnowledgeGraph;
   backlinks: Record<string, string[]>;
   outgoing: Record<string, string[]>;
   stats: KnowledgeStats;
-}
-
-export function extractKnowledgeLinks(markdown: string): string[] {
-  const links = new Set<string>();
-  for (const match of markdown.matchAll(knowledgeLinkPattern)) {
-    if (match[1]) links.add(decodeURIComponent(match[1]).toLowerCase());
-  }
-  return [...links];
 }
 
 function unique<T>(values: T[]): T[] {

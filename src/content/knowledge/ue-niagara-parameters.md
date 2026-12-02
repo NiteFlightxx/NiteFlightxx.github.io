@@ -169,4 +169,4 @@ RDG 依赖和资源转交必须保证生产完成、消费有效。创建 FGloba
 
 ## 延伸查阅
 
-- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](/knowledge/gpu-physics-plugin/)
+- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](./gpu-physics-plugin.md)

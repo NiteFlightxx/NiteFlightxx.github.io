@@ -1230,9 +1230,9 @@ void PrintStatistics()
 
 ## 延伸查阅
 
-- [流体动力学：从守恒与压力到网格和粒子](/knowledge/fluid-dynamics/)
-- [偏微分方程：场、边界与空间离散](/knowledge/partial-differential-equations/)
-- [PBF 流体：密度约束与位置修正](/knowledge/pbf-fluid-simulation/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [Niagara：参数、模块与 GPU 数据接口](/knowledge/ue-niagara-parameters/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
+- [流体动力学：从守恒与压力到网格和粒子](./fluid-dynamics.md)
+- [偏微分方程：场、边界与空间离散](./partial-differential-equations.md)
+- [PBF 流体：密度约束与位置修正](./pbf-fluid-simulation.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [Niagara：参数、模块与 GPU 数据接口](./ue-niagara-parameters.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)

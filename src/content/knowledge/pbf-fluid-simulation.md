@@ -627,7 +627,7 @@ XSPH、涡度增强与人工压力各自改变速度或位置更新，参数应�
 
 ## 延伸查阅
 
-- [SPH 流体：核插值、压力与边界](/knowledge/sph-fluid-simulation/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [Niagara：参数、模块与 GPU 数据接口](/knowledge/ue-niagara-parameters/)
+- [SPH 流体：核插值、压力与边界](./sph-fluid-simulation.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [Niagara：参数、模块与 GPU 数据接口](./ue-niagara-parameters.md)

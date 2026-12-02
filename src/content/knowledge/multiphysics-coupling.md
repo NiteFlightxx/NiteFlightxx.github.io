@@ -111,7 +111,7 @@ GPU 或 CPU 的执行和数据发布属于具体实现。在GPUPhysicsLab等源�
 
 ## 延伸查阅
 
-- [刚体动力学：从质心运动到三维转动](/knowledge/rigid-body-dynamics/)
-- [可变形体动力学：从形变与材料到软体模拟](/knowledge/deformable-body-dynamics/)
-- [流体动力学：从守恒与压力到网格和粒子](/knowledge/fluid-dynamics/)
-- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](/knowledge/gpu-physics-plugin/)
+- [刚体动力学：从质心运动到三维转动](./rigid-body-dynamics.md)
+- [可变形体动力学：从形变与材料到软体模拟](./deformable-body-dynamics.md)
+- [流体动力学：从守恒与压力到网格和粒子](./fluid-dynamics.md)
+- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](./gpu-physics-plugin.md)

@@ -44,7 +44,7 @@ featured: true
   <figcaption>三类模型平行展开；共同基础与数值工具贯穿其中。箭头表示知识依赖与作用连接，不是强制阅读顺序。</figcaption>
 </figure>
 
-对初次系统阅读，可以先读[质点动力学](/knowledge/particle-dynamics/)建立受力与运动的基本关系，再读[连续介质](/knowledge/continuum-mechanics/)认识场、形变和应力。随后按物理对象选择分支，遇到具体计算问题再深入共享方法。
+对初次系统阅读，可以先读[质点动力学](./particle-dynamics.md)建立受力与运动的基本关系，再读[连续介质](./continuum-mechanics.md)认识场、形变和应力。随后按物理对象选择分支，遇到具体计算问题再深入共享方法。
 
 ## 状态与守恒是共同语言
 
@@ -60,7 +60,7 @@ $$
 
 能量提供另一种观察角度：弹性可以储能并释放，黏性与摩擦可以耗散，外部驱动可以输入能量。不能只检查“没有爆炸”，还应区分物理耗散、数值耗散与错误注能。
 
-[质点动力学](/knowledge/particle-dynamics/)用自由落体与弹簧阻尼完整展开这些概念。它是共同基础的一种简化模型，不要求所有流体或软体都被解释为独立质点的集合。
+[质点动力学](./particle-dynamics.md)用自由落体与弹簧阻尼完整展开这些概念。它是共同基础的一种简化模型，不要求所有流体或软体都被解释为独立质点的集合。
 
 ## 连续介质解释内部作用与材料差异
 
@@ -76,21 +76,21 @@ $$
 
 这里并没有指定材料。弹性固体根据形变产生恢复应力，牛顿流体根据压力与变形速率传递作用，塑性和黏弹性还会引入历史变量。共同方程加上材料关系，才定义了具体模型。
 
-[连续介质力学](/knowledge/continuum-mechanics/)负责这层完整解释。它将刚体、软体与流体连接起来，也说明为什么“使用粒子”或“使用网格”不足以判断模拟的材料种类。
+[连续介质力学](./continuum-mechanics.md)负责这层完整解释。它将刚体、软体与流体连接起来，也说明为什么“使用粒子”或“使用网格”不足以判断模拟的材料种类。
 
 ## 刚体分支限制内部形变
 
 刚体把运动限制为整体平移和转动，可用 $x=c+RX$ 恢复局部点。需要保存质心、姿态、动量或速度、质量与惯性，但不逐个求内部伸缩。
 
-这一分支先理解[质心、力矩与惯性](/knowledge/rigid-body-dynamics/)，再进入[撞击、支撑与摩擦](/knowledge/contact-response-and-manifolds/)，最后用[2D 引擎实现](/knowledge/2d-physics-engine/)串联完整时间步。
+这一分支先理解[质心、力矩与惯性](./rigid-body-dynamics.md)，再进入[撞击、支撑与摩擦](./contact-response-and-manifolds.md)，最后用[2D 引擎实现](./2d-physics-engine.md)串联完整时间步。
 
-关节与多接触会产生耦合；[共同约束语言](/knowledge/physics_constraints_deep_dive/)说明 Jacobian、有效质量与累计投影。它也服务于软体和位置方法，而不是只属于刚体。
+关节与多接触会产生耦合；[共同约束语言](./physics_constraints_deep_dive.md)说明 Jacobian、有效质量与累计投影。它也服务于软体和位置方法，而不是只属于刚体。
 
 ## 可变形体分支保留内部自由度
 
 可变形体需要解释相邻材料点的距离与方向如何改变，以及材料如何恢复、耗散或产生永久变化。刚度低与求解不足可能看起来都“软”，但属于不同问题。
 
-[可变形体动力学](/knowledge/deformable-body-dynamics/)从形变与应变能进入内部力，再区分：
+[可变形体动力学](./deformable-body-dynamics.md)从形变与应变能进入内部力，再区分：
 
 - 体积软体：三维弹性、近不可压缩、塑性与损伤。
 - 布料与壳：面内拉伸、剪切与面外弯曲。
@@ -98,13 +98,13 @@ $$
 
 FEM 提供一类空间离散，MPM 使用材料点与背景网格；PBD/XPBD、隐式 Newton 或 VBD 进一步决定怎样求离散运动。材料与算法需要分别说明。
 
-[Chaos Cloth](/knowledge/chaos-cloth/)、[弹性杆](/knowledge/position-based-elastic-rods/)与[JGS2](/knowledge/jgs2-gpu-elastodynamics/)分别是具体模型、实现或求解分支，不能拿一篇高级算法解析代替软体基础。
+[Chaos Cloth](./chaos-cloth.md)、[弹性杆](./position-based-elastic-rods.md)与[JGS2](./jgs2-gpu-elastodynamics.md)分别是具体模型、实现或求解分支，不能拿一篇高级算法解析代替软体基础。
 
 ## 流体分支研究流动压力与边界
 
 普通流体可以持续剪切变形。它的状态与内力并不围绕一个固定参考形状的恢复来组织。定密度不可压缩流体还需要使速度满足 $\nabla\cdot v=0$。
 
-[流体动力学](/knowledge/fluid-dynamics/)先解释平流、压力、黏性、边界与自由表面，再进入三类数值路线：
+[流体动力学](./fluid-dynamics.md)先解释平流、压力、黏性、边界与自由表面，再进入三类数值路线：
 
 - 网格：在空间场上计算运输、压力与黏性。
 - 粒子：SPH 等方法用移动采样点和邻域近似场；PBF 用粒子密度约束组织修正。
@@ -118,7 +118,7 @@ FEM 提供一类空间离散，MPM 使用材料点与背景网格；PBD/XPBD、�
 
 水推动木块，木块位移又改变水流；软片受压弯曲，弯曲后又改变通道。独立模型之外，还要规定边界运动、作用与反作用、冲量与时间尺度。
 
-[多物理耦合](/knowledge/multiphysics-coupling/)说明单向驱动、双向反馈、分区推进与共同求解。刚体接触、软体自碰撞和流固作用共享一些界面原则，但并不自动具有同一套离散算法。
+[多物理耦合](./multiphysics-coupling.md)说明单向驱动、双向反馈、分区推进与共同求解。刚体接触、软体自碰撞和流固作用共享一些界面原则，但并不自动具有同一套离散算法。
 
 把所有物体画在同一画面，或把计算放到同一个 GPU，并不能证明反作用已经正确交换。接口也需要守恒、符号与时间语义的验证。
 
@@ -139,6 +139,6 @@ FEM 提供一类空间离散，MPM 使用材料点与背景网格；PBD/XPBD、�
 
 从零建立整体认识时，沿“总览 → 质点的状态与守恒 → 连续介质”阅读，然后选择刚体、软体或流体。各分支都有实际主文，后续细分由明确的物理问题驱动。
 
-共享数学工具放在[数学参考](/knowledge/ue-linear-algebra-guide/)及相应文档中：变化率查[微积分](/knowledge/calculus-foundations/)，场与边界查[PDE](/knowledge/partial-differential-equations/)，离散推进查[时间积分](/knowledge/numerical-integration-methods/)，耦合方程查[迭代求解](/knowledge/iterative-linear-solvers/)。
+共享数学工具放在[数学参考](./ue-linear-algebra-guide.md)及相应文档中：变化率查[微积分](./calculus-foundations.md)，场与边界查[PDE](./partial-differential-equations.md)，离散推进查[时间积分](./numerical-integration-methods.md)，耦合方程查[迭代求解](./iterative-linear-solvers.md)。
 
 已有引擎源码在模型和方法之后查阅，不能用某个引擎的实现覆盖一般物理规律。全文检索保留在[全部文档](/knowledge/library/)。本知识脉络首先覆盖经典机械模拟；热传递、电磁等其他物理场需要各自的状态与守恒方程，当前不把它们包装成已经完成的章节。

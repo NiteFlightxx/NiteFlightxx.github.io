@@ -224,8 +224,8 @@ Jacobi 需要把重叠粒子的修正归并并明确松弛；GS 立即写回位�
 
 ## 延伸查阅
 
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](/knowledge/pbd-xpbd-vbd-avbd-comparison/)
-- [弹性杆：材料标架与位置约束](/knowledge/position-based-elastic-rods/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [PBF 流体：密度约束与位置修正](/knowledge/pbf-fluid-simulation/)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](./pbd-xpbd-vbd-avbd-comparison.md)
+- [弹性杆：材料标架与位置约束](./position-based-elastic-rods.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [PBF 流体：密度约束与位置修正](./pbf-fluid-simulation.md)

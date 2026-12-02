@@ -552,6 +552,6 @@ PBER 的标准 PBD 刚度系数会与步长、离散尺度及迭代预算耦合�
 
 ## 延伸查阅
 
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)

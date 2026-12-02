@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import katex from 'katex';
+import { extractKnowledgeLinks } from '../src/lib/knowledgeLinks.mjs';
 
 const root = process.cwd();
 const knowledgeDir = path.join(root, 'src', 'content', 'knowledge');
@@ -43,8 +44,7 @@ for (const filename of files) {
     headingIds.set(id, occurrence + 1);
   }
 
-  const internalLinks = [...body.matchAll(/\]\((?:https?:\/\/niteflightxx\.github\.io)?\/?knowledge\/([^/#?\s)]+)\/?(?:#[^)\s]+)?\)/gi)];
-  records.get(slug).links = internalLinks.map((match) => decodeURIComponent(match[1]).toLocaleLowerCase())
+  records.get(slug).links = extractKnowledgeLinks(body)
     .filter(target => !['library', 'graph'].includes(target));
 
   for (const sourceEntry of parsed.data.sources ?? []) {

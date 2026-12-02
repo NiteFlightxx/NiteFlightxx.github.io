@@ -160,6 +160,6 @@ $$
 
 ## 延伸查阅
 
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [Jacobian 矩阵与局部线性化](/knowledge/jacobian-matrix/)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)

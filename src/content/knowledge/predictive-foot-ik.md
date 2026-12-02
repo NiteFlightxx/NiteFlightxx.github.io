@@ -2921,4 +2921,4 @@ LOD 切换必须平滑并清理不再合法的状态。
 
 ## 延伸查阅
 
-- [UE 全身 IK：FullBodyIK 与 PBIK](/knowledge/ue-fullbody-ik-math/)
+- [UE 全身 IK：FullBodyIK 与 PBIK](./ue-fullbody-ik-math.md)

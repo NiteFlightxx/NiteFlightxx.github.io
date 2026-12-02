@@ -476,12 +476,12 @@ PathConfig 的示例面板展示指定参数下的几何拟合。Dataflow Simula
 
 ## 延伸查阅
 
-- [四旋翼飞行原理：动力学与交互演示](/knowledge/quadcopter-basics-interactive/)
-- [经典力学：牛顿、拉格朗日与哈密顿](/knowledge/classical-mechanics/)
-- [刚体动力学](/knowledge/rigid-body-dynamics/)
-- [常微分方程：状态、初值与动力系统](/knowledge/differential-equations/)
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
-- [Jacobian 矩阵与局部线性化](/knowledge/jacobian-matrix/)
+- [四旋翼飞行原理：动力学与交互演示](./quadcopter-basics-interactive.md)
+- [经典力学：牛顿、拉格朗日与哈密顿](./classical-mechanics.md)
+- [刚体动力学](./rigid-body-dynamics.md)
+- [常微分方程：状态、初值与动力系统](./differential-equations.md)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)
+- [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)
 
 [se3]: https://mleok.science/LeLeMc2010_quadrotor.html
 [minimum-snap]: https://doi.org/10.1109/ICRA.2011.5980409

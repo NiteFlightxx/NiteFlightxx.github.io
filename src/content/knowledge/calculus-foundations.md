@@ -535,7 +535,7 @@ $$
 
 $\lambda$ 叫拉格朗日乘子（Lagrange Multiplier）。它表示这里两个梯度之间的比例；它的数值由具体目标、约束定义和解的位置共同决定。
 
-![单位圆上的目标等值线、约束法线及最大值与最小值候选](/images/knowledge/lagrange-circle.svg)
+![单位圆上的目标等值线、约束法线及最大值与最小值候选](../../../public/images/knowledge/lagrange-circle.svg)
 
 图中目标等值线满足 $x+y=\text{常数}$。在正向极值点，目标等值线与单位圆相切，目标梯度和约束梯度同向；负向极值点对应最小值。示意图采用等比例坐标，箭头长度仅用于区分方向。
 
@@ -1340,15 +1340,15 @@ $$
 
 ## 延伸查阅
 
-- [Jacobian 矩阵与局部线性化](/knowledge/jacobian-matrix/)
-- [二阶近似与 Hessian 矩阵](/knowledge/hessian-matrix/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](/knowledge/pbd-xpbd-vbd-avbd-comparison/)
-- [UE 空间数学：向量、矩阵与变换](/knowledge/ue-linear-algebra-guide/)
-- [常微分方程：状态、初值与动力系统](/knowledge/differential-equations/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [偏微分方程：场、边界与空间离散](/knowledge/partial-differential-equations/)
-- [流体动力学：从守恒与压力到网格和粒子](/knowledge/fluid-dynamics/)
-- [连续介质力学：从质点到固体与流体](/knowledge/continuum-mechanics/)
-- [数学符号与 LaTeX 速查](/knowledge/mathematical-notation-reference/)
+- [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)
+- [二阶近似与 Hessian 矩阵](./hessian-matrix.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](./pbd-xpbd-vbd-avbd-comparison.md)
+- [UE 空间数学：向量、矩阵与变换](./ue-linear-algebra-guide.md)
+- [常微分方程：状态、初值与动力系统](./differential-equations.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [偏微分方程：场、边界与空间离散](./partial-differential-equations.md)
+- [流体动力学：从守恒与压力到网格和粒子](./fluid-dynamics.md)
+- [连续介质力学：从质点到固体与流体](./continuum-mechanics.md)
+- [数学符号与 LaTeX 速查](./mathematical-notation-reference.md)

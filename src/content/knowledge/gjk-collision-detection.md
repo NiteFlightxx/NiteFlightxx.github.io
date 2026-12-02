@@ -228,6 +228,6 @@ SIMD 入口、模板数值类型和其他精度分支确实存在，但“存在
 
 ## 延伸查阅
 
-- [凸体碰撞检测：SAT、GJK 与 EPA](/knowledge/collision-detection-gjk-epa-sat/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [Chaos 物理引擎：架构与求解流水线](/knowledge/ue-chaos-physics-engine/)
+- [凸体碰撞检测：SAT、GJK 与 EPA](./collision-detection-gjk-epa-sat.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [Chaos 物理引擎：架构与求解流水线](./ue-chaos-physics-engine.md)

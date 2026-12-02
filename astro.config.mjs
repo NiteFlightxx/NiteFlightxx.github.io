@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
+import remarkObsidianLinks from './scripts/remark-obsidian-links.mjs';
 import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
 import rehypeDocumentStyle from './scripts/rehype-document-style.mjs';
@@ -28,7 +29,7 @@ export default defineConfig({
       themes: { light: 'github-light', dark: 'github-dark-default' },
       defaultColor: false,
     },
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, [remarkObsidianLinks, { base }]],
     rehypePlugins: [rehypeSlug, rehypeKatex, rehypeDocumentStyle],
   },
   vite: {

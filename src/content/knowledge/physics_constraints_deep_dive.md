@@ -247,11 +247,11 @@ PBD/XPBD详细推导逐约束位置修正、柔度和乘子；VBD/AVBD详细推�
 
 ## 延伸查阅
 
-- [Jacobian 矩阵与局部线性化](/knowledge/jacobian-matrix/)
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [微分基础：从导数到梯度与物理求解](/knowledge/calculus-foundations/)
-- [2D 物理引擎：从状态更新到约束求解](/knowledge/2d-physics-engine/)
-- [可变形体动力学：从形变与材料到软体模拟](/knowledge/deformable-body-dynamics/)
-- [流体动力学：从守恒与压力到网格和粒子](/knowledge/fluid-dynamics/)
+- [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [微分基础：从导数到梯度与物理求解](./calculus-foundations.md)
+- [2D 物理引擎：从状态更新到约束求解](./2d-physics-engine.md)
+- [可变形体动力学：从形变与材料到软体模拟](./deformable-body-dynamics.md)
+- [流体动力学：从守恒与压力到网格和粒子](./fluid-dynamics.md)

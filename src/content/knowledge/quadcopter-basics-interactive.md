@@ -113,6 +113,6 @@ $$
 
 ## 延伸查阅
 
-- [AircraftLab：动力学、飞控与仿真架构](/knowledge/quadcopter-flight-control-math/)
-- [经典力学：牛顿、拉格朗日与哈密顿](/knowledge/classical-mechanics/)
-- [常微分方程：状态、初值与动力系统](/knowledge/differential-equations/)
+- [AircraftLab：动力学、飞控与仿真架构](./quadcopter-flight-control-math.md)
+- [经典力学：牛顿、拉格朗日与哈密顿](./classical-mechanics.md)
+- [常微分方程：状态、初值与动力系统](./differential-equations.md)

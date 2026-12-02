@@ -126,4 +126,4 @@ $$
 
 ## 深入参考
 
-需要完整变换与 UE 约定时，查阅[线性代数与空间变换](/knowledge/ue-linear-algebra-guide/)；不熟悉数学记号时，查阅[数学符号参考](/knowledge/mathematical-notation-reference/)。更完整的推导与工程约定见对应文档。
+需要完整变换与 UE 约定时，查阅[线性代数与空间变换](./ue-linear-algebra-guide.md)；不熟悉数学记号时，查阅[数学符号参考](./mathematical-notation-reference.md)。更完整的推导与工程约定见对应文档。

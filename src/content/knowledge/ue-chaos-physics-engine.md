@@ -175,8 +175,8 @@ CalculatePositionCorrectionNormal（:451 起）根据累计推离量限制本次
 
 ## 延伸查阅
 
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [Chaos 运动学同步：线程与状态镜像](/knowledge/chaos-kinematic-sync/)
-- [Chaos GJK：距离、容差与退化处理](/knowledge/gjk-collision-detection/)
-- [凸体碰撞检测：SAT、GJK 与 EPA](/knowledge/collision-detection-gjk-epa-sat/)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [Chaos 运动学同步：线程与状态镜像](./chaos-kinematic-sync.md)
+- [Chaos GJK：距离、容差与退化处理](./gjk-collision-detection.md)
+- [凸体碰撞检测：SAT、GJK 与 EPA](./collision-detection-gjk-epa-sat.md)

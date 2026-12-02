@@ -191,9 +191,9 @@ export function materialVolume(rho0, referenceVolume, stretches) {
 
 ## 延伸查阅
 
-- [质点动力学：从运动描述到动量与能量](/knowledge/particle-dynamics/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [刚体动力学：从质心运动到三维转动](/knowledge/rigid-body-dynamics/)
-- [可变形体动力学：从形变与材料到软体模拟](/knowledge/deformable-body-dynamics/)
-- [流体动力学：从守恒与压力到网格和粒子](/knowledge/fluid-dynamics/)
-- [多物理耦合：刚体、软体与流体怎样交换作用](/knowledge/multiphysics-coupling/)
+- [质点动力学：从运动描述到动量与能量](./particle-dynamics.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [刚体动力学：从质心运动到三维转动](./rigid-body-dynamics.md)
+- [可变形体动力学：从形变与材料到软体模拟](./deformable-body-dynamics.md)
+- [流体动力学：从守恒与压力到网格和粒子](./fluid-dynamics.md)
+- [多物理耦合：刚体、软体与流体怎样交换作用](./multiphysics-coupling.md)

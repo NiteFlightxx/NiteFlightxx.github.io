@@ -265,8 +265,8 @@ export function oscillator(t, { mass = 2, stiffness = 8, x0 = 0.5, v0 = 0, criti
 
 ## 延伸查阅
 
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [连续介质力学：从质点到固体与流体](/knowledge/continuum-mechanics/)
-- [刚体动力学：从质心运动到三维转动](/knowledge/rigid-body-dynamics/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [经典力学：牛顿、拉格朗日与哈密顿](/knowledge/classical-mechanics/)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [连续介质力学：从质点到固体与流体](./continuum-mechanics.md)
+- [刚体动力学：从质心运动到三维转动](./rigid-body-dynamics.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [经典力学：牛顿、拉格朗日与哈密顿](./classical-mechanics.md)

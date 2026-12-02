@@ -150,7 +150,7 @@ $$
 
 例如第 $15$ 组的第 $39$ 个局部线程处理元素 $999$；局部线程 $40$ 对应元素 $1000$，应退出。这个索引关系来自 [HLSL 线程语义](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/sv-dispatchthreadid)。
 
-![一维 Compute Shader 派发：16 个线程组，每组 64 个线程，最后一组有 24 个无效线程。](/images/knowledge/gpu-dispatch.svg)
+![一维 Compute Shader 派发：16 个线程组，每组 64 个线程，最后一组有 24 个无效线程。](../../../public/images/knowledge/gpu-dispatch.svg)
 
 图中只展开首尾两个线程组，格子是索引范围示意，并不代表硬件核心数量。
 
@@ -1553,7 +1553,7 @@ GPU 正在模拟不代表显示已消费最新接受版本；CPU 数组延迟也
 
 ## 延伸查阅
 
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
-- [three-avbd：WebGPU 刚体求解流水线](/knowledge/three-avbd-gpu-solver/)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)
+- [three-avbd：WebGPU 刚体求解流水线](./three-avbd-gpu-solver.md)

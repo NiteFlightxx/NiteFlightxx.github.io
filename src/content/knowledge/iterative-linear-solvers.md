@@ -360,6 +360,6 @@ export const benchmark = { A: [[4, 1], [1, 3]], b: [9, 8], exact: [19 / 11, 23 /
 
 ## 延伸查阅
 
-- [二阶近似与 Hessian 矩阵](/knowledge/hessian-matrix/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
+- [二阶近似与 Hessian 矩阵](./hessian-matrix.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)

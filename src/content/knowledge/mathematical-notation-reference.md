@@ -533,6 +533,6 @@ $$
 
 ## 延伸查阅
 
-- [微分基础：从导数到梯度与物理求解](/knowledge/calculus-foundations/)
-- [UE 空间数学：向量、矩阵与变换](/knowledge/ue-linear-algebra-guide/)
-- [常微分方程：状态、初值与动力系统](/knowledge/differential-equations/)
+- [微分基础：从导数到梯度与物理求解](./calculus-foundations.md)
+- [UE 空间数学：向量、矩阵与变换](./ue-linear-algebra-guide.md)
+- [常微分方程：状态、初值与动力系统](./differential-equations.md)

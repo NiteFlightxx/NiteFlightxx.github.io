@@ -243,9 +243,9 @@ AVBD 的 A 是 **Augmented**，指增广拉格朗日，不是 Nesterov 或 heavy
 
 ## 延伸查阅
 
-- [avbd-demo3d：刚体求解器实现](/knowledge/avbd-demo3d-implementation/)
-- [three-avbd：WebGPU 刚体求解流水线](/knowledge/three-avbd-gpu-solver/)
-- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](/knowledge/gpu-physics-plugin/)
-- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](/knowledge/pbd-xpbd-vbd-avbd-comparison/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [二阶近似与 Hessian 矩阵](/knowledge/hessian-matrix/)
+- [avbd-demo3d：刚体求解器实现](./avbd-demo3d-implementation.md)
+- [three-avbd：WebGPU 刚体求解流水线](./three-avbd-gpu-solver.md)
+- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](./gpu-physics-plugin.md)
+- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](./pbd-xpbd-vbd-avbd-comparison.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [二阶近似与 Hessian 矩阵](./hessian-matrix.md)

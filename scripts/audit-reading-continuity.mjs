@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkMath from 'remark-math';
+import { parseKnowledgeLink } from '../src/lib/knowledgeLinks.mjs';
 
 // Structure checks do not prove that a mathematical argument is complete.
 // Review the definitions, steps and example in each substantive edit as well.
@@ -35,12 +36,13 @@ for (const file of fs.readdirSync(root).filter(f => f.endsWith('.md') && !f.star
       assert.ok(substantive, slug + ': empty section ' + plain(node));
     }
     visit(node, child => {
-      if (child.type === 'link' && /^\/knowledge\//.test(child.url)) {
+      const knowledgeTarget = child.type === 'link' ? parseKnowledgeLink(child.url) : undefined;
+      if (knowledgeTarget) {
         links++;
         assert.ok(optional || navigationPages.has(slug),
           slug + ': article hand-off inside main text: ' + plain(child));
         if (optional) {
-          const target = child.url.split('#')[0].replace(/\/$/, '');
+          const target = knowledgeTarget.slug;
           assert.ok(!targets.has(target), slug + ': duplicate optional article ' + target);
           targets.add(target);
         }

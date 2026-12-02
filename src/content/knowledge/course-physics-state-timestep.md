@@ -15,7 +15,7 @@ nextArticles: []
 pageType: "guide"
 aliases: ["把运动写成一次时间步：位置为什么要乘以时间？"]
 ---
-运动模拟首先需要回答两个问题：保存什么状态，以及这次推进了多长时间。下面从匀速运动说明位置更新，再用固定步长累积器区分渲染帧和模拟步；受力、误差与稳定性分别转到[ODE](/knowledge/differential-equations/)和[数值积分](/knowledge/numerical-integration-methods/)。
+运动模拟首先需要回答两个问题：保存什么状态，以及这次推进了多长时间。下面从匀速运动说明位置更新，再用固定步长累积器区分渲染帧和模拟步；受力、误差与稳定性分别转到[ODE](./differential-equations.md)和[数值积分](./numerical-integration-methods.md)。
 
 ## 给模拟定义状态
 
@@ -143,4 +143,4 @@ $$
 
 ## 深入参考与证据边界
 
-本文是通用简化模型与自编代码，不声称它就是 UE 的实际调度方式，也不包含 UE 运行时验收。之后需要比较积分方法时，查阅[数值积分方法](/knowledge/numerical-integration-methods/)；需要完整力学模型时，查阅[经典力学](/knowledge/classical-mechanics/)。
+本文是通用简化模型与自编代码，不声称它就是 UE 的实际调度方式，也不包含 UE 运行时验收。之后需要比较积分方法时，查阅[数值积分方法](./numerical-integration-methods.md)；需要完整力学模型时，查阅[经典力学](./classical-mechanics.md)。

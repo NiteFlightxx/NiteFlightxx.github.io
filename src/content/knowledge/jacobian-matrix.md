@@ -617,10 +617,10 @@ $$
 
 ## 延伸查阅
 
-- [微分基础：从导数到梯度与物理求解](/knowledge/calculus-foundations/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](/knowledge/pbd-xpbd-vbd-avbd-comparison/)
-- [UE 全身 IK：FullBodyIK 与 PBIK](/knowledge/ue-fullbody-ik-math/)
-- [AircraftLab：动力学、飞控与仿真架构](/knowledge/quadcopter-flight-control-math/)
-- [二阶近似与 Hessian 矩阵](/knowledge/hessian-matrix/)
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
+- [微分基础：从导数到梯度与物理求解](./calculus-foundations.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [PBD、XPBD、VBD 与 AVBD：模型、迭代与工程取舍](./pbd-xpbd-vbd-avbd-comparison.md)
+- [UE 全身 IK：FullBodyIK 与 PBIK](./ue-fullbody-ik-math.md)
+- [AircraftLab：动力学、飞控与仿真架构](./quadcopter-flight-control-math.md)
+- [二阶近似与 Hessian 矩阵](./hessian-matrix.md)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)

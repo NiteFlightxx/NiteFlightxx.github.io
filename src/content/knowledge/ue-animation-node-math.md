@@ -2416,4 +2416,4 @@ $$
 
 ## 延伸查阅
 
-- [UE Motion Matching：姿态搜索与混合](/knowledge/motion-matching-pose-search-source-guide/)
+- [UE Motion Matching：姿态搜索与混合](./motion-matching-pose-search-source-guide.md)

@@ -15,7 +15,7 @@ nextArticles: []
 pageType: "guide"
 aliases: ["骨骼姿态与父子空间：移动父骨骼会改变什么？"]
 ---
-骨骼局部变换不变，组件空间位置仍然可能随着父骨骼运动而改变。下面用纯平移的三节点骨架观察这条传播关系，再区分组件空间和世界空间。点与位移的语义见[空间量](/knowledge/course-math-points-vectors/)，完整矩阵与旋转约定见[UE 空间数学](/knowledge/ue-linear-algebra-guide/)。
+骨骼局部变换不变，组件空间位置仍然可能随着父骨骼运动而改变。下面用纯平移的三节点骨架观察这条传播关系，再区分组件空间和世界空间。点与位移的语义见[空间量](./course-math-points-vectors.md)，完整矩阵与旋转约定见[UE 空间数学](./ue-linear-algebra-guide.md)。
 
 ## 为什么脚的局部位置没变，画面里却移动了？
 
@@ -135,4 +135,4 @@ root 沿 X 移动 $30\,\mathrm{cm}$ 后，foot 的局部 X 坐标仍是 $20\,\ma
 
 ## 深入参考
 
-需要完整变换与组合约定时，查阅[UE 线性代数](/knowledge/ue-linear-algebra-guide/)；需要理解姿态采样和节点数学时，查阅[动画节点数学原理](/knowledge/ue-animation-node-math/)。
+需要完整变换与组合约定时，查阅[UE 线性代数](./ue-linear-algebra-guide.md)；需要理解姿态采样和节点数学时，查阅[动画节点数学原理](./ue-animation-node-math.md)。

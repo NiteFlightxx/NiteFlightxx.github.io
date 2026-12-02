@@ -518,4 +518,4 @@ Params.bUpdateKinematicFromSimulation = false;
 
 ## 延伸查阅
 
-- [Chaos 物理引擎：架构与求解流水线](/knowledge/ue-chaos-physics-engine/)
+- [Chaos 物理引擎：架构与求解流水线](./ue-chaos-physics-engine.md)

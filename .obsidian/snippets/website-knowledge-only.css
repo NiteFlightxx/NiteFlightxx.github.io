@@ -1,0 +1,5 @@
+/* Keep the website management entry visible; articles remain accessible from Bases. */
+.nav-files-container .nav-folder:not(.mod-root),
+.nav-files-container .nav-file:not(:has(.nav-file-title[data-path="网站知识库.base"])) {
+  display: none !important;
+}

@@ -169,7 +169,7 @@ export function hydrostaticPressure(rho, gravity, depth) {
 
 ## 延伸查阅
 
-- [连续介质力学：从质点到固体与流体](/knowledge/continuum-mechanics/)
-- [多物理耦合：刚体、软体与流体怎样交换作用](/knowledge/multiphysics-coupling/)
-- [SPH 流体：核插值、压力与边界](/knowledge/sph-fluid-simulation/)
-- [PBF 流体：密度约束与位置修正](/knowledge/pbf-fluid-simulation/)
+- [连续介质力学：从质点到固体与流体](./continuum-mechanics.md)
+- [多物理耦合：刚体、软体与流体怎样交换作用](./multiphysics-coupling.md)
+- [SPH 流体：核插值、压力与边界](./sph-fluid-simulation.md)
+- [PBF 流体：密度约束与位置修正](./pbf-fluid-simulation.md)

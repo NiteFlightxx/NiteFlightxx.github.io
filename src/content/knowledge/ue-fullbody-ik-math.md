@@ -864,6 +864,6 @@ struct FPBIKEffector
 
 ## 延伸查阅
 
-- [Jacobian 矩阵与局部线性化](/knowledge/jacobian-matrix/)
-- [位置约束求解：PBD 与 XPBD](/knowledge/pbd-xpbd-math/)
-- [预测式 Foot IK：落脚规划与接触状态](/knowledge/predictive-foot-ik/)
+- [Jacobian 矩阵与局部线性化](./jacobian-matrix.md)
+- [位置约束求解：PBD 与 XPBD](./pbd-xpbd-math.md)
+- [预测式 Foot IK：落脚规划与接触状态](./predictive-foot-ik.md)

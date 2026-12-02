@@ -344,8 +344,8 @@ $$
 
 ## 延伸查阅
 
-- [质点动力学：从运动描述到动量与能量](/knowledge/particle-dynamics/)
-- [UE 空间数学：向量、矩阵与变换](/knowledge/ue-linear-algebra-guide/)
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [接触响应：从几何碰撞到持续支撑](/knowledge/contact-response-and-manifolds/)
-- [经典力学：牛顿、拉格朗日与哈密顿](/knowledge/classical-mechanics/)
+- [质点动力学：从运动描述到动量与能量](./particle-dynamics.md)
+- [UE 空间数学：向量、矩阵与变换](./ue-linear-algebra-guide.md)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [接触响应：从几何碰撞到持续支撑](./contact-response-and-manifolds.md)
+- [经典力学：牛顿、拉格朗日与哈密顿](./classical-mechanics.md)

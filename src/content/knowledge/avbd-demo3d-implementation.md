@@ -592,6 +592,6 @@ joint.cpp:42–45 在初始化中对乘子与罚参数使用热启动缩放；:1
 
 ## 延伸查阅
 
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [three-avbd：WebGPU 刚体求解流水线](/knowledge/three-avbd-gpu-solver/)
-- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](/knowledge/gpu-physics-plugin/)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [three-avbd：WebGPU 刚体求解流水线](./three-avbd-gpu-solver.md)
+- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](./gpu-physics-plugin.md)

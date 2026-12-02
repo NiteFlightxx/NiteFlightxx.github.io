@@ -396,8 +396,8 @@ $
 
 ## 延伸查阅
 
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [SPH 流体：核插值、压力与边界](/knowledge/sph-fluid-simulation/)
-- [微分基础：从导数到梯度与物理求解](/knowledge/calculus-foundations/)
-- [常微分方程：状态、初值与动力系统](/knowledge/differential-equations/)
-- [PBF 流体：密度约束与位置修正](/knowledge/pbf-fluid-simulation/)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [SPH 流体：核插值、压力与边界](./sph-fluid-simulation.md)
+- [微分基础：从导数到梯度与物理求解](./calculus-foundations.md)
+- [常微分方程：状态、初值与动力系统](./differential-equations.md)
+- [PBF 流体：密度约束与位置修正](./pbf-fluid-simulation.md)

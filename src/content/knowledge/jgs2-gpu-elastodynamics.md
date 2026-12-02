@@ -160,7 +160,7 @@ $R_c$ 是互补自由度上的旋转块，$R_i$ 是局部自由度上的旋转�
 
 ## 延伸查阅
 
-- [线性系统的迭代求解](/knowledge/iterative-linear-solvers/)
-- [变分物理求解：VBD 与 AVBD](/knowledge/vbd-avbd-math/)
-- [二阶近似与 Hessian 矩阵](/knowledge/hessian-matrix/)
-- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](/knowledge/gpu-physics-plugin/)
+- [线性系统的迭代求解](./iterative-linear-solvers.md)
+- [变分物理求解：VBD 与 AVBD](./vbd-avbd-math.md)
+- [二阶近似与 Hessian 矩阵](./hessian-matrix.md)
+- [GPUPhysicsLab：从 Compute Shader 到 UE 物理求解](./gpu-physics-plugin.md)

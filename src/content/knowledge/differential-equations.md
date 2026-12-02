@@ -287,8 +287,8 @@ $$
 
 ## 延伸查阅
 
-- [数值积分：方法、误差与稳定性](/knowledge/numerical-integration-methods/)
-- [偏微分方程：场、边界与空间离散](/knowledge/partial-differential-equations/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [AircraftLab：动力学、飞控与仿真架构](/knowledge/quadcopter-flight-control-math/)
-- [经典力学：牛顿、拉格朗日与哈密顿](/knowledge/classical-mechanics/)
+- [数值积分：方法、误差与稳定性](./numerical-integration-methods.md)
+- [偏微分方程：场、边界与空间离散](./partial-differential-equations.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [AircraftLab：动力学、飞控与仿真架构](./quadcopter-flight-control-math.md)
+- [经典力学：牛顿、拉格朗日与哈密顿](./classical-mechanics.md)

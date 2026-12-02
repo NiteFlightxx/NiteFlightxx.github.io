@@ -353,7 +353,7 @@ SAT 适合候选轴清楚、需要显式特征的多面体查询；GJK 提供统
 
 ## 延伸查阅
 
-- [Chaos GJK：距离、容差与退化处理](/knowledge/gjk-collision-detection/)
-- [物理约束：建模、有效质量与迭代求解](/knowledge/physics_constraints_deep_dive/)
-- [2D 物理引擎：从状态更新到约束求解](/knowledge/2d-physics-engine/)
-- [three-avbd：WebGPU 刚体求解流水线](/knowledge/three-avbd-gpu-solver/)
+- [Chaos GJK：距离、容差与退化处理](./gjk-collision-detection.md)
+- [物理约束：建模、有效质量与迭代求解](./physics_constraints_deep_dive.md)
+- [2D 物理引擎：从状态更新到约束求解](./2d-physics-engine.md)
+- [three-avbd：WebGPU 刚体求解流水线](./three-avbd-gpu-solver.md)

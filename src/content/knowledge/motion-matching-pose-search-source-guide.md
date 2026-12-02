@@ -432,4 +432,4 @@ C(p)=D(q,p)+c_{notify}(p)+c_{continue}+c_{interaction}+c_{context}
 
 ## 延伸查阅
 
-- [UE 动画节点：数据流与算法参考](/knowledge/ue-animation-node-math/)
+- [UE 动画节点：数据流与算法参考](./ue-animation-node-math.md)
