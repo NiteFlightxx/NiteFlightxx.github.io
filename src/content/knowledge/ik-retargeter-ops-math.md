@@ -61,29 +61,29 @@ Op 堆栈并非简单的线性顺序。对于父子关系（如 `RunIKRigOp` 与
 
 ### Op 分类总览
 
-| 分类 | Op | 父 Op | 说明 |
-|------|-----|-------|------|
-| 全局姿态 | PelvisMotionOp | — | 骨盆运动重定向（旋转+平移+地面约束） |
-| 全局姿态 | RootMotionGeneratorOp | — | 根骨骼运动生成 |
-| 全局姿态 | ScaleSourceOp | — | 源姿态整体缩放（单例） |
-| 全局姿态 | RetargetPoseOp | — | 选择使用的重定向姿态（单例） |
-| FK 链 | FKChainsOp | — | FK 链形状重定向（独立链映射） |
-| 骨骼变换 | CopyBasePoseOp | — | 按名复制源局部变换（单例） |
-| 骨骼变换 | PinBoneOp | — | 骨骼钉扎/跟随 |
-| 骨骼变换 | StretchChainOp | — | 链长拉伸（独立链映射） |
-| 骨骼变换 | AdditivePoseOp | — | 叠加重定向姿态增量 |
-| 骨骼变换 | FilterBoneOp | — | 旋转的 One Euro 滤波 |
-| IK Goal | RunIKRigOp | — | IK 求解父 Op（可挂子 Op） |
-| IK Goal | OffsetGoalsOp | RunIKRigOp | Goal 位置/旋转偏移 |
-| IK Goal | ScaleGoalsOp | RunIKRigOp | Goal 位置缩放 |
-| IK Goal | BlendToSourceOp | RunIKRigOp | Goal 混合回源 |
-| IK Goal | AlignPoleVectorOp | RunIKRigOp | 极向量对齐 |
-| IK Goal | WeaponGoalsOp | RunIKRigOp | 双手武器/道具瞄准 |
-| IK Goal | StrideWarpingOp | RunIKRigOp | 步幅/横向扭曲 |
-| IK Goal | SpeedPlantingOp | RunIKRigOp | 速度种植（脚部固定） |
-| IK Goal | FloorConstraintOp | RunIKRigOp | 地面/脚趾约束 |
-| 曲线 | RetargetCurvesOpBase | — | 曲线 Op 抽象基类（单例） |
-| 曲线 | CurveRemapOp | RetargetCurvesOpBase | 曲线复制/重映射（单例） |
+| 分类      | Op                    | 父 Op                 | 说明                  |
+| ------- | --------------------- | -------------------- | ------------------- |
+| 全局姿态    | PelvisMotionOp        | —                    | 骨盆运动重定向（旋转+平移+地面约束） |
+| 全局姿态    | RootMotionGeneratorOp | —                    | 根骨骼运动生成             |
+| 全局姿态    | ScaleSourceOp         | —                    | 源姿态整体缩放（单例）         |
+| 全局姿态    | RetargetPoseOp        | —                    | 选择使用的重定向姿态（单例）      |
+| FK 链    | FKChainsOp            | —                    | FK 链形状重定向（独立链映射）    |
+| 骨骼变换    | CopyBasePoseOp        | —                    | 按名复制源局部变换（单例）       |
+| 骨骼变换    | PinBoneOp             | —                    | 骨骼钉扎/跟随             |
+| 骨骼变换    | StretchChainOp        | —                    | 链长拉伸（独立链映射）         |
+| 骨骼变换    | AdditivePoseOp        | —                    | 叠加重定向姿态增量           |
+| 骨骼变换    | FilterBoneOp          | —                    | 旋转的 One Euro 滤波     |
+| IK Goal | RunIKRigOp            | —                    | IK 求解父 Op（可挂子 Op）   |
+| IK Goal | OffsetGoalsOp         | RunIKRigOp           | Goal 位置/旋转偏移        |
+| IK Goal | ScaleGoalsOp          | RunIKRigOp           | Goal 位置缩放           |
+| IK Goal | BlendToSourceOp       | RunIKRigOp           | Goal 混合回源           |
+| IK Goal | AlignPoleVectorOp     | RunIKRigOp           | 极向量对齐               |
+| IK Goal | WeaponGoalsOp         | RunIKRigOp           | 双手武器/道具瞄准           |
+| IK Goal | StrideWarpingOp       | RunIKRigOp           | 步幅/横向扭曲             |
+| IK Goal | SpeedPlantingOp       | RunIKRigOp           | 速度种植（脚部固定）          |
+| IK Goal | FloorConstraintOp     | RunIKRigOp           | 地面/脚趾约束             |
+| 曲线      | RetargetCurvesOpBase  | —                    | 曲线 Op 抽象基类（单例）      |
+| 曲线      | CurveRemapOp          | RetargetCurvesOpBase | 曲线复制/重映射（单例）        |
 
 ---
 

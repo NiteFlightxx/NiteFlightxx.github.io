@@ -37,6 +37,13 @@ views:
       - subtopic
       - level
       - date
+    sort:
+      - property: formula.article
+        direction: DESC
+      - property: subtopic
+        direction: ASC
+      - property: date
+        direction: ASC
     columnSize:
       formula.article: 520
       note.subtopic: 220

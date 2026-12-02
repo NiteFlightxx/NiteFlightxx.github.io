@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "0d404e57cbfedbd2",
+        "id": "a228803364679fd8",
         "type": "tabs",
         "children": [
           {
-            "id": "5a04d8339263a867",
+            "id": "e9df61a58bb17866",
             "type": "leaf",
             "state": {
               "type": "bases",
@@ -168,13 +168,25 @@
               "icon": "lucide-list",
               "title": "大纲"
             }
+          },
+          {
+            "id": "414ddf5d3b9fe183",
+            "type": "leaf",
+            "state": {
+              "type": "footnotes",
+              "state": {
+                "file": "网站知识库.base"
+              },
+              "icon": "lucide-file-signature",
+              "title": "脚注"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -184,11 +196,23 @@
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
-      "bases:新建数据库": false
+      "bases:新建数据库": false,
+      "audio-recorder:开始/结束录音": false,
+      "random-note:开始漫游笔记": false,
+      "workspaces:管理工作区布局": false,
+      "publish:发布更改": false
     }
   },
-  "active": "5a04d8339263a867",
+  "active": "e9df61a58bb17866",
   "lastOpenFiles": [
+    "src/content/knowledge/rigid-body-dynamics.md",
+    "网站知识库.base",
+    "node_modules/yargs/README.md",
+    "src/content/knowledge/未命名.base",
+    "src/content/knowledge/motion-matching-pose-search-source-guide.md",
+    "src/content/knowledge/ue-animation-node-math.md",
+    "src/content/knowledge/ue-chaos-physics-engine.md",
+    "src/content/knowledge/ik-retargeter-ops-math.md",
     "dist/pagefind/fragment/zh-cn_ff5f52d.pf_fragment",
     "dist/pagefind/fragment/zh-cn_f8fb8ac.pf_fragment",
     "dist/pagefind/fragment/zh-cn_fdea43b.pf_fragment",
@@ -197,9 +221,6 @@
     "dist/pagefind/fragment/zh-cn_e309d53.pf_fragment",
     "dist/pagefind/fragment/zh-cn_e46220c.pf_fragment",
     "dist/pagefind/fragment/zh-cn_d737e1c.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_d2725b2.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_c15f135.pf_fragment",
-    "dist/pagefind/fragment/zh-cn_cc11ba3.pf_fragment",
     "dist/ticket-favicon.svg",
     "dist/og-image.jpg",
     "dist/licenses/react-bits-NOTICE.md",
