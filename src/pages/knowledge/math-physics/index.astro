@@ -1,0 +1,31 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StaticSiteHeader from '../../../components/StaticSiteHeader.astro';
+import Footer from '../../../components/Footer';
+import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import { mathPhysicsVolumes } from '../../../lib/mathPhysics';
+const volumes = await mathPhysicsVolumes();
+const base = import.meta.env.BASE_URL + 'knowledge/';
+const reviewing = volumes.some(volume => volume.entry.data.draft);
+---
+<Layout title="数学与计算物理知识体系 · NITE">
+  <StaticSiteHeader activeTab="knowledge" />
+  <main id="main-content" class="mx-auto max-w-6xl px-5 pt-32 pb-20 md:px-8">
+    <a href={base} class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-accent-primary"><ArrowLeft size={16} />知识库</a>
+    <header class="my-8">
+      <h1 class="text-3xl font-display font-semibold text-text-primary md:text-4xl">数学与计算物理知识体系</h1>
+      <p class="mt-4 text-sm text-text-muted">数学原理、物理定律、数值求解与实时物理引擎。</p>
+      {reviewing && <p class="mt-3 text-sm text-accent-primary">审阅稿 · 章节正在进行技术审校</p>}
+    </header>
+    {volumes.length === 0 ? <p class="text-text-muted">章节正在审校中。</p> :
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {volumes.map(volume => <a class="book-card group flex min-h-56 flex-col rounded-xl border border-border-subtle bg-surface-card p-6 transition-colors hover:border-accent-primary/50" href={base + 'math-physics/' + volume.id + '/'}>
+          <BookOpen className="mb-5 h-6 w-6 text-accent-primary" />
+          <h2 class="text-xl font-semibold text-text-primary group-hover:text-accent-primary">第 {volume.number} 卷 · {volume.title}</h2>
+          <p class="mt-3 mb-6 text-sm text-text-muted leading-relaxed">{volume.description}</p>
+          <div class="mt-auto flex items-center justify-between text-xs text-text-faint"><span>{volume.chapters.length} {volume.number === 8 ? '个专题' : '章'}</span><ArrowRight size={16} className="text-accent-primary" /></div>
+        </a>)}
+      </div>}
+  </main>
+  <Footer lang="zh" />
+</Layout>

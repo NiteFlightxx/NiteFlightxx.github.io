@@ -124,4 +124,25 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { knowledge, topics, knowledgeDomains, books };
+const mathPhysics = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string().min(1),
+    volume: z.string().min(1),
+    volumeName: z.string().min(1),
+    chapterId: z.string().min(1).optional(),
+    chapterOrder: z.number().int().nonnegative().optional(),
+    volumeOrder: z.number().int().positive().optional(),
+    chapterCount: z.number().int().positive().optional(),
+    lectureCount: z.number().int().nonnegative().optional(),
+    excerpt: z.string().min(1),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    prerequisites: z.string().optional(),
+    priority: z.string().optional(),
+    documentStatus: z.enum(['planned', 'writing', 'self-review', 'technical-review', 'published']),
+    reviewStatus: z.enum(['review', 'reviewed']),
+    draft: z.boolean(),
+  }),
+});
+
+export const collections = { knowledge, topics, knowledgeDomains, books, 'math-physics': mathPhysics };

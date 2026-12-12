@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "01-mathematics",
+    "title": "数学基础",
+    "description": "建立独立于引擎的数学语言，能阅读定义、证明、推导并独立完成计算。",
+    "number": 1,
+    "chapters": [
+      {
+        "title": "数学预备知识（Mathematical Foundations）",
+        "volume": "01-mathematics",
+        "chapterId": "01",
+        "volumeName": "数学基础",
+        "chapterOrder": 1,
+        "prerequisites": "从这里开始，补齐预备知识。",
+        "priority": "教材级基础",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "从中学代数重建公式阅读能力，明确数、函数、弧度和数学符号。",
+        "slug": "01-foundations",
+        "heading": "第 1 章 · 数学预备知识（Mathematical Foundations）",
+        "anchor": "第-1-章--数学预备知识mathematical-foundations",
+        "legacyFragments": {
+          "11-基础代数": "11-基础代数",
+          "运算与方程": "运算与方程",
+          "函数": "函数",
+          "12-三角学trigonometry": "12-三角学trigonometry",
+          "13-数学表达与符号": "13-数学表达与符号",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 基础代数",
+          "1.2 三角学（Trigonometry）",
+          "1.3 数学表达与符号"
+        ]
+      },
+      {
+        "title": "向量与解析几何（Vectors & Analytic Geometry）",
+        "volume": "01-mathematics",
+        "chapterId": "02",
+        "volumeName": "数学基础",
+        "chapterOrder": 2,
+        "prerequisites": "01 数学预备知识",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "建立点、方向、几何量和空间关系。",
+        "slug": "02-vectors-geometry",
+        "heading": "第 2 章 · 向量与解析几何（Vectors & Analytic Geometry）",
+        "anchor": "第-2-章--向量与解析几何vectors--analytic-geometry",
+        "legacyFragments": {
+          "21-向量基础": "21-向量基础",
+          "从点到向量": "从点到向量",
+          "用图看位置方向和加法": "用图看位置方向和加法",
+          "22-向量乘法": "22-向量乘法",
+          "从最短距离推导投影": "从最短距离推导投影",
+          "23-坐标系与空间几何": "23-坐标系与空间几何",
+          "24-向量在物理中的应用": "24-向量在物理中的应用",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 向量基础",
+          "2.2 向量乘法",
+          "2.3 坐标系与空间几何",
+          "2.4 向量在物理中的应用"
+        ]
+      },
+      {
+        "title": "线性代数（Linear Algebra）",
+        "volume": "01-mathematics",
+        "chapterId": "03",
+        "volumeName": "数学基础",
+        "chapterOrder": 3,
+        "prerequisites": "01 数学预备知识、02 向量与解析几何",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "从矩阵映射推广至向量空间、方程组与分解；解释矩阵的几何含义。",
+        "slug": "03-linear-algebra",
+        "heading": "第 3 章 · 线性代数（Linear Algebra）",
+        "anchor": "第-3-章--线性代数linear-algebra",
+        "legacyFragments": {
+          "31-矩阵基础": "31-矩阵基础",
+          "32-线性方程组": "32-线性方程组",
+          "33-向量空间": "33-向量空间",
+          "34-矩阵分解": "34-矩阵分解",
+          "从特征向量到矩阵分解的手算": "从特征向量到矩阵分解的手算",
+          "35-线性代数在物理模拟中的应用": "35-线性代数在物理模拟中的应用",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 矩阵基础",
+          "3.2 线性方程组",
+          "3.3 向量空间",
+          "3.4 矩阵分解",
+          "3.5 线性代数在物理模拟中的应用"
+        ]
+      },
+      {
+        "title": "微积分（Calculus）",
+        "volume": "01-mathematics",
+        "chapterId": "04",
+        "volumeName": "数学基础",
+        "chapterOrder": 4,
+        "prerequisites": "01 数学预备知识、02 向量与解析几何、03 线性代数",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "从极限建立导数、积分、多元微分和变分的数学基础。",
+        "slug": "04-calculus",
+        "heading": "第 4 章 · 微积分（Calculus）",
+        "anchor": "第-4-章--微积分calculus",
+        "legacyFragments": {
+          "41-极限与连续性": "41-极限与连续性",
+          "42-微分与导数": "42-微分与导数",
+          "链式法则的运动学应用": "链式法则的运动学应用",
+          "43-积分": "43-积分",
+          "44-多元微积分": "44-多元微积分",
+          "梯度的直观图与方向导数": "梯度的直观图与方向导数",
+          "45-多元函数微分": "45-多元函数微分",
+          "计算向量映射的一阶变化": "计算向量映射的一阶变化",
+          "46-变分法calculus-of-variations": "46-变分法calculus-of-variations",
+          "章末计算与自我测试": "章末计算与自我测试-3",
+          "参考资料": "参考资料-3"
+        },
+        "lectures": [
+          "4.1 极限与连续性",
+          "4.2 微分与导数",
+          "4.3 积分",
+          "4.4 多元微积分",
+          "4.5 多元函数微分",
+          "4.6 变分法（Calculus of Variations）"
+        ]
+      },
+      {
+        "title": "微分方程（Differential Equations）",
+        "volume": "01-mathematics",
+        "chapterId": "05",
+        "volumeName": "数学基础",
+        "chapterOrder": 5,
+        "prerequisites": "03 线性代数、04 微积分",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "理解运动方程的解、初边值条件、状态与时间演化。",
+        "slug": "05-differential-equations",
+        "heading": "第 5 章 · 微分方程（Differential Equations）",
+        "anchor": "第-5-章--微分方程differential-equations",
+        "legacyFragments": {
+          "51-常微分方程ode": "51-常微分方程ode",
+          "常系数方程与初值的计算": "常系数方程与初值的计算",
+          "52-经典物理微分方程": "52-经典物理微分方程",
+          "53-偏微分方程pde": "53-偏微分方程pde",
+          "54-动力系统": "54-动力系统",
+          "章末计算与自我测试": "章末计算与自我测试-4",
+          "参考资料": "参考资料-4"
+        },
+        "lectures": [
+          "5.1 常微分方程（ODE）",
+          "5.2 经典物理微分方程",
+          "5.3 偏微分方程（PDE）",
+          "5.4 动力系统"
+        ]
+      },
+      {
+        "title": "数学优化（Mathematical Optimization）",
+        "volume": "01-mathematics",
+        "chapterId": "06",
+        "volumeName": "数学基础",
+        "chapterOrder": 6,
+        "prerequisites": "03 线性代数、04 微积分",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "从极值必要条件进入约束、对偶与数值优化。",
+        "slug": "06-optimization",
+        "heading": "第 6 章 · 数学优化（Mathematical Optimization）",
+        "anchor": "第-6-章--数学优化mathematical-optimization",
+        "legacyFragments": {
+          "61-优化基础": "61-优化基础",
+          "62-无约束优化": "62-无约束优化",
+          "63-约束优化": "63-约束优化",
+          "64-数值优化在物理引擎中的应用": "64-数值优化在物理引擎中的应用",
+          "章末计算与自我测试": "章末计算与自我测试-5",
+          "参考资料": "参考资料-5"
+        },
+        "lectures": [
+          "6.1 优化基础",
+          "6.2 无约束优化",
+          "6.3 约束优化",
+          "6.4 数值优化在物理引擎中的应用"
+        ]
+      },
+      {
+        "title": "数值分析（Numerical Analysis）",
+        "volume": "01-mathematics",
+        "chapterId": "07",
+        "volumeName": "数学基础",
+        "chapterOrder": 7,
+        "prerequisites": "03 线性代数、04 微积分、05 微分方程、06 数学优化",
+        "priority": "核心基础",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "理解误差、浮点、近似和解算稳定性，建立可复算的数值验证方法。",
+        "slug": "07-numerical-analysis",
+        "heading": "第 7 章 · 数值分析（Numerical Analysis）",
+        "anchor": "第-7-章--数值分析numerical-analysis",
+        "legacyFragments": {
+          "71-浮点数与误差": "71-浮点数与误差",
+          "72-数值微分与数值积分": "72-数值微分与数值积分",
+          "差分的误差从何而来": "差分的误差从何而来",
+          "73-数值求解": "73-数值求解",
+          "74-数值稳定性": "74-数值稳定性",
+          "章末计算与自我测试": "章末计算与自我测试-6",
+          "参考资料": "参考资料-6"
+        },
+        "lectures": [
+          "7.1 浮点数与误差",
+          "7.2 数值微分与数值积分",
+          "7.3 数值求解",
+          "7.4 数值稳定性"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "02-classical-physics",
+    "title": "经典物理学",
+    "description": "从物理量和运动出发，以受力、动量、能量与振动解释可观测的现象。",
+    "number": 2,
+    "chapters": [
+      {
+        "title": "物理学基础（Introduction to Physics）",
+        "volume": "02-classical-physics",
+        "chapterId": "08",
+        "volumeName": "经典物理学",
+        "chapterOrder": 1,
+        "prerequisites": "01 数学预备知识、02 向量与解析几何",
+        "priority": "核心基础",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "建立物理量、量纲、单位、参考系和模型假设。",
+        "slug": "01-physics-foundations",
+        "heading": "第 1 章 · 物理学基础（Introduction to Physics）",
+        "anchor": "第-1-章--物理学基础introduction-to-physics",
+        "legacyFragments": {
+          "11-物理量与单位": "11-物理量与单位",
+          "12-标量与矢量物理量": "12-标量与矢量物理量",
+          "13-物理模型": "13-物理模型",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 物理量与单位",
+          "1.2 标量与矢量物理量",
+          "1.3 物理模型"
+        ]
+      },
+      {
+        "title": "运动学（Kinematics）",
+        "volume": "02-classical-physics",
+        "chapterId": "09",
+        "volumeName": "经典物理学",
+        "chapterOrder": 2,
+        "prerequisites": "02 向量与解析几何、04 微积分、08 物理学基础",
+        "priority": "核心基础",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "由位置、速度与加速度描述直线、曲线及参考系中的运动。",
+        "slug": "02-kinematics",
+        "heading": "第 2 章 · 运动学（Kinematics）",
+        "anchor": "第-2-章--运动学kinematics",
+        "legacyFragments": {
+          "21-直线运动": "21-直线运动",
+          "22-曲线运动": "22-曲线运动",
+          "23-相对运动": "23-相对运动",
+          "24-运动学与计算机模拟": "24-运动学与计算机模拟",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 直线运动",
+          "2.2 曲线运动",
+          "2.3 相对运动",
+          "2.4 运动学与计算机模拟"
+        ]
+      },
+      {
+        "title": "牛顿力学（Newtonian Mechanics）",
+        "volume": "02-classical-physics",
+        "chapterId": "10",
+        "volumeName": "经典物理学",
+        "chapterOrder": 3,
+        "prerequisites": "08 物理学基础、09 运动学",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "用自由体图、力和冲量解释物体运动及碰撞、摩擦。",
+        "slug": "03-newtonian-mechanics",
+        "heading": "第 3 章 · 牛顿力学（Newtonian Mechanics）",
+        "anchor": "第-3-章--牛顿力学newtonian-mechanics",
+        "legacyFragments": {
+          "31-牛顿运动定律": "31-牛顿运动定律",
+          "32-常见作用力": "32-常见作用力",
+          "33-动量与冲量": "33-动量与冲量",
+          "异质量二体碰撞的动量核对": "异质量二体碰撞的动量核对",
+          "34-碰撞力学": "34-碰撞力学",
+          "35-摩擦力学": "35-摩擦力学",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 牛顿运动定律",
+          "3.2 常见作用力",
+          "3.3 动量与冲量",
+          "3.4 碰撞力学",
+          "3.5 摩擦力学"
+        ]
+      },
+      {
+        "title": "功、能量与守恒定律（Energy & Conservation）",
+        "volume": "02-classical-physics",
+        "chapterId": "11",
+        "volumeName": "经典物理学",
+        "chapterOrder": 4,
+        "prerequisites": "04 微积分、10 牛顿力学",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "由积分建立功、势能与能量守恒，解释耗散。",
+        "slug": "04-energy-conservation",
+        "heading": "第 4 章 · 功、能量与守恒定律（Energy & Conservation）",
+        "anchor": "第-4-章--功能量与守恒定律energy--conservation",
+        "legacyFragments": {
+          "41-功与功率": "41-功与功率",
+          "42-能量": "42-能量",
+          "43-能量守恒": "43-能量守恒",
+          "能量平衡的实用记账": "能量平衡的实用记账",
+          "44-能量方法与物理模拟": "44-能量方法与物理模拟",
+          "章末计算与自我测试": "章末计算与自我测试-3",
+          "参考资料": "参考资料-3"
+        },
+        "lectures": [
+          "4.1 功与功率",
+          "4.2 能量",
+          "4.3 能量守恒",
+          "4.4 能量方法与物理模拟"
+        ]
+      },
+      {
+        "title": "刚体力学（Rigid Body Dynamics）",
+        "volume": "02-classical-physics",
+        "chapterId": "12",
+        "volumeName": "经典物理学",
+        "chapterOrder": 5,
+        "prerequisites": "02 向量与解析几何、03 线性代数、09 运动学、10 牛顿力学、11 功、能量与守恒定律",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "完整建立质心平移、姿态、点速度、惯性张量及转动方程。",
+        "slug": "05-rigid-body-dynamics",
+        "heading": "第 5 章 · 刚体力学（Rigid Body Dynamics）",
+        "anchor": "第-5-章--刚体力学rigid-body-dynamics",
+        "legacyFragments": {
+          "51-刚体运动": "51-刚体运动",
+          "52-角运动学": "52-角运动学",
+          "53-转动动力学": "53-转动动力学",
+          "54-三维旋转数学": "54-三维旋转数学",
+          "55-刚体动力学方程": "55-刚体动力学方程",
+          "章末计算与自我测试": "章末计算与自我测试-4",
+          "参考资料": "参考资料-4"
+        },
+        "lectures": [
+          "5.1 刚体运动",
+          "5.2 角运动学",
+          "5.3 转动动力学",
+          "5.4 三维旋转数学",
+          "5.5 刚体动力学方程"
+        ]
+      },
+      {
+        "title": "振动与弹性动力学（Vibration & Oscillation）",
+        "volume": "02-classical-physics",
+        "chapterId": "13",
+        "volumeName": "经典物理学",
+        "chapterOrder": 6,
+        "prerequisites": "03 线性代数、05 微分方程、10 牛顿力学、11 功、能量与守恒定律",
+        "priority": "核心基础",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "建立单/多自由度振动、阻尼和弹性参数的基础认知。",
+        "slug": "06-vibration",
+        "heading": "第 6 章 · 振动与弹性动力学（Vibration & Oscillation）",
+        "anchor": "第-6-章--振动与弹性动力学vibration--oscillation",
+        "legacyFragments": {
+          "61-单自由度振动": "61-单自由度振动",
+          "62-阻尼振动": "62-阻尼振动",
+          "63-多自由度振动": "63-多自由度振动",
+          "64-弹性系统": "64-弹性系统",
+          "章末计算与自我测试": "章末计算与自我测试-5",
+          "参考资料": "参考资料-5"
+        },
+        "lectures": [
+          "6.1 单自由度振动",
+          "6.2 阻尼振动",
+          "6.3 多自由度振动",
+          "6.4 弹性系统"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "03-theoretical-mechanics",
+    "title": "理论力学",
+    "description": "通过广义坐标、变分与虚功建立系统运动和约束的统一数学表达。",
+    "number": 3,
+    "chapters": [
+      {
+        "title": "拉格朗日力学（Lagrangian Mechanics）",
+        "volume": "03-theoretical-mechanics",
+        "chapterId": "14",
+        "volumeName": "理论力学",
+        "chapterOrder": 1,
+        "prerequisites": "04 微积分、05 微分方程、10 牛顿力学、11 功、能量与守恒定律",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "由广义坐标、虚功和驻定作用量推导运动方程。",
+        "slug": "01-lagrangian-mechanics",
+        "heading": "第 1 章 · 拉格朗日力学（Lagrangian Mechanics）",
+        "anchor": "第-1-章--拉格朗日力学lagrangian-mechanics",
+        "legacyFragments": {
+          "11-广义坐标": "11-广义坐标",
+          "12-拉格朗日函数": "12-拉格朗日函数",
+          "13-拉格朗日方程推导": "13-拉格朗日方程推导",
+          "单摆动作量与虚功的等价算例": "单摆动作量与虚功的等价算例",
+          "14-带约束的拉格朗日力学": "14-带约束的拉格朗日力学",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 广义坐标",
+          "1.2 拉格朗日函数",
+          "1.3 拉格朗日方程推导",
+          "1.4 带约束的拉格朗日力学"
+        ]
+      },
+      {
+        "title": "哈密顿力学（Hamiltonian Mechanics）",
+        "volume": "03-theoretical-mechanics",
+        "chapterId": "15",
+        "volumeName": "理论力学",
+        "chapterOrder": 2,
+        "prerequisites": "03 线性代数、04 微积分、05 微分方程、14 拉格朗日力学",
+        "priority": "进阶",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "建立正则变量、能量与辛结构，为辛积分提供理论。",
+        "slug": "02-hamiltonian-mechanics",
+        "heading": "第 2 章 · 哈密顿力学（Hamiltonian Mechanics）",
+        "anchor": "第-2-章--哈密顿力学hamiltonian-mechanics",
+        "legacyFragments": {
+          "21-广义动量与勒让德变换": "21-广义动量与勒让德变换",
+          "22-正则方程相空间与守恒量": "22-正则方程相空间与守恒量",
+          "23-辛结构与数值积分的联系": "23-辛结构与数值积分的联系",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 广义动量与勒让德变换",
+          "2.2 正则方程、相空间与守恒量",
+          "2.3 辛结构与数值积分的联系"
+        ]
+      },
+      {
+        "title": "约束力学（Constraint Mechanics）",
+        "volume": "03-theoretical-mechanics",
+        "chapterId": "16",
+        "volumeName": "理论力学",
+        "chapterOrder": 3,
+        "prerequisites": "03 线性代数、04 微积分、06 数学优化、10 牛顿力学、12 刚体力学、14 拉格朗日力学",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "由可行域、虚功与 Jacobian 推导约束力和有效质量，进入接触与关节。",
+        "slug": "03-constraint-mechanics",
+        "heading": "第 3 章 · 约束力学（Constraint Mechanics）",
+        "anchor": "第-3-章--约束力学constraint-mechanics",
+        "legacyFragments": {
+          "31-约束基础": "31-约束基础",
+          "32-约束数学表达": "32-约束数学表达",
+          "33-约束动力学": "33-约束动力学",
+          "求解耦合约束的两行系统": "求解耦合约束的两行系统",
+          "34-约束求解理论": "34-约束求解理论",
+          "35-常见物理约束": "35-常见物理约束",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 约束基础",
+          "3.2 约束数学表达",
+          "3.3 约束动力学",
+          "3.4 约束求解理论",
+          "3.5 常见物理约束"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "04-continuum-mechanics",
+    "title": "连续介质力学",
+    "description": "由参考构型、守恒与本构定义固体、流体及颗粒材料的连续模型。",
+    "number": 4,
+    "chapters": [
+      {
+        "title": "连续介质力学（Continuum Mechanics）",
+        "volume": "04-continuum-mechanics",
+        "chapterId": "17",
+        "volumeName": "连续介质力学",
+        "chapterOrder": 1,
+        "prerequisites": "02 向量与解析几何、03 线性代数、04 微积分、08 物理学基础、11 功、能量与守恒定律",
+        "priority": "核心基础",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "建立材料点、形变映射、应力、本构和守恒的理论框架。",
+        "slug": "01-continuum-mechanics",
+        "heading": "第 1 章 · 连续介质力学（Continuum Mechanics）",
+        "anchor": "第-1-章--连续介质力学continuum-mechanics",
+        "legacyFragments": {
+          "11-连续介质基本概念": "11-连续介质基本概念",
+          "12-形变数学": "12-形变数学",
+          "13-应力与应变": "13-应力与应变",
+          "应力变换的来由": "应力变换的来由",
+          "14-本构模型constitutive-models": "14-本构模型constitutive-models",
+          "15-连续介质控制方程": "15-连续介质控制方程",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 连续介质基本概念",
+          "1.2 形变数学",
+          "1.3 应力与应变",
+          "1.4 本构模型（Constitutive Models）",
+          "1.5 连续介质控制方程"
+        ]
+      },
+      {
+        "title": "弹性力学（Elasticity）",
+        "volume": "04-continuum-mechanics",
+        "chapterId": "18",
+        "volumeName": "连续介质力学",
+        "chapterOrder": 2,
+        "prerequisites": "03 线性代数、04 微积分、07 数值分析、17 连续介质力学",
+        "priority": "进阶重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "从线弹性扩展至有限变形与有限元变分表示。",
+        "slug": "02-elasticity",
+        "heading": "第 2 章 · 弹性力学（Elasticity）",
+        "anchor": "第-2-章--弹性力学elasticity",
+        "legacyFragments": {
+          "21-线弹性理论": "21-线弹性理论",
+          "22-有限变形弹性": "22-有限变形弹性",
+          "23-有限元基础fem": "23-有限元基础fem",
+          "四面体单元的形变与节点力": "四面体单元的形变与节点力",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 线弹性理论",
+          "2.2 有限变形弹性",
+          "2.3 有限元基础（FEM）"
+        ]
+      },
+      {
+        "title": "流体力学（Fluid Mechanics）",
+        "volume": "04-continuum-mechanics",
+        "chapterId": "19",
+        "volumeName": "连续介质力学",
+        "chapterOrder": 3,
+        "prerequisites": "04 微积分、05 微分方程、08 物理学基础、17 连续介质力学",
+        "priority": "进阶重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "由欧拉/拉格朗日描述和守恒方程理解压力、黏性及边界。",
+        "slug": "03-fluid-mechanics",
+        "heading": "第 3 章 · 流体力学（Fluid Mechanics）",
+        "anchor": "第-3-章--流体力学fluid-mechanics",
+        "legacyFragments": {
+          "31-流体基础": "31-流体基础",
+          "32-流体运动描述": "32-流体运动描述",
+          "33-流体控制方程": "33-流体控制方程",
+          "34-流体性质": "34-流体性质",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 流体基础",
+          "3.2 流体运动描述",
+          "3.3 流体控制方程",
+          "3.4 流体性质"
+        ]
+      },
+      {
+        "title": "颗粒介质与塑性材料（Granular & Plastic Materials）",
+        "volume": "04-continuum-mechanics",
+        "chapterId": "20",
+        "volumeName": "连续介质力学",
+        "chapterOrder": 4,
+        "prerequisites": "10 牛顿力学、13 振动与弹性动力学、17 连续介质力学、18 弹性力学",
+        "priority": "进阶",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "解释颗粒接触和不可恢复的材料形变，建立屈服及历史变量。",
+        "slug": "04-granular-plastic",
+        "heading": "第 4 章 · 颗粒介质与塑性材料（Granular & Plastic Materials）",
+        "anchor": "第-4-章--颗粒介质与塑性材料granular--plastic-materials",
+        "legacyFragments": {
+          "41-颗粒材料及接触尺度": "41-颗粒材料及接触尺度",
+          "42-塑性屈服与历史变量": "42-塑性屈服与历史变量",
+          "43-硬化软化黏塑性与材料行为": "43-硬化软化黏塑性与材料行为",
+          "章末计算与自我测试": "章末计算与自我测试-3",
+          "参考资料": "参考资料-3"
+        },
+        "lectures": [
+          "4.1 颗粒材料及接触尺度",
+          "4.2 塑性、屈服与历史变量",
+          "4.3 硬化、软化、黏塑性与材料行为"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "05-computational-physics",
+    "title": "计算物理",
+    "description": "将连续模型变成离散未知量、可计算的方程和有数值证据的算法。",
+    "number": 5,
+    "chapters": [
+      {
+        "title": "物理系统离散化（Discretization）",
+        "volume": "05-computational-physics",
+        "chapterId": "21",
+        "volumeName": "计算物理",
+        "chapterOrder": 1,
+        "prerequisites": "05 微分方程、07 数值分析",
+        "priority": "核心桥梁",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "把连续自由度表示成有限状态、粒子、网格和单元。",
+        "slug": "01-discretization",
+        "heading": "第 1 章 · 物理系统离散化（Discretization）",
+        "anchor": "第-1-章--物理系统离散化discretization",
+        "legacyFragments": {
+          "11-离散化基础": "11-离散化基础",
+          "12-物理系统的离散表示": "12-物理系统的离散表示",
+          "13-离散化方法": "13-离散化方法",
+          "14-离散化的影响": "14-离散化的影响",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 离散化基础",
+          "1.2 物理系统的离散表示",
+          "1.3 离散化方法",
+          "1.4 离散化的影响"
+        ]
+      },
+      {
+        "title": "数值线性系统与迭代求解（Numerical Linear Solvers）",
+        "volume": "05-computational-physics",
+        "chapterId": "25",
+        "volumeName": "计算物理",
+        "chapterOrder": 2,
+        "prerequisites": "03 线性代数、06 数学优化、07 数值分析、21 物理系统离散化",
+        "priority": "核心桥梁",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "根据矩阵结构选择直接/迭代求解方法并测量收敛。",
+        "slug": "02-linear-solvers",
+        "heading": "第 2 章 · 数值线性系统与迭代求解（Numerical Linear Solvers）",
+        "anchor": "第-2-章--数值线性系统与迭代求解numerical-linear-solvers",
+        "legacyFragments": {
+          "21-线性系统": "21-线性系统",
+          "22-直接求解器": "22-直接求解器",
+          "23-迭代求解器": "23-迭代求解器",
+          "对小系统观察迭代传播": "对小系统观察迭代传播",
+          "24-求解器工程指标": "24-求解器工程指标",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 线性系统",
+          "2.2 直接求解器",
+          "2.3 迭代求解器",
+          "2.4 求解器工程指标"
+        ]
+      },
+      {
+        "title": "数值时间积分（Numerical Time Integration）",
+        "volume": "05-computational-physics",
+        "chapterId": "22",
+        "volumeName": "计算物理",
+        "chapterOrder": 3,
+        "prerequisites": "05 微分方程、07 数值分析、13 振动与弹性动力学、15 哈密顿力学、21 物理系统离散化",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "系统推导显式、隐式、Verlet、Runge–Kutta 等时间推进。",
+        "slug": "03-time-integration",
+        "heading": "第 3 章 · 数值时间积分（Numerical Time Integration）",
+        "anchor": "第-3-章--数值时间积分numerical-time-integration",
+        "legacyFragments": {
+          "31-积分基础": "31-积分基础",
+          "32-常见积分器": "32-常见积分器",
+          "rk4-的完整更新": "rk4-的完整更新",
+          "33-积分器的数学性质": "33-积分器的数学性质",
+          "34-物理模拟中的积分器选择": "34-物理模拟中的积分器选择",
+          "35-时间步管理": "35-时间步管理",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 积分基础",
+          "3.2 常见积分器",
+          "3.3 积分器的数学性质",
+          "3.4 物理模拟中的积分器选择",
+          "3.5 时间步管理"
+        ]
+      },
+      {
+        "title": "计算几何与空间数学（Computational Geometry）",
+        "volume": "05-computational-physics",
+        "chapterId": "26",
+        "volumeName": "计算物理",
+        "chapterOrder": 4,
+        "prerequisites": "02 向量与解析几何、03 线性代数",
+        "priority": "核心桥梁",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "掌握几何查询、网格拓扑及距离场，给碰撞与表面重建提供算子。",
+        "slug": "04-computational-geometry",
+        "heading": "第 4 章 · 计算几何与空间数学（Computational Geometry）",
+        "anchor": "第-4-章--计算几何与空间数学computational-geometry",
+        "legacyFragments": {
+          "41-几何基本体与最近点": "41-几何基本体与最近点",
+          "42-三角网格拓扑与重心坐标": "42-三角网格拓扑与重心坐标",
+          "43-距离场内外判定与空间查询": "43-距离场内外判定与空间查询",
+          "章末计算与自我测试": "章末计算与自我测试-3",
+          "参考资料": "参考资料-3"
+        },
+        "lectures": [
+          "4.1 几何基本体与最近点",
+          "4.2 三角网格、拓扑与重心坐标",
+          "4.3 距离场、内外判定与空间查询"
+        ]
+      },
+      {
+        "title": "碰撞检测与接触力学（Collision Detection & Contact）",
+        "volume": "05-computational-physics",
+        "chapterId": "24",
+        "volumeName": "计算物理",
+        "chapterOrder": 5,
+        "prerequisites": "02 向量与解析几何、10 牛顿力学、12 刚体力学、16 约束力学、26 计算几何与空间数学",
+        "priority": "核心桥梁",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "从几何候选到窄相和连续查询，再衔接接触生成。",
+        "slug": "05-collision-contact",
+        "heading": "第 5 章 · 碰撞检测与接触力学（Collision Detection & Contact）",
+        "anchor": "第-5-章--碰撞检测与接触力学collision-detection--contact",
+        "legacyFragments": {
+          "51-碰撞检测基础": "51-碰撞检测基础",
+          "52-空间加速结构": "52-空间加速结构",
+          "53-凸体碰撞算法": "53-凸体碰撞算法",
+          "54-连续碰撞检测": "54-连续碰撞检测",
+          "55-接触求解": "55-接触求解",
+          "章末计算与自我测试": "章末计算与自我测试-4",
+          "参考资料": "参考资料-4"
+        },
+        "lectures": [
+          "5.1 碰撞检测基础",
+          "5.2 空间加速结构",
+          "5.3 凸体碰撞算法",
+          "5.4 连续碰撞检测",
+          "5.5 接触求解"
+        ]
+      },
+      {
+        "title": "约束求解器（Constraint Solvers）",
+        "volume": "05-computational-physics",
+        "chapterId": "23",
+        "volumeName": "计算物理",
+        "chapterOrder": 6,
+        "prerequisites": "06 数学优化、07 数值分析、16 约束力学、21 物理系统离散化、22 数值时间积分、24 碰撞检测与接触力学、25 数值线性系统与迭代求解",
+        "priority": "首批重点",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "将理论中约束和能量的表达变成 PGS/SI、PBD、XPBD、VBD、AVBD 的数值计算。",
+        "slug": "06-constraint-solvers",
+        "heading": "第 6 章 · 约束求解器（Constraint Solvers）",
+        "anchor": "第-6-章--约束求解器constraint-solvers",
+        "legacyFragments": {
+          "61-约束求解的基本原理": "61-约束求解的基本原理",
+          "62-经典约束求解方法": "62-经典约束求解方法",
+          "63-pbd-系列": "63-pbd-系列",
+          "64-xpbd": "64-xpbd",
+          "两个可动质点的逐式计算": "两个可动质点的逐式计算",
+          "解析解与可执行验证": "解析解与可执行验证",
+          "65-vbd": "65-vbd",
+          "分块求解与邻接的关系": "分块求解与邻接的关系",
+          "66-avbd": "66-avbd",
+          "原论文的增广更新": "原论文的增广更新",
+          "67-求解器比较": "67-求解器比较",
+          "章末计算与自我测试": "章末计算与自我测试-5",
+          "参考资料": "参考资料-5"
+        },
+        "lectures": [
+          "6.1 约束求解的基本原理",
+          "6.2 经典约束求解方法",
+          "6.3 PBD 系列",
+          "6.4 XPBD",
+          "6.5 VBD",
+          "6.6 AVBD",
+          "6.7 求解器比较"
+        ]
+      },
+      {
+        "title": "计算物理中的 GPU 数学基础",
+        "volume": "05-computational-physics",
+        "chapterId": "27",
+        "volumeName": "计算物理",
+        "chapterOrder": 7,
+        "prerequisites": "03 线性代数、07 数值分析、21 物理系统离散化、25 数值线性系统与迭代求解",
+        "priority": "进阶桥梁",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "理解并行计算模型、索引、内存及可并行的数学算子。",
+        "slug": "07-gpu-mathematics",
+        "heading": "第 7 章 · 计算物理中的 GPU 数学基础",
+        "anchor": "第-7-章--计算物理中的-gpu-数学基础",
+        "legacyFragments": {
+          "71-并行任务线程与内存模型": "71-并行任务线程与内存模型",
+          "72-归约扫描与数据访问": "72-归约扫描与数据访问",
+          "73-竞争同步与模拟运算": "73-竞争同步与模拟运算",
+          "章末计算与自我测试": "章末计算与自我测试-6",
+          "参考资料": "参考资料-6"
+        },
+        "lectures": [
+          "7.1 并行任务、线程与内存模型",
+          "7.2 归约、扫描与数据访问",
+          "7.3 竞争、同步与模拟运算"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "06-simulation-algorithms",
+    "title": "物理模拟算法",
+    "description": "按对象构建完整模拟器，比较离散、求解、接触、材料与并行策略。",
+    "number": 6,
+    "chapters": [
+      {
+        "title": "刚体模拟（Rigid Body Simulation）",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "28",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 1,
+        "prerequisites": "12 刚体力学、16 约束力学、22 数值时间积分、23 约束求解器、24 碰撞检测与接触力学",
+        "priority": "对象主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "组织刚体状态、积分、碰撞、约束、关节及多体场景。",
+        "slug": "01-rigid-body-simulation",
+        "heading": "第 1 章 · 刚体模拟（Rigid Body Simulation）",
+        "anchor": "第-1-章--刚体模拟rigid-body-simulation",
+        "legacyFragments": {
+          "11-刚体状态与积分": "11-刚体状态与积分",
+          "12-碰撞接触摩擦与恢复": "12-碰撞接触摩擦与恢复",
+          "13-关节与约束求解器": "13-关节与约束求解器",
+          "细分时间与局部更新": "细分时间与局部更新",
+          "14-多体场景堆叠与-gpu-实现": "14-多体场景堆叠与-gpu-实现",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 刚体状态与积分",
+          "1.2 碰撞、接触、摩擦与恢复",
+          "1.3 关节与约束求解器",
+          "1.4 多体场景、堆叠与 GPU 实现"
+        ]
+      },
+      {
+        "title": "布料模拟（Cloth Simulation）",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "29",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 2,
+        "prerequisites": "17 连续介质力学、18 弹性力学、21 物理系统离散化、23 约束求解器、24 碰撞检测与接触力学、26 计算几何与空间数学",
+        "priority": "对象主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "围绕表面网格、面内/弯曲能量、附着、碰撞和撕裂组织布料模型。",
+        "slug": "02-cloth-simulation",
+        "heading": "第 2 章 · 布料模拟（Cloth Simulation）",
+        "anchor": "第-2-章--布料模拟cloth-simulation",
+        "legacyFragments": {
+          "21-布料状态网格与质量弹簧": "21-布料状态网格与质量弹簧",
+          "22-面内弯曲和面积约束": "22-面内弯曲和面积约束",
+          "23-材料离散与求解器路线": "23-材料离散与求解器路线",
+          "24-接触自碰撞与拓扑变化": "24-接触自碰撞与拓扑变化",
+          "25-gpu-布料流水线与验证": "25-gpu-布料流水线与验证",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 布料状态、网格与质量弹簧",
+          "2.2 面内、弯曲和面积约束",
+          "2.3 材料离散与求解器路线",
+          "2.4 接触、自碰撞与拓扑变化",
+          "2.5 GPU 布料流水线与验证"
+        ]
+      },
+      {
+        "title": "绳索与杆件模拟（Rope & Rod Simulation）",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "30",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 3,
+        "prerequisites": "12 刚体力学、13 振动与弹性动力学、16 约束力学、17 连续介质力学、23 约束求解器、24 碰撞检测与接触力学",
+        "priority": "对象主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "区分粒子链条、关节链和弹性杆，建立弯曲、扭转与碰撞。",
+        "slug": "03-rope-rod",
+        "heading": "第 3 章 · 绳索与杆件模拟（Rope & Rod Simulation）",
+        "anchor": "第-3-章--绳索与杆件模拟rope--rod-simulation",
+        "legacyFragments": {
+          "31-粒子绳索与刚体关节链": "31-粒子绳索与刚体关节链",
+          "32-cosserat-与离散弹性杆": "32-cosserat-与离散弹性杆",
+          "33-碰撞自碰撞与耦合": "33-碰撞自碰撞与耦合",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 粒子绳索与刚体关节链",
+          "3.2 Cosserat 与离散弹性杆",
+          "3.3 碰撞、自碰撞与耦合"
+        ]
+      },
+      {
+        "title": "软体模拟（Soft Body Simulation）",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "31",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 4,
+        "prerequisites": "17 连续介质力学、18 弹性力学、20 颗粒介质与塑性材料、21 物理系统离散化、23 约束求解器、24 碰撞检测与接触力学",
+        "priority": "对象主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "组织体积网格、材料、本构、内部响应、接触和 GPU 求解。",
+        "slug": "04-soft-body",
+        "heading": "第 4 章 · 软体模拟（Soft Body Simulation）",
+        "anchor": "第-4-章--软体模拟soft-body-simulation",
+        "legacyFragments": {
+          "41-软体模型": "41-软体模型",
+          "42-软体算法": "42-软体算法",
+          "43-软体物理性质": "43-软体物理性质",
+          "44-软体交互": "44-软体交互",
+          "章末计算与自我测试": "章末计算与自我测试-3",
+          "参考资料": "参考资料-3"
+        },
+        "lectures": [
+          "4.1 软体模型",
+          "4.2 软体算法",
+          "4.3 软体物理性质",
+          "4.4 软体交互"
+        ]
+      },
+      {
+        "title": "流体模拟（Fluid Simulation）",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "32",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 5,
+        "prerequisites": "19 流体力学、21 物理系统离散化、22 数值时间积分、24 碰撞检测与接触力学、25 数值线性系统与迭代求解、26 计算几何与空间数学",
+        "priority": "对象主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "组织网格、粒子及混合流体，连接压力、输运、重建和耦合。",
+        "slug": "05-fluid-simulation",
+        "heading": "第 5 章 · 流体模拟（Fluid Simulation）",
+        "anchor": "第-5-章--流体模拟fluid-simulation",
+        "legacyFragments": {
+          "51-基础流体算法": "51-基础流体算法",
+          "52-网格流体": "52-网格流体",
+          "53-粒子流体": "53-粒子流体",
+          "核插值与密度约束梯度": "核插值与密度约束梯度",
+          "54-液体表面重建": "54-液体表面重建",
+          "55-流固耦合": "55-流固耦合",
+          "章末计算与自我测试": "章末计算与自我测试-4",
+          "参考资料": "参考资料-4"
+        },
+        "lectures": [
+          "5.1 基础流体算法",
+          "5.2 网格流体",
+          "5.3 粒子流体",
+          "5.4 液体表面重建",
+          "5.5 流固耦合"
+        ]
+      },
+      {
+        "title": "物质点法与混合模拟（Material Point Method）",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "33",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 6,
+        "prerequisites": "17 连续介质力学、18 弹性力学、20 颗粒介质与塑性材料、21 物理系统离散化、25 数值线性系统与迭代求解、27 计算物理中的 GPU 数学基础、31 软体模拟、32 流体模拟",
+        "priority": "对象主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "理解物质点状态、网格传递、本构与混合离散。",
+        "slug": "06-mpm",
+        "heading": "第 6 章 · 物质点法与混合模拟（Material Point Method）",
+        "anchor": "第-6-章--物质点法与混合模拟material-point-method",
+        "legacyFragments": {
+          "61-mpm-基础": "61-mpm-基础",
+          "62-mpm-数学原理": "62-mpm-数学原理",
+          "网格权重与仿射速度的算例": "网格权重与仿射速度的算例",
+          "63-材料模型": "63-材料模型",
+          "64-mpm-工程实现": "64-mpm-工程实现",
+          "65-mpm-扩展": "65-mpm-扩展",
+          "章末计算与自我测试": "章末计算与自我测试-5",
+          "参考资料": "参考资料-5"
+        },
+        "lectures": [
+          "6.1 MPM 基础",
+          "6.2 MPM 数学原理",
+          "6.3 材料模型",
+          "6.4 MPM 工程实现",
+          "6.5 MPM 扩展"
+        ]
+      },
+      {
+        "title": "其他物理模拟专题",
+        "volume": "06-simulation-algorithms",
+        "chapterId": "34",
+        "volumeName": "物理模拟算法",
+        "chapterOrder": 7,
+        "prerequisites": "19 流体力学、20 颗粒介质与塑性材料、29 布料模拟、30 绳索与杆件模拟、31 软体模拟、32 流体模拟、33 物质点法与混合模拟",
+        "priority": "扩展",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "以基础物理模型组织颗粒、雪泥、毛发、气体和虚拟黏性形态。",
+        "slug": "07-simulation-topics",
+        "heading": "第 7 章 · 其他物理模拟专题",
+        "anchor": "第-7-章--其他物理模拟专题",
+        "legacyFragments": {
+          "71-颗粒模拟": "71-颗粒模拟",
+          "72-雪与泥土模拟": "72-雪与泥土模拟",
+          "73-头发与毛发模拟": "73-头发与毛发模拟",
+          "74-烟雾与气体": "74-烟雾与气体",
+          "75-黏菌与黏液生物": "75-黏菌与黏液生物",
+          "76-多物理场耦合跨对象整合": "76-多物理场耦合跨对象整合",
+          "章末计算与自我测试": "章末计算与自我测试-6",
+          "参考资料": "参考资料-6"
+        },
+        "lectures": [
+          "7.1 颗粒模拟",
+          "7.2 雪与泥土模拟",
+          "7.3 头发与毛发模拟",
+          "7.4 烟雾与气体",
+          "7.5 黏菌与黏液生物",
+          "7.6 多物理场耦合（跨对象整合）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "07-engine-engineering",
+    "title": "物理引擎工程",
+    "description": "把数学和算法组织为可维护、可验证的 CPU/GPU 实时引擎及 UE 集成。",
+    "number": 7,
+    "chapters": [
+      {
+        "title": "物理引擎架构（Physics Engine Architecture）",
+        "volume": "07-engine-engineering",
+        "chapterId": "35",
+        "volumeName": "物理引擎工程",
+        "chapterOrder": 1,
+        "prerequisites": "21 物理系统离散化、22 数值时间积分、23 约束求解器、24 碰撞检测与接触力学、28 刚体模拟",
+        "priority": "工程主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "定义 Body、Collider、Constraint、Solver、Scene 与一整步的数据所有权。",
+        "slug": "01-engine-architecture",
+        "heading": "第 1 章 · 物理引擎架构（Physics Engine Architecture）",
+        "anchor": "第-1-章--物理引擎架构physics-engine-architecture",
+        "legacyFragments": {
+          "11-物理引擎基本结构": "11-物理引擎基本结构",
+          "12-物理模拟-pipeline": "12-物理模拟-pipeline",
+          "13-物理世界与游戏世界": "13-物理世界与游戏世界",
+          "章末计算与自我测试": "章末计算与自我测试",
+          "参考资料": "参考资料"
+        },
+        "lectures": [
+          "1.1 物理引擎基本结构",
+          "1.2 物理模拟 Pipeline",
+          "1.3 物理世界与游戏世界"
+        ]
+      },
+      {
+        "title": "CPU 与 GPU 物理计算架构",
+        "volume": "07-engine-engineering",
+        "chapterId": "36",
+        "volumeName": "物理引擎工程",
+        "chapterOrder": 2,
+        "prerequisites": "23 约束求解器、25 数值线性系统与迭代求解、27 计算物理中的 GPU 数学基础、35 物理引擎架构",
+        "priority": "工程主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "以相同模型为基础分析任务图、求解岛、缓冲和异步计算。",
+        "slug": "02-cpu-gpu-architecture",
+        "heading": "第 2 章 · CPU 与 GPU 物理计算架构",
+        "anchor": "第-2-章--cpu-与-gpu-物理计算架构",
+        "legacyFragments": {
+          "21-cpu-物理架构": "21-cpu-物理架构",
+          "22-gpu-物理架构": "22-gpu-物理架构",
+          "23-gpu-求解算法": "23-gpu-求解算法",
+          "24-cpu--gpu-协同": "24-cpu--gpu-协同",
+          "章末计算与自我测试": "章末计算与自我测试-1",
+          "参考资料": "参考资料-1"
+        },
+        "lectures": [
+          "2.1 CPU 物理架构",
+          "2.2 GPU 物理架构",
+          "2.3 GPU 求解算法",
+          "2.4 CPU / GPU 协同"
+        ]
+      },
+      {
+        "title": "物理模拟稳定性与性能",
+        "volume": "07-engine-engineering",
+        "chapterId": "37",
+        "volumeName": "物理引擎工程",
+        "chapterOrder": 3,
+        "prerequisites": "07 数值分析、22 数值时间积分、23 约束求解器、24 碰撞检测与接触力学、35 物理引擎架构、36 CPU 与 GPU 物理计算架构",
+        "priority": "工程主线",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "以诊断证据处理残差、漂移、能量、容差、内存和帧预算。",
+        "slug": "03-stability-performance",
+        "heading": "第 3 章 · 物理模拟稳定性与性能",
+        "anchor": "第-3-章--物理模拟稳定性与性能",
+        "legacyFragments": {
+          "31-数值稳定性": "31-数值稳定性",
+          "32-容差系统": "32-容差系统",
+          "33-性能优化": "33-性能优化",
+          "章末计算与自我测试": "章末计算与自我测试-2",
+          "参考资料": "参考资料-2"
+        },
+        "lectures": [
+          "3.1 数值稳定性",
+          "3.2 容差系统",
+          "3.3 性能优化"
+        ]
+      },
+      {
+        "title": "Unreal Engine 物理引擎专题",
+        "volume": "07-engine-engineering",
+        "chapterId": "38",
+        "volumeName": "物理引擎工程",
+        "chapterOrder": 4,
+        "prerequisites": "12 刚体力学、16 约束力学、28 刚体模拟、29 布料模拟、30 绳索与杆件模拟、31 软体模拟、35 物理引擎架构、36 CPU 与 GPU 物理计算架构、37 物理模拟稳定性与性能",
+        "priority": "工程专项",
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "按真实源码、模块与线程追踪 Chaos、布料及自研仿真的集成。",
+        "slug": "04-unreal-physics",
+        "heading": "第 4 章 · Unreal Engine 物理引擎专题",
+        "anchor": "第-4-章--unreal-engine-物理引擎专题",
+        "legacyFragments": {
+          "41-chaos-基础架构": "41-chaos-基础架构",
+          "42-chaos-刚体系统": "42-chaos-刚体系统",
+          "43-chaos-cloth": "43-chaos-cloth",
+          "44-chaos-与其他系统": "44-chaos-与其他系统",
+          "45-自研-avbd-与-chaos-的交互": "45-自研-avbd-与-chaos-的交互",
+          "章末计算与自我测试": "章末计算与自我测试-3",
+          "本地源码快照": "本地源码快照",
+          "参考资料": "参考资料-3"
+        },
+        "lectures": [
+          "4.1 Chaos 基础架构",
+          "4.2 Chaos 刚体系统",
+          "4.3 Chaos Cloth",
+          "4.4 Chaos 与其他系统",
+          "4.5 自研 AVBD 与 Chaos 的交互"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "08-research",
+    "title": "专题与研究",
+    "description": "提供公式索引、专门推导、论文解读及有证据的算法对照与工程研究。",
+    "number": 8,
+    "chapters": [
+      {
+        "title": "数学符号与公式索引",
+        "volume": "08-research",
+        "chapterId": "R01",
+        "volumeName": "专题与研究",
+        "chapterOrder": 1,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "数学符号与公式索引",
+        "slug": "01-formula-index",
+        "heading": "专题 1 · 数学符号与公式索引",
+        "anchor": "专题-1--数学符号与公式索引",
+        "legacyFragments": {
+          "数学与几何": "数学与几何",
+          "运动力与约束": "运动力与约束",
+          "连续材料与离散计算": "连续材料与离散计算",
+          "查找规范": "查找规范"
+        },
+        "lectures": [
+          "数学与几何",
+          "运动、力与约束",
+          "连续材料与离散计算",
+          "查找规范"
+        ]
+      },
+      {
+        "title": "重要公式推导",
+        "volume": "08-research",
+        "chapterId": "R02",
+        "volumeName": "专题与研究",
+        "chapterOrder": 2,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "重要公式推导",
+        "slug": "02-derivation-chains",
+        "heading": "专题 2 · 重要公式推导",
+        "anchor": "专题-2--重要公式推导",
+        "legacyFragments": {
+          "从运动约束到有效质量": "从运动约束到有效质量",
+          "从能量到离散动力学": "从能量到离散动力学",
+          "从形变梯度到节点力": "从形变梯度到节点力",
+          "从不可压缩条件到压力": "从不可压缩条件到压力"
+        },
+        "lectures": [
+          "从运动约束到有效质量",
+          "从能量到离散动力学",
+          "从形变梯度到节点力",
+          "从不可压缩条件到压力"
+        ]
+      },
+      {
+        "title": "物理模型与材料",
+        "volume": "08-research",
+        "chapterId": "R03",
+        "volumeName": "专题与研究",
+        "chapterOrder": 3,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "物理模型与材料",
+        "slug": "03-materials",
+        "heading": "专题 3 · 物理模型与材料",
+        "anchor": "专题-3--物理模型与材料",
+        "legacyFragments": {
+          "材料参数的单位与标定": "材料参数的单位与标定",
+          "弹性塑性与黏性": "弹性塑性与黏性",
+          "验证": "验证"
+        },
+        "lectures": [
+          "材料参数的单位与标定",
+          "弹性、塑性与黏性",
+          "验证"
+        ]
+      },
+      {
+        "title": "算法比较与求解器",
+        "volume": "08-research",
+        "chapterId": "R04",
+        "volumeName": "专题与研究",
+        "chapterOrder": 4,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "算法比较与求解器",
+        "slug": "04-solver-comparison",
+        "heading": "专题 4 · 算法比较与求解器",
+        "anchor": "专题-4--算法比较与求解器",
+        "legacyFragments": {
+          "同一物理问题下的比较": "同一物理问题下的比较",
+          "线性系统与物理离散": "线性系统与物理离散",
+          "公平对照条件": "公平对照条件"
+        },
+        "lectures": [
+          "同一物理问题下的比较",
+          "线性系统与物理离散",
+          "公平对照条件"
+        ]
+      },
+      {
+        "title": "数值稳定性与验证",
+        "volume": "08-research",
+        "chapterId": "R05",
+        "volumeName": "专题与研究",
+        "chapterOrder": 5,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "数值稳定性与验证",
+        "slug": "05-numerical-validation",
+        "heading": "专题 5 · 数值稳定性与验证",
+        "anchor": "专题-5--数值稳定性与验证",
+        "legacyFragments": {
+          "数值实验-1有限差分": "数值实验-1有限差分",
+          "数值实验-2无阻尼振子": "数值实验-2无阻尼振子",
+          "数值实验-3有限柔度约束": "数值实验-3有限柔度约束",
+          "失败例与观察量": "失败例与观察量"
+        },
+        "lectures": [
+          "数值实验 1：有限差分",
+          "数值实验 2：无阻尼振子",
+          "数值实验 3：有限柔度约束",
+          "失败例与观察量"
+        ]
+      },
+      {
+        "title": "GPU 数学与工程模式",
+        "volume": "08-research",
+        "chapterId": "R06",
+        "volumeName": "专题与研究",
+        "chapterOrder": 6,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "GPU 数学与工程模式",
+        "slug": "06-gpu-patterns",
+        "heading": "专题 6 · GPU 数学与工程模式",
+        "anchor": "专题-6--gpu-数学与工程模式",
+        "legacyFragments": {
+          "稀疏邻接的构造": "稀疏邻接的构造",
+          "共享写与图染色": "共享写与图染色",
+          "数据与资源生命周期": "数据与资源生命周期",
+          "验证": "验证-1"
+        },
+        "lectures": [
+          "稀疏邻接的构造",
+          "共享写与图染色",
+          "数据与资源生命周期",
+          "验证"
+        ]
+      },
+      {
+        "title": "论文研究",
+        "volume": "08-research",
+        "chapterId": "R07",
+        "volumeName": "专题与研究",
+        "chapterOrder": 7,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "论文研究",
+        "slug": "07-paper-studies",
+        "heading": "专题 7 · 论文研究",
+        "anchor": "专题-7--论文研究",
+        "legacyFragments": {
+          "pbd-与-xpbd": "pbd-与-xpbd",
+          "vbdavbd": "vbdavbd",
+          "femmpm粒子流体": "femmpm粒子流体",
+          "阅读记录方式": "阅读记录方式"
+        },
+        "lectures": [
+          "PBD 与 XPBD",
+          "VBD、AVBD",
+          "FEM、MPM、粒子流体",
+          "阅读记录方式"
+        ]
+      },
+      {
+        "title": "工程实践与源码阅读",
+        "volume": "08-research",
+        "chapterId": "R08",
+        "volumeName": "专题与研究",
+        "chapterOrder": 8,
+        "documentStatus": "self-review",
+        "reviewStatus": "review",
+        "draft": true,
+        "date": "2026-12-02",
+        "excerpt": "工程实践与源码阅读",
+        "slug": "08-engine-source",
+        "heading": "专题 8 · 工程实践与源码阅读",
+        "anchor": "专题-8--工程实践与源码阅读",
+        "legacyFragments": {
+          "当前源码快照": "当前源码快照",
+          "chaos-刚体": "chaos-刚体",
+          "chaos-cloth": "chaos-cloth",
+          "自研-gpuphysicslab": "自研-gpuphysicslab",
+          "验证路线": "验证路线"
+        },
+        "lectures": [
+          "当前源码快照",
+          "验证路线"
+        ]
+      }
+    ]
+  }
+]

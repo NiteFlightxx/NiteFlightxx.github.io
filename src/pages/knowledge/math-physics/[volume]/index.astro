@@ -1,0 +1,40 @@
+---
+import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
+import { mathPhysicsVolumes } from '../../../../lib/mathPhysics';
+import type { ReadingGroup } from '../../../../lib/readingOrder';
+
+export async function getStaticPaths() {
+  const volumes = await mathPhysicsVolumes();
+  return volumes.map(volume => ({ params: { volume: volume.id }, props: { volume, volumes } }));
+}
+const { volume, volumes } = Astro.props;
+const { entry } = volume;
+const { Content, headings } = await entry.render();
+const currentSlug = `math-physics/${volume.id}`;
+const base = import.meta.env.BASE_URL + 'knowledge/math-physics/';
+const groups: ReadingGroup[] = [{ id: 'math-physics', title: '数学与计算物理', sections: [{
+  id: 'volumes', title: '全卷目录', mode: 'sequence', articles: volumes.map(item => ({
+    slug: `math-physics/${item.id}`, title: item.title,
+  })),
+}] }];
+---
+<ArticleLayout
+  title={entry.data.title}
+  excerpt={entry.data.excerpt}
+  date={entry.data.date}
+  readTime={'阅读约' + Math.max(1, Math.ceil(entry.body.length / 350)) + '分钟'}
+  category={volume.title}
+  tags={[]}
+  headings={headings}
+  backHref={base}
+  backLabel="返回八卷书架"
+  breadcrumbs={[{ label: '数学与计算物理', href: base }, { label: volume.title }]}
+  lang="zh"
+  currentSlug={currentSlug}
+  readingGroups={groups}
+  indexBody={!entry.data.draft}
+  bookChapter
+>
+  {entry.data.draft && <p class="text-sm text-accent-primary">审阅稿 · 待技术审校</p>}
+  <Content />
+</ArticleLayout>

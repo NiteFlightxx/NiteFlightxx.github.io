@@ -91,6 +91,7 @@ const {
   historyUrl,
   rawUrl,
 } = Astro.props;
+const mathPhysicsVolume = /^math-physics\/[^/]+$/.test(currentSlug);
 ---
 
 <!doctype html>
@@ -129,11 +130,11 @@ const {
       <main id="main-content" class="reader-main min-w-0">
         <div class="document-mobile-bars">
           <details class="document-mobile-navigation rounded-lg border border-border-subtle">
-            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">{bookChapter ? '全书章节' : '文档目录'}</summary>
+            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">{mathPhysicsVolume ? '八卷书架' : bookChapter ? '全书章节' : '文档目录'}</summary>
             <div class="border-t border-border-subtle p-3"><DocumentNavigation groups={readingGroups} current={currentSlug} /></div>
           </details>
           <details class="document-reader-tools rounded-lg border border-border-subtle">
-            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">{bookChapter ? '讲义目录与设置' : '目录与设置'}</summary>
+            <summary class="cursor-pointer px-4 py-3 text-xs text-text-muted">{mathPhysicsVolume ? '章节目录与设置' : bookChapter ? '讲义目录与设置' : '目录与设置'}</summary>
             <div class="space-y-3 border-t border-border-subtle p-3">
               <ArticleToc client:load headings={headings} lang={lang} />
               <ReaderActions client:media="(max-width: 1559px)" slug={currentSlug} title={title} category={category} url={canonicalPath} />

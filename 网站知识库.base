@@ -7,48 +7,24 @@ filters:
         - file.folder == "src/content/books/animation"
         - file.folder == "src/content/books/control"
         - file.folder == "src/content/books/engine"
+        - file.folder == "src/content/math-physics/01-mathematics"
+        - file.folder == "src/content/math-physics/02-classical-physics"
+        - file.folder == "src/content/math-physics/03-theoretical-mechanics"
+        - file.folder == "src/content/math-physics/04-continuum-mechanics"
+        - file.folder == "src/content/math-physics/05-computational-physics"
+        - file.folder == "src/content/math-physics/06-simulation-algorithms"
+        - file.folder == "src/content/math-physics/07-engine-engineering"
+        - file.folder == "src/content/math-physics/08-research"
     - file.ext == "md"
     - file.name != "_template"
 formulas:
   article: file.asLink(note.title)
-  status: 'if(note.redirectTo, "已归并", if(note.draft == true, "草稿", "已发布"))'
-  review: >-
-    if(note.reviewStatus == "reviewed", "已技术审校", if(note.reviewStatus ==
-    "restructure", "待重构", "待技术审校"))
-  domain: >-
-    if(note.category == "Mathematics", "工程数学", if(note.category == "Physics",
-    "物理模拟", if(note.category == "Animation", "角色动画", if(note.category ==
-    "Control", "控制与动力系统", if(note.category == "Engine", "引擎与 GPU 工程",
-    note.category)))))
-  chapter: >-
-    if(note.subtopic == "SpatialMath", "空间与线性代数", if(note.subtopic ==
-    "DifferentialOptimization", "微分与优化", if(note.subtopic ==
-    "NumericalComputing", "微分方程与数值计算", if(note.subtopic == "MathReference",
-    "数学速查", if(note.subtopic == "Mechanics", "力学与物理模型", if(note.subtopic ==
-    "RigidContact", "刚体动力学与碰撞", if(note.subtopic == "ConstraintSolver",
-    "约束与求解方法", if(note.subtopic == "Deformables", "可变形体与布料", if(note.subtopic ==
-    "Fluid", "流体模拟", if(note.subtopic == "Multiphysics", "多物理耦合",
-    if(note.subtopic == "PhysicsImplementation", "物理引擎实现", if(note.subtopic ==
-    "AnimationFoundation", "动画基础与节点", if(note.subtopic == "Kinematics", "运动学、IK
-    与重定向", if(note.subtopic == "MotionPlanning", "接触规划与动作选择", if(note.subtopic
-    == "ControlApplication", "动力学与控制应用", if(note.subtopic ==
-    "GPUInfrastructure", "GPU 工程基础", note.subtopic))))))))))))))))
-  chapterOrder: >-
-    if(note.subtopic == "SpatialMath", 1, if(note.subtopic ==
-    "DifferentialOptimization", 2, if(note.subtopic == "NumericalComputing", 3,
-    if(note.subtopic == "MathReference", 4, if(note.subtopic == "Mechanics", 1,
-    if(note.subtopic == "RigidContact", 2, if(note.subtopic ==
-    "ConstraintSolver", 3, if(note.subtopic == "Deformables", 4,
-    if(note.subtopic == "Fluid", 5, if(note.subtopic == "Multiphysics", 6,
-    if(note.subtopic == "PhysicsImplementation", 7, if(note.subtopic ==
-    "AnimationFoundation", 1, if(note.subtopic == "Kinematics", 2,
-    if(note.subtopic == "MotionPlanning", 3, if(note.subtopic ==
-    "ControlApplication", 1, if(note.subtopic == "GPUInfrastructure", 1,
-    999))))))))))))))))
-  book: >-
-    if(note.book == "mathematics", "工程数学", if(note.book == "physics", "实时物理模拟",
-    if(note.book == "animation", "角色动画系统", if(note.book == "control",
-    "控制系统与动力学", if(note.book == "engine", "引擎架构与 GPU 工程", note.book)))))
+  status: if(note.redirectTo, "已归并", if(note.draft == true, "草稿", "已发布"))
+  review: if(note.reviewStatus == "reviewed", "已技术审校", if(note.reviewStatus == "restructure", "待重构", "待技术审校"))
+  domain: if(note.category == "Mathematics", "工程数学", if(note.category == "Physics", "物理模拟", if(note.category == "Animation", "角色动画", if(note.category == "Control", "控制与动力系统", if(note.category == "Engine", "引擎与 GPU 工程", note.category)))))
+  chapter: if(note.subtopic == "SpatialMath", "空间与线性代数", if(note.subtopic == "DifferentialOptimization", "微分与优化", if(note.subtopic == "NumericalComputing", "微分方程与数值计算", if(note.subtopic == "MathReference", "数学速查", if(note.subtopic == "Mechanics", "力学与物理模型", if(note.subtopic == "RigidContact", "刚体动力学与碰撞", if(note.subtopic == "ConstraintSolver", "约束与求解方法", if(note.subtopic == "Deformables", "可变形体与布料", if(note.subtopic == "Fluid", "流体模拟", if(note.subtopic == "Multiphysics", "多物理耦合", if(note.subtopic == "PhysicsImplementation", "物理引擎实现", if(note.subtopic == "AnimationFoundation", "动画基础与节点", if(note.subtopic == "Kinematics", "运动学、IK 与重定向", if(note.subtopic == "MotionPlanning", "接触规划与动作选择", if(note.subtopic == "ControlApplication", "动力学与控制应用", if(note.subtopic == "GPUInfrastructure", "GPU 工程基础", note.subtopic))))))))))))))))
+  chapterOrder: if(note.subtopic == "SpatialMath", 1, if(note.subtopic == "DifferentialOptimization", 2, if(note.subtopic == "NumericalComputing", 3, if(note.subtopic == "MathReference", 4, if(note.subtopic == "Mechanics", 1, if(note.subtopic == "RigidContact", 2, if(note.subtopic == "ConstraintSolver", 3, if(note.subtopic == "Deformables", 4, if(note.subtopic == "Fluid", 5, if(note.subtopic == "Multiphysics", 6, if(note.subtopic == "PhysicsImplementation", 7, if(note.subtopic == "AnimationFoundation", 1, if(note.subtopic == "Kinematics", 2, if(note.subtopic == "MotionPlanning", 3, if(note.subtopic == "ControlApplication", 1, if(note.subtopic == "GPUInfrastructure", 1, 999))))))))))))))))
+  book: if(note.book == "mathematics", "工程数学", if(note.book == "physics", "实时物理模拟", if(note.book == "animation", "角色动画系统", if(note.book == "control", "控制系统与动力学", if(note.book == "engine", "引擎架构与 GPU 工程", note.book)))))
 properties:
   formula.article:
     displayName: 文章
@@ -84,22 +60,28 @@ properties:
     displayName: 书籍
   note.chapter:
     displayName: 章序
+  note.volumeOrder:
+    displayName: 卷序
+  note.chapterCount:
+    displayName: 章或专题数
+  note.lectureCount:
+    displayName: 讲义数
 views:
   - type: table
     name: 书籍目录
-    filters: &ref_0
+    filters:
       and:
-        - or: &ref_4
+        - or:
             - file.folder == "src/content/books/mathematics"
             - file.folder == "src/content/books/physics"
             - file.folder == "src/content/books/animation"
             - file.folder == "src/content/books/control"
             - file.folder == "src/content/books/engine"
         - formula.status == "已发布"
-    groupBy: &ref_1
+    groupBy:
       property: formula.book
       direction: ASC
-    groupOrder: &ref_2
+    groupOrder:
       - 工程数学
       - 实时物理模拟
       - 角色动画系统
@@ -107,38 +89,69 @@ views:
       - 引擎架构与 GPU 工程
     order:
       - formula.article
-      - note.chapter
-      - note.excerpt
+      - chapter
+      - excerpt
       - formula.review
-      - note.readTime
-    sort: &ref_3
-      - property: note.chapter
+      - readTime
+    sort:
+      - property: chapter
         direction: ASC
   - type: cards
     name: 章节卡片
-    filters: *ref_0
-    groupBy: *ref_1
-    groupOrder: *ref_2
+    filters:
+      and:
+        - or:
+            - file.folder == "src/content/books/mathematics"
+            - file.folder == "src/content/books/physics"
+            - file.folder == "src/content/books/animation"
+            - file.folder == "src/content/books/control"
+            - file.folder == "src/content/books/engine"
+        - formula.status == "已发布"
+    groupBy:
+      property: formula.book
+      direction: ASC
+    groupOrder:
+      - 工程数学
+      - 实时物理模拟
+      - 角色动画系统
+      - 控制系统与动力学
+      - 引擎架构与 GPU 工程
     order:
       - formula.article
-      - note.chapter
-      - note.excerpt
+      - chapter
+      - excerpt
       - formula.review
-    sort: *ref_3
+    sort:
+      - property: chapter
+        direction: ASC
   - type: table
     name: 讲义审校
     filters:
       and:
-        - or: *ref_4
+        - or:
+            - file.folder == "src/content/books/mathematics"
+            - file.folder == "src/content/books/physics"
+            - file.folder == "src/content/books/animation"
+            - file.folder == "src/content/books/control"
+            - file.folder == "src/content/books/engine"
         - formula.status == "已发布"
         - note.reviewStatus != "reviewed"
-    groupBy: *ref_1
-    groupOrder: *ref_2
+    groupBy:
+      property: formula.book
+      direction: ASC
+    groupOrder:
+      - 工程数学
+      - 实时物理模拟
+      - 角色动画系统
+      - 控制系统与动力学
+      - 引擎架构与 GPU 工程
     order:
       - formula.article
-      - note.chapter
+      - chapter
       - formula.review
-    sort: *ref_3
+    sort:
+      - property: chapter
+        direction: ASC
   - type: table
     name: 知识目录
     filters:
@@ -157,14 +170,14 @@ views:
     order:
       - formula.article
       - formula.chapter
-      - note.kind
-      - note.level
-      - note.readingOrder
+      - kind
+      - level
+      - readingOrder
       - formula.review
     sort:
       - property: formula.chapterOrder
         direction: ASC
-      - property: note.readingOrder
+      - property: readingOrder
         direction: ASC
     columnSize:
       formula.article: 400
@@ -188,13 +201,13 @@ views:
     order:
       - formula.article
       - formula.chapter
-      - note.excerpt
-      - note.kind
-      - note.readTime
+      - excerpt
+      - kind
+      - readTime
     sort:
       - property: formula.chapterOrder
         direction: ASC
-      - property: note.readingOrder
+      - property: readingOrder
         direction: ASC
   - type: table
     name: 内容审校
@@ -210,11 +223,11 @@ views:
       - formula.article
       - formula.domain
       - formula.chapter
-      - note.reviewStatus
-      - note.kind
-      - note.level
+      - reviewStatus
+      - kind
+      - level
     sort:
-      - property: note.readingOrder
+      - property: readingOrder
         direction: ASC
   - type: table
     name: 编辑分类与顺序
@@ -233,14 +246,14 @@ views:
       - 引擎与 GPU 工程
     order:
       - formula.article
-      - note.category
-      - note.subtopic
-      - note.readingOrder
-      - note.reviewStatus
+      - category
+      - subtopic
+      - readingOrder
+      - reviewStatus
     sort:
       - property: formula.chapterOrder
         direction: ASC
-      - property: note.readingOrder
+      - property: readingOrder
         direction: ASC
   - type: table
     name: 草稿
@@ -250,22 +263,91 @@ views:
         - formula.status == "草稿"
     order:
       - formula.article
-      - note.category
-      - note.subtopic
-      - note.reviewStatus
-      - note.date
+      - category
+      - subtopic
+      - reviewStatus
+      - date
   - type: table
     name: 全部文档
+    filters:
+      and:
+        - file.folder == "src/content/knowledge"
     order:
       - formula.article
       - formula.status
       - file.name
       - formula.domain
-      - note.redirectTo
-      - note.date
+      - redirectTo
+      - date
     sort:
-      - property: note.readingOrder
+      - property: readingOrder
         direction: ASC
+
+  - type: table
+    name: 数学与计算物理 · 卷目录
     filters:
       and:
-        - file.folder == "src/content/knowledge"
+        - or:
+            - file.folder == "src/content/math-physics/01-mathematics"
+            - file.folder == "src/content/math-physics/02-classical-physics"
+            - file.folder == "src/content/math-physics/03-theoretical-mechanics"
+            - file.folder == "src/content/math-physics/04-continuum-mechanics"
+            - file.folder == "src/content/math-physics/05-computational-physics"
+            - file.folder == "src/content/math-physics/06-simulation-algorithms"
+            - file.folder == "src/content/math-physics/07-engine-engineering"
+            - file.folder == "src/content/math-physics/08-research"
+    order:
+      - formula.article
+      - volumeOrder
+      - chapterCount
+      - lectureCount
+      - documentStatus
+      - reviewStatus
+      - excerpt
+    sort:
+      - property: volumeOrder
+        direction: ASC
+  - type: cards
+    name: 数学与计算物理 · 书卷卡片
+    filters:
+      and:
+        - or:
+            - file.folder == "src/content/math-physics/01-mathematics"
+            - file.folder == "src/content/math-physics/02-classical-physics"
+            - file.folder == "src/content/math-physics/03-theoretical-mechanics"
+            - file.folder == "src/content/math-physics/04-continuum-mechanics"
+            - file.folder == "src/content/math-physics/05-computational-physics"
+            - file.folder == "src/content/math-physics/06-simulation-algorithms"
+            - file.folder == "src/content/math-physics/07-engine-engineering"
+            - file.folder == "src/content/math-physics/08-research"
+    order:
+      - formula.article
+      - chapterCount
+      - lectureCount
+      - excerpt
+      - documentStatus
+    sort:
+      - property: volumeOrder
+        direction: ASC
+  - type: table
+    name: 数学与计算物理 · 待审校
+    filters:
+      and:
+        - or:
+            - file.folder == "src/content/math-physics/01-mathematics"
+            - file.folder == "src/content/math-physics/02-classical-physics"
+            - file.folder == "src/content/math-physics/03-theoretical-mechanics"
+            - file.folder == "src/content/math-physics/04-continuum-mechanics"
+            - file.folder == "src/content/math-physics/05-computational-physics"
+            - file.folder == "src/content/math-physics/06-simulation-algorithms"
+            - file.folder == "src/content/math-physics/07-engine-engineering"
+            - file.folder == "src/content/math-physics/08-research"
+        - note.reviewStatus != "reviewed"
+    order:
+      - formula.article
+      - volumeOrder
+      - chapterCount
+      - reviewStatus
+    sort:
+      - property: volumeOrder
+        direction: ASC

@@ -1,0 +1,31 @@
+---
+import { mathPhysicsVolumes } from '../../../../lib/mathPhysics';
+
+export async function getStaticPaths() {
+  const volumes = await mathPhysicsVolumes();
+  return volumes.flatMap(volume => volume.chapters.map(chapter => ({
+    params: { volume: volume.id, chapter: chapter.slug }, props: { volume, chapter },
+  })));
+}
+const { volume, chapter } = Astro.props;
+const destination = import.meta.env.BASE_URL + 'knowledge/math-physics/' + volume.id + '/';
+const anchor = chapter.anchor;
+const fragments = chapter.legacyFragments;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(destination, Astro.site ?? Astro.url)} />
+    <title>{chapter.title}</title>
+    <script is:inline define:vars={{ destination, anchor, fragments }}>
+      let fragment = '';
+      try { fragment = decodeURIComponent(location.hash.slice(1)); } catch { /* malformed legacy fragment */ }
+      const target = Object.hasOwn(fragments, fragment) ? fragments[fragment] : anchor;
+      location.replace(destination + '#' + encodeURIComponent(target));
+    </script>
+    <noscript><meta http-equiv="refresh" content={'0;url=' + destination + '#' + anchor} /></noscript>
+  </head>
+  <body><a href={destination + '#' + anchor}>阅读{chapter.title}</a></body>
+</html>

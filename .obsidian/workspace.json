@@ -4,20 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "a228803364679fd8",
+        "id": "20fe465778ccb1cc",
         "type": "tabs",
         "children": [
           {
-            "id": "e9df61a58bb17866",
+            "id": "a92ecf062027cabd",
             "type": "leaf",
             "state": {
-              "type": "bases",
-              "state": {
-                "file": "网站知识库.base",
-                "viewName": "知识目录"
-              },
-              "icon": "lucide-table",
-              "title": "网站知识库"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新标签页"
             }
           }
         ]
@@ -78,7 +75,8 @@
               "title": "书签"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -98,7 +96,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "网站知识库.base",
+                "file": "src/content/books/physics/05-position-variational-solvers.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -117,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "网站知识库.base",
+                "file": "src/content/books/physics/05-position-variational-solvers.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -160,7 +158,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "网站知识库.base",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -175,14 +172,14 @@
             "state": {
               "type": "footnotes",
               "state": {
-                "file": "网站知识库.base"
+                "file": "src/content/books/physics/05-position-variational-solvers.md"
               },
               "icon": "lucide-file-signature",
               "title": "脚注"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -203,10 +200,13 @@
       "publish:发布更改": false
     }
   },
-  "active": "e9df61a58bb17866",
+  "active": "a92ecf062027cabd",
   "lastOpenFiles": [
-    "src/content/knowledge/position-based-elastic-rods.md",
+    "src/content/books/physics/05-position-variational-solvers.md",
     "网站知识库.base",
+    "docs/knowledge-system-v2-plan.md",
+    "src/content/knowledge/hessian-matrix.md",
+    "src/content/knowledge/position-based-elastic-rods.md",
     "src/content/knowledge/ue-chaos-physics-engine.md",
     "src/pages/research.astro",
     "src/lib/siteNavigation.ts",

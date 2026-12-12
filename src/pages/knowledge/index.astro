@@ -17,6 +17,7 @@ const base = import.meta.env.BASE_URL;
       <div class="flex flex-wrap items-center gap-4 text-sm">
         <button id="book-search" class="inline-flex items-center gap-2 text-text-muted hover:text-accent-primary"><Search size={16} />搜索知识库</button>
         <a class="text-text-muted hover:text-accent-primary" href={base + 'knowledge/library/'}>研究资料 ↗</a>
+        {(import.meta.env.DEV || import.meta.env.PUBLIC_MATH_PHYSICS_PREVIEW === '1') && <a class="text-accent-primary hover:underline" href={base + 'knowledge/math-physics/'}>数学与计算物理 · 审阅稿 ↗</a>}
       </div>
     </header>
     <a id="recent-book" hidden class="mb-6 block rounded-lg border border-border-subtle bg-surface-card px-5 py-4 text-sm text-text-secondary hover:border-accent-primary/40" href={base + 'knowledge/'}></a>
