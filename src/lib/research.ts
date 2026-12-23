@@ -14,8 +14,8 @@ const RESEARCH_AREAS = [
   },
   {
     id: 'flight', number: '03', title: '飞行控制', label: 'Dynamics & control',
-    description: '四旋翼动力学、控制算法与仿真实践。', keywords: ['PID', 'MPCC', 'AircraftLab'],
-    slugs: ['quadcopter-flight-control-math', 'quadcopter-basics-interactive'],
+    description: '四旋翼动力学、轨迹参考、控制算法与仿真实践。', keywords: ['PID', 'Trajectory', 'AircraftLab'],
+    slugs: ['aircraftlab-runtime-map', 'aircraftlab-flight-foundations'],
   },
 ] as const;
 

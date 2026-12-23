@@ -2,7 +2,7 @@
  * Progressive-enhancement mount point for interactive demos inside Markdown
  * articles. Authors drop an empty placeholder into the article body:
  *
- *   <div data-demo="drone-sandbox"></div>
+ *   <div data-demo="calculus-secant"></div>
  *
  * This component (hydrated once per article page) scans for those
  * placeholders, looks the key up in the registry below, and mounts the
@@ -18,7 +18,6 @@ export const DEMO_REGISTRY: Record<string, () => Promise<React.ComponentType>> =
   'course-points': () => import('./CourseLabs').then(m => m.PointsLab),
   'course-timestep': () => import('./CourseLabs').then(m => m.TimestepLab),
   'course-pose': () => import('./CourseLabs').then(m => m.PoseLab),
-  'drone-sandbox': () => import('./DroneSandbox').then(m => m.default),
 };
 
 export default function DemoMount() {

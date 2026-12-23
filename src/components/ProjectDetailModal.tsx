@@ -2,9 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { X, Check, Copy, FileCode, ArrowRight, ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
 import GithubIcon from "./GithubIcon";
-import DroneProjectDetail from "./DroneProjectDetail";
 import type { Project } from "../types";
-import { getProjectDetailPresentation, projectCategoryZh, projectStatusZh } from "../lib/taxonomy";
+import { projectCategoryZh, projectStatusZh } from "../lib/taxonomy";
 import { UI_TRANSLATIONS } from "../translations";
 
 // Site base path (GitHub Pages sub-path aware), same convention as KnowledgeView.
@@ -25,9 +24,6 @@ interface ProjectDetailModalProps {
 }
 
 export default function ProjectDetailModal(props: ProjectDetailModalProps) {
-  if (getProjectDetailPresentation(props.project.id) === "flight-lab") {
-    return <DroneProjectDetail {...props} />;
-  }
   return <StandardProjectDetailModal {...props} />;
 }
 

@@ -187,8 +187,8 @@
         "title": "动力学与控制应用",
         "mode": "sequence",
         "articles": [
-          "quadcopter-basics-interactive",
-          "quadcopter-flight-control-math"
+          "aircraftlab-flight-foundations",
+          "aircraftlab-runtime-map"
         ]
       }
     ]
