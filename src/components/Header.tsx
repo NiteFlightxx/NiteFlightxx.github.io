@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Menu, Moon, Search, Sun } from 'lucide-react';
 import Logo from './Logo';
 import GithubIcon from './GithubIcon';
@@ -11,6 +11,20 @@ interface HeaderProps {
 }
 
 export default function Header({ activeTab, setActiveTab }: HeaderProps) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  const [shortcut, setShortcut] = useState('Ctrl K');
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.userAgent)) setShortcut('⌘ K');
+    const closeOutside = (event: Event) => {
+      if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false;
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
+  }, []);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   useEffect(() => {
     const sync = () => {
@@ -59,11 +73,16 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
             gooeyness={0.45} wobble={0.35}
           />
           <div className="header-actions">
-            <button type="button" className="header-search" onClick={() => window.dispatchEvent(new Event('nite:open-command-palette'))} aria-label="打开全局搜索"><Search size={16} /><span>搜索</span><kbd>⌘ K</kbd></button>
+            <button type="button" className="header-search" onClick={() => window.dispatchEvent(new Event('nite:open-command-palette'))} aria-label="打开全局搜索"><Search size={18} /><span>搜索</span><kbd>{shortcut}</kbd></button>
             <a className="icon-button header-github" href="https://github.com/NiteFlightxx" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页"><GithubIcon className="h-4 w-4" /></a>
             <button className="icon-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? '切换浅色主题' : '切换深色主题'} id="theme-toggle">{theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}</button>
-            <details className="mobile-navigation">
-              <summary aria-label="打开导航菜单"><Menu size={20} /></summary>
+            <details className="mobile-navigation" ref={menu} onKeyDown={event => {
+              if (event.key === 'Escape' && event.currentTarget.open) {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }
+            }}>
+              <summary aria-label="导航菜单"><Menu size={20} /></summary>
               <nav aria-label="移动端主导航">{navigation.map((item) => <a key={item.id} href={item.href} onClick={(event) => navigate(event, item.id)} aria-current={activeTab === item.id ? 'page' : undefined}>{item.labelZh}</a>)}<a href={import.meta.env.BASE_URL + 'knowledge/graph/'}>知识图谱</a><a href={import.meta.env.BASE_URL + 'knowledge/library/?scope=favorites'}>我的收藏</a></nav>
             </details>
           </div>

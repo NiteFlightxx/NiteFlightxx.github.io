@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import type { HyperspeedProps } from './Hyperspeed.types';
 
 export default function HomeHyperspeed() {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const [animate, setAnimate] = useState(false);
   const [Renderer, setRenderer] = useState<ComponentType<HyperspeedProps> | null>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -10,6 +10,15 @@ export default function HomeHyperspeed() {
     soft: '#c4a2ed', road: '#120f17', line: '#524760', touch: false });
 
   useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setAnimate(!preference.matches);
+    sync();
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (!animate) return;
     const root = document.documentElement;
     const coarse = matchMedia('(pointer: coarse)');
     const narrow = matchMedia('(max-width: 700px)');
@@ -35,11 +44,11 @@ export default function HomeHyperspeed() {
       coarse.removeEventListener('change', sync);
       narrow.removeEventListener('change', sync);
     };
-  }, []);
+  }, [animate]);
 
-  return <div ref={rootRef} className="home-hyperspeed" data-effect="hyperspeed"
-    data-renderer={failed ? 'unavailable' : ready ? 'webgl' : 'loading'}>
-    {Renderer && !failed && <Renderer
+  return <div className="home-hyperspeed" data-effect="hyperspeed" aria-hidden="true"
+    data-renderer={!animate || failed ? 'static' : ready ? 'webgl' : 'loading'}>
+    {animate && Renderer && !failed && <Renderer
       curve="winding" curvature={0.8} speed={0.85} boost={2.5} fov={90} boostFov={112}
       lanes={3} roadWidth={10} medianWidth={2} density={theme.touch ? 22 : 40}
       trailLength={0.85} lightSize={1.1} poles={theme.touch ? 12 : 20}
@@ -52,6 +61,13 @@ export default function HomeHyperspeed() {
       onReady={() => setReady(true)}
       onError={error => { console.warn('[Hyperspeed] WebGL unavailable:', error); setFailed(true); }}
     />}
-    {failed && <p className="home-hyperspeed-unavailable" role="status">当前浏览器无法启用 WebGL 动画</p>}
+    {(!animate || failed || !ready) && (
+      <svg viewBox="0 0 640 400" width="100%" height="100%" fill="none" stroke="currentColor">
+        {Array.from({ length: 28 }, (_, i) => (
+          <path key={i} opacity={0.3 + (i % 4) * 0.2} strokeWidth={i % 5 ? 1 : 3}
+            d={`M${i * 26 - 30} 410 C${210 + i * 15} 246 ${50 + i * 9} 195 ${265 + i * 3} 163 S490 122 365 110`} />
+        ))}
+      </svg>
+    )}
   </div>;
 }
